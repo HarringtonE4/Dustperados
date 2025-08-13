@@ -1,0 +1,95 @@
+{
+  "DUSTPERADOS": {
+    "ActionBar": {
+      "LuckJinx": "Luck or Jinx",
+      "ActionBar": "Action Bar"
+    },
+    "System": {
+      "Name": "Dustperados"
+    },
+    "Common": {
+      "Description": "Description",
+      "Details": "Details"
+    },
+    "Actor": {
+      "TypeCharacter": "Character",
+      "NamePlaceholder": "Character Name",
+      "Sheet": {
+        "HeaderAbilities": "Abilities",
+        "HeaderSkills": "Skills",
+        "TitleCharacter": "Dustperados Character Sheet",
+        "TitleNPC": "Dustperados NPC Sheet"
+      },
+      "Abilities": {
+        "Brawn": "Brawn",
+        "Quickness": "Quickness",
+        "Resolve": "Resolve",
+        "Charm": "Charm",
+        "Wits": "Wits"
+      },
+      "HitLocations": {
+        "Title": "Hit Locations",
+        "Head": "Head HP",
+        "Body": "Body HP",
+        "LeftArm": "L. Arm HP",
+        "RightArm": "R. Arm HP",
+        "LeftLeg": "L. Leg HP",
+        "RightLeg": "R. Leg HP",
+        "Defense": "Defense"
+      },
+      "DamageStatus": {
+        "Graze": "Graze",
+        "Hit": "Hit",
+        "Crit": "Crit"
+      }
+    },
+    "Equipment": {
+      "Weight": "Weight",
+      "Quantity": "Quantity"
+      },
+    "Item": {
+      "NamePlaceholder": "Item Name",
+      "Name": "Name",
+      "Items": "Items",
+      "Properties": "Properties",
+      "Value": "Value",
+      "Add": {
+        "Equipment": "Add Equipment",
+        "Generic": "Add Item",
+      "Edit": "Edit Item",
+      "Delete": "Delete Item",
+      "Sheet": {
+        "Title": "Item Sheet"
+      },
+      "Type": {
+        "Weapon": "Weapon",
+        "Equipment": "Equipment",
+        "WeaponDetails": "Weapon Details",
+        "EquipmentDetails": "Equipment Details"
+      },
+      "Weapon": {
+        "Damage": "Damage",
+        "Range": "Range"
+      },
+      "Rarity": "Rarity"
+    },
+    "Condition": {
+      "Dying": "Dying",
+      "Unconscious": "Unconscious",
+      "HalfCover": "Half Cover",
+      "FullCover": "Full Cover",
+      "Kneeling": "Kneeling",
+      "Prone": "Prone",
+      "Riding": "Riding",
+      "Luck": "Luck",
+      "Jinx": "Jinx"
+    },
+    "Settings": {
+      "Name": "My Test Setting",
+      "Hint": "This is a test setting for Dustperados.",
+      "EnableFancyFeature": "Enable Fancy Feature",
+      "EnableFancyFeatureHint": "Turn this on for a fancy experience!"
+      }
+    }
+  }
+}

@@ -1,0 +1,110 @@
+<form class="{{cssClass}} flexcol" autocomplete="off">
+  {{!-- Sheet Header --}}
+  <header class="sheet-header">
+    <div class="profile-section">
+      <img class="profile-img" src="{{actor.img}}" data-edit="img" title="{{actor.name}}" />
+      <div class="charname-wrapper">
+        <input name="name" type="text" value="{{actor.name}}" placeholder="{{localize 'DUSTPERADOS.Actor.NamePlaceholder'}}" />
+      </div>
+    </div>
+  </header>
+
+  {{!-- Sheet Body --}}
+  <section class="sheet-body flexcol">
+    
+    {{!-- Abilities Section --}}
+    <div class="abilities-section section-block">
+      <h3>{{localize "DUSTPERADOS.Actor.Sheet.HeaderAbilities"}}</h3>
+      <div class="abilities-grid">
+        {{#each actor.system.abilities as |ability key|}}
+          <div class="ability-item {{key}}">
+            <label>{{localize ability.label}}</label>
+            <div class="hp-input-group">
+              <input type="number" name="system.abilities.{{key}}.value" value="{{ability.value}}" data-dtype="Number" />
+            </div>
+          </div>
+        {{/each}}
+      </div>
+    </div>
+
+    {{!-- Panels --}}
+    <div class="sheet-panels-container flexrow">
+      
+      <div class="left-panel flexcol">
+        {{!-- Hit Locations Section --}}
+        <div class="hit-locations-section section-block">
+          <h3>{{localize "DUSTPERADOS.Actor.HitLocations.Title"}}</h3>
+          <div class="hit-locations-grid">
+            {{#each actor.system.hitLocations as |location key|}}
+              <div class="hit-location-item {{key}}-location">
+                <label>{{localize location.label}}</label>
+                <div class="hp-input-group">
+                  <input type="number" name="system.hitLocations.{{key}}.value" value="{{location.value}}" data-dtype="Number" />
+                  {{#if location.max}}
+                    <span>————</span>
+                    <input type="number" name="system.hitLocations.{{key}}.max" value="{{location.max}}" data-dtype="Number" />
+                  {{/if}}
+                </div>
+              </div>
+            {{/each}}
+          </div>
+        </div>
+
+        {{!-- Description Section --}}
+        <div class="description-section section-block">
+          <h3>{{localize "DUSTPERADOS.Common.Description"}}</h3>
+          {{editor actor.system.description target="system.description" rollData=rollData button=true owner=owner editable=editable}}
+        </div>
+      </div> <!-- end left-panel -->
+
+      <div class="right-panel flexcol">
+        {{!-- Action Bar Section --}}
+        <div class="luck-jinx-section section-block">
+          <h3>{{localize "DUSTPERADOS.ActionBar.ActionBar"}}</h3>
+          <div class="luck-jinx-control">
+            <label>{{localize "DUSTPERADOS.ActionBar.LuckJinx"}}</label>
+            <a class="action-bar-btn" data-action="decrease-luck" title="Decrease Value"><i class="fa-solid fa-minus"></i></a>
+            <input type="text" name="system.condition.luckjinx.value" value="{{actor.system.condition.luckjinx.value}}" data-dtype="Number" readonly />
+            <a class="action-bar-btn" data-action="increase-luck" title="Increase Value"><i class="fa-solid fa-plus"></i></a>
+          </div>
+        </div>
+
+        {{!-- Damage Status Section --}}
+        <div class="damage-status-section section-block">
+          <h3>{{localize "DUSTPERADOS.Actor.DamageStatus.Title"}}</h3>
+          <div class="damage-status-grid">
+            {{#each actor.system.damageStatus as |status key|}}
+              <div class="status-item">
+                <input type="number" name="system.damageStatus.{{key}}.value" value="{{status.value}}" data-dtype="Number" />
+                <label>{{localize (concat "DUSTPERADOS.Actor.DamageStatus." (capitalize key))}}</label>
+              </div>
+            {{/each}}
+          </div>
+        </div>
+
+        {{!-- Inventory Section --}}
+        <div class="inventory-section section-block">
+          <h3>{{localize "DUSTPERADOS.Item.Items"}}</h3>
+          <div id="inventory-content-container" class="inventory-list">
+            <ol class="item-list">
+              {{#each actor.items as |item id|}}
+                <li class="item flexrow" data-item-id="{{item._id}}" draggable="true">
+                  <div class="item-name flexrow">
+                    <img class="item-img" src="{{item.img}}" data-edit="img" title="{{item.name}}"/>
+                    <h4>{{item.name}}</h4>
+                  </div>
+                  <div class="item-controls">
+                    <a class="item-edit" title="{{localize 'DUSTPERADOS.Item.Edit'}}"><i class="fas fa-edit"></i></a>
+                    <a class="item-delete" title="{{localize 'DUSTPERADOS.Item.Delete'}}"><i class="fas fa-trash"></i></a>
+                  </div>
+                </li>
+              {{/each}}
+            </ol>
+          </div>
+        </div>
+      </div> <!-- end right-panel -->
+
+    </div> <!-- end sheet-panels-container -->
+
+  </section> <!-- end sheet-body -->
+</form>
