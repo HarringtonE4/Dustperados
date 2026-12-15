@@ -16,23 +16,42 @@
         
         {{#if (eq item.type "equipment")}}
         <div class="stat-item">
-          <label>{{localize "DUSTPERADOS.Equipment.Weight"}}</label>
+          <label>{{localize "DUSTPERADOS.Item.Equipment.Weight"}}</label>
           <input type="number" name="system.weight" value="{{item.system.weight}}" data-dtype="Number" />
         </div>
         <div class="stat-item">
-          <label>{{localize "DUSTPERADOS.Equipment.Quantity"}}</label>
+          <label>{{localize "DUSTPERADOS.Item.Equipment.Quantity"}}</label>
           <input type="number" name="system.quantity" value="{{item.system.quantity}}" data-dtype="Number" />
         </div>
         {{/if}}
 
         {{#if (eq item.type "weapon")}}
         <div class="stat-item">
-          <label>{{localize "DUSTPERADOS.Weapon.Damage"}}</label>
+          <label>{{localize "DUSTPERADOS.Item.Weapon.Damage"}}</label>
           <input type="text" name="system.damage" value="{{item.system.damage}}" data-dtype="String" />
         </div>
         <div class="stat-item">
-          <label>{{localize "DUSTPERADOS.Weapon.Range"}}</label>
+          <label>{{localize "DUSTPERADOS.Item.Weapon.Range"}}</label>
           <input type="text" name="system.range" value="{{item.system.range}}" data-dtype="String" />
+        </div>
+        <div class="stat-item">
+          <label>{{localize "DUSTPERADOS.Item.Weapon.Hands"}}</label>
+          <select name="system.hands" data-dtype="String">
+            <option value="one" {{#if (eq item.system.hands "one")}}selected{{/if}}>{{localize "DUSTPERADOS.Item.Weapon.OneHanded"}}</option>
+            <option value="two" {{#if (eq item.system.hands "two")}}selected{{/if}}>{{localize "DUSTPERADOS.Item.Weapon.TwoHanded"}}</option>
+          </select>
+        </div>
+        <div class="stat-item">
+          <label>{{localize "DUSTPERADOS.Item.Weapon.AmmoLoaded"}}</label>
+          <input type="number" name="system.ammo.value" value="{{item.system.ammo.value}}" data-dtype="Number" />
+        </div>
+        <div class="stat-item">
+          <label>{{localize "DUSTPERADOS.Item.Weapon.AmmoMax"}}</label>
+          <input type="number" name="system.ammo.max" value="{{item.system.ammo.max}}" data-dtype="Number" />
+        </div>
+        <div class="stat-item">
+          <label>{{localize "DUSTPERADOS.Item.Weapon.ReloadAmount"}}</label>
+          <input type="number" name="system.reload" value="{{item.system.reload}}" data-dtype="Number" />
         </div>
         {{/if}}
 

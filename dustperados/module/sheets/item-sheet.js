@@ -18,12 +18,7 @@ export class DustperadosItemSheet extends ItemSheet {
 
     /** @override */
     getData() {
-        // Get the default sheet data
         const data = super.getData();
-
-        // Add any custom data for your item sheet here if needed
-        // For example, data.item is already available via super.getData()
-
         return data;
     }
 

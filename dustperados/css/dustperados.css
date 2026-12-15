@@ -13,6 +13,20 @@
     /* Ensures content stays within rounded corners */
 }
 
+/* Fix window header text visibility */
+.dustperados.sheet .window-header .window-title,
+.dustperados.sheet .window-header .header-button,
+.dustperados.sheet .window-header a,
+.dustperados.sheet .window-header a.header-button {
+    color: #000 !important;
+}
+
+.dustperados.sheet .window-header .header-button:hover,
+.dustperados.sheet .window-header a:hover {
+    color: #333 !important;
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.8);
+}
+
 .dustperados.sheet .window-content {
     display: flex;
     flex-direction: column;
@@ -105,10 +119,10 @@
     display: flex;        /* Activates Flexbox for this container */
     flex-direction: column; /* Arranges its children (inputs and span) in a vertical column */
     align-items: center;  /* Centers the items horizontally within their allocated space */
-    gap: 5px;             /* Adds a small gap between the stacked items */
+    gap: 1px;             /* Adds a small gap between the stacked items */
 }
 
-.dustperados.sheet .hp-input-group input {
+.dustperados.sheet .sheet-header .hp-input-group input {
     width: 45px;
     text-align: center;
     background: none;
@@ -250,9 +264,9 @@
 .dustperados.sheet .hit-locations-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
+    gap: 1px;
     padding: 10px;
-    border: 1px solid #7777;
+    border: 1px solid #777;
     background-color: rgba(0, 0, 0, 0.1);
 }
 
@@ -278,7 +292,7 @@
 .dustperados.sheet .hit-location-item input {
     width: 45px;
     text-align: center;
-    padding: 3px;
+    padding: 1px;
     border: 1px solid #aaa;
     border-radius: 3px;
     background: #fff;
@@ -363,6 +377,7 @@
 .dustperados.sheet .item {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     padding: 8px 0;
     border-bottom: 1px dashed #c9b99b;
 }
@@ -380,6 +395,11 @@
 
 .dustperados.sheet .item-name {
     flex-grow: 1;
+    display: flex;
+    align-items: center;
+}
+
+.dustperados.sheet .item-name h4 {
     margin: 0;
     font-weight: bold;
     color: #5c3a26;
@@ -388,16 +408,23 @@
 .dustperados.sheet .item-controls {
     display: flex;
     gap: 8px;
+    margin-left: auto;
 }
 
-.dustperados.sheet .item-control {
+.dustperados.sheet .item-control,
+.dustperados.sheet .item-edit,
+.dustperados.sheet .item-delete,
+.dustperados.sheet .item-roll {
     font-size: 0.9em;
     color: #777;
     cursor: pointer;
     transition: color 0.2s ease;
 }
 
-.dustperados.sheet .item-control:hover {
+.dustperados.sheet .item-control:hover,
+.dustperados.sheet .item-edit:hover,
+.dustperados.sheet .item-delete:hover,
+.dustperados.sheet .item-roll:hover {
     color: #000;
 }
 
@@ -582,8 +609,7 @@
 .dustperados.sheet .luck-jinx-control input {
   width: 50px;
   text-align: center;
-  font-size: 1.5em;
-  font-weight: bold;
+  font-size: 1em;
   color: #4a2e1d;
 }
 
@@ -605,4 +631,489 @@
 .dustperados.sheet .luck-jinx-btn:hover {
   background-color: #fff;
   box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+}
+
+/* ============================= */
+/* === Chat Message Styling === */
+/* ============================= */
+
+.dustperados-attack-roll {
+    text-align: center;
+    padding: 8px;
+}
+
+.dustperados-attack-roll h3 {
+    margin: 0 0 10px 0;
+    color: #5c3a26;
+    font-size: 1.1em;
+    border-bottom: 1px solid #c9b99b;
+    padding-bottom: 5px;
+}
+
+.dustperados-attack-roll .crit-result {
+    font-size: 1.3em;
+    color: #dc143c;
+    margin: 8px 0;
+    padding: 8px;
+    background: rgba(220, 20, 60, 0.1);
+    border-radius: 4px;
+    border: 2px solid #dc143c;
+}
+
+.dustperados-attack-roll .hit-result {
+    font-size: 1.2em;
+    color: #228b22;
+    margin: 8px 0;
+    padding: 8px;
+    background: rgba(34, 139, 34, 0.1);
+    border-radius: 4px;
+    border: 2px solid #228b22;
+}
+
+.dustperados-attack-roll .graze-result {
+    font-size: 1.1em;
+    color: #ff8c00;
+    margin: 8px 0;
+    padding: 8px;
+    background: rgba(255, 140, 0, 0.1);
+    border-radius: 4px;
+    border: 2px solid #ff8c00;
+}
+
+.dustperados-attack-roll .miss-result {
+    font-size: 1.1em;
+    color: #696969;
+    margin: 8px 0;
+    padding: 8px;
+    background: rgba(105, 105, 105, 0.1);
+    border-radius: 4px;
+    border: 1px solid #999;
+}
+
+.dustperados-attack-roll .threshold-info {
+    margin-top: 8px;
+    padding-top: 5px;
+    border-top: 1px dashed #c9b99b;
+}
+
+.dustperados-attack-roll .threshold-info small {
+    color: #777;
+    font-size: 0.85em;
+}
+
+/* Damage Roll Button */
+.dustperados-attack-roll .roll-damage-btn {
+    margin-top: 10px;
+    padding: 8px 16px;
+    background: linear-gradient(to bottom, #5c3a26, #4a2e1d);
+    color: #fff;
+    border: 2px solid #3d2a1b;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    font-size: 0.95em;
+}
+
+.dustperados-attack-roll .roll-damage-btn:hover {
+    background: linear-gradient(to bottom, #7a4e33, #5c3a26);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    transform: translateY(-1px);
+}
+
+.dustperados-attack-roll .roll-damage-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+/* Damage Roll Result */
+.dustperados-damage-roll {
+    text-align: center;
+    padding: 10px;
+}
+
+.dustperados-damage-roll h3 {
+    margin: 0 0 10px 0;
+    color: #5c3a26;
+    font-size: 1.1em;
+    border-bottom: 1px solid #c9b99b;
+    padding-bottom: 5px;
+}
+
+.dustperados-damage-roll .damage-calculation {
+    background: #f5f0e6;
+    border: 1px solid #d4c8b0;
+    border-radius: 5px;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+.dustperados-damage-roll .damage-calculation > div {
+    margin: 5px 0;
+    color: #4a2e1d;
+}
+
+.dustperados-damage-roll .calculation {
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #5c3a26;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px dashed #c9b99b;
+}
+
+.dustperados-damage-roll .final-damage {
+    font-size: 1.3em;
+    color: #dc143c;
+    margin-top: 10px;
+    padding: 10px;
+    background: rgba(220, 20, 60, 0.1);
+    border: 2px solid #dc143c;
+    border-radius: 5px;
+}
+/* ============================= */
+/* === Hit Location Result  === */
+/* ============================= */
+
+.dustperados-damage-roll .hit-location-result {
+    margin-top: 10px;
+    padding: 10px;
+    background: #f5f0e6;
+    border: 1px solid #c9b99b;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.dustperados-damage-roll .hit-location-die-info {
+    color: #777;
+    margin-bottom: 5px;
+}
+
+.dustperados-damage-roll .hit-location-die-info small {
+    font-size: 0.85em;
+}
+
+.dustperados-damage-roll .hit-location-name {
+    font-size: 1.2em;
+    color: #5c3a26;
+}
+
+/* ============================= */
+/* === Equipped Weapons      === */
+/* ============================= */
+
+.dustperados.sheet .equipped-weapons-section.section-block {
+    flex-grow: 0;
+    flex-shrink: 1;
+    height: auto;
+    margin-bottom: 0;
+    padding-bottom: 10px;
+}
+
+.dustperados.sheet .equipped-weapons-grid {
+    display: flex;
+    gap: 8px;
+    justify-content: space-between;
+}
+
+/* Each hand slot */
+.dustperados.sheet .equipped-slot {
+    flex: 1;
+    min-height: 54px;
+    background: #f5f0e6;
+    border: 2px dashed #c9b99b;
+    border-radius: 5px;
+    padding: 6px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.dustperados.sheet .equipped-slot.drag-over {
+    border-color: #5c3a26;
+    background: #ede4cf;
+}
+
+.dustperados.sheet .equipped-slot-label {
+    font-size: 0.78em;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    color: #7a4e33;
+}
+
+.dustperados.sheet .equipped-empty {
+    font-size: 0.82em;
+    color: #bbb;
+    font-style: italic;
+    margin-top: 4px;
+}
+
+/* Filled slot — weapon info row */
+.dustperados.sheet .equipped-weapon-info {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+}
+
+.dustperados.sheet .equipped-weapon-info .item-img {
+    flex: 0 0 22px;
+    height: 22px;
+    border-radius: 3px;
+}
+
+.dustperados.sheet .equipped-weapon-details {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.dustperados.sheet .equipped-weapon-name {
+    font-size: 0.88em;
+    font-weight: bold;
+    color: #4a2e1d;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dustperados.sheet .equipped-weapon-stats {
+    font-size: 0.75em;
+    color: #7a4e33;
+}
+
+/* Unequip × button */
+.dustperados.sheet .equipped-unequip {
+    flex: 0 0 16px;
+    font-size: 0.8em;
+    color: #aaa;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.dustperados.sheet .equipped-unequip:hover {
+    color: #c0392b;
+}
+
+/* Equip hand button on inventory rows */
+.dustperados.sheet .item-equip {
+    font-size: 0.9em;
+    color: #777;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.dustperados.sheet .item-equip:hover {
+    color: #5c3a26;
+}
+
+/* Two-handed locked slot */
+.dustperados.sheet .equipped-slot--locked {
+    opacity: 0.55;
+    background: #ddd8cc;
+    border-color: #b0a898;
+    border-style: solid;
+    pointer-events: none;
+    cursor: not-allowed;
+}
+
+.dustperados.sheet .equipped-locked-msg {
+    font-size: 0.78em;
+    color: #888;
+    font-style: italic;
+    margin-top: 4px;
+}
+
+/* Hands dropdown on item sheet */
+.dustperados.sheet.item .stat-item select {
+    width: 100%;
+    padding: 5px;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+    background: #fff;
+    font-size: 0.9em;
+    color: #333;
+    cursor: pointer;
+}
+
+/* Roll + unequip buttons grouped in equipped slot */
+.dustperados.sheet .equipped-slot-controls {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.dustperados.sheet .equipped-slot-controls .item-roll {
+    font-size: 0.9em;
+    color: #7a4e33;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.dustperados.sheet .equipped-slot-controls .item-roll:hover {
+    color: #3d2a1b;
+}
+
+/* ============================= */
+/* === Movement box          === */
+/* ============================= */
+
+.dustperados.sheet .movement-value {
+    width: 60px;
+    text-align: center;
+    padding: 5px;
+    font-size: 1.1em;
+    font-weight: bold;
+    color: #4a2e1d;
+}
+
+/* ============================= */
+/* === Handedness / Dual-Wield / Reload === */
+/* ============================= */
+
+.dustperados.sheet .handedness-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.dustperados.sheet .handedness-control label {
+    font-weight: bold;
+    font-size: 0.85em;
+    text-transform: uppercase;
+    color: #4a2e1d;
+}
+
+.dustperados.sheet .handedness-control select {
+    padding: 3px;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+    background: #fff;
+    color: #333;
+}
+
+.dustperados.sheet .equipped-slot-controls .item-reload {
+    font-size: 0.9em;
+    color: #7a4e33;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.dustperados.sheet .equipped-slot-controls .item-reload:hover {
+    color: #3d2a1b;
+}
+
+.dustperados.sheet .dual-wield-btn {
+    width: 100%;
+    margin-top: 10px;
+    padding: 8px 16px;
+    background: linear-gradient(to bottom, #5c3a26, #4a2e1d);
+    color: #fff;
+    border: 2px solid #3d2a1b;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.dustperados.sheet .dual-wield-btn:hover {
+    background: linear-gradient(to bottom, #7a4e33, #5c3a26);
+}
+
+/* Chat: extra note about jinx penalties on an attack */
+.dustperados-attack-roll .jinx-notes small {
+    color: #8b0000;
+}
+
+/* Chat: reload message */
+.dustperados-reload {
+    text-align: center;
+    padding: 8px;
+    color: #4a2e1d;
+}
+
+
+/* ============================= */
+/* === Layout fixes          === */
+/* ============================= */
+
+/* Let the two weapon boxes shrink to fit, or drop onto two rows if needed */
+.dustperados.sheet .equipped-weapons-grid {
+    flex-wrap: wrap;
+}
+
+.dustperados.sheet .equipped-slot {
+    flex: 1 1 120px;
+    min-width: 0;
+    box-sizing: border-box;
+}
+
+.dustperados.sheet .equipped-weapon-info {
+    flex-wrap: wrap;
+    min-width: 0;
+}
+
+.dustperados.sheet .equipped-weapon-details {
+    min-width: 60px;
+}
+
+.dustperados.sheet .equipped-weapon-name {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.dustperados.sheet .right-panel,
+.dustperados.sheet .left-panel {
+    min-width: 0;
+}
+
+/* Hit locations: the divider between current and max is a horizontal line */
+.dustperados.sheet .hit-location-item .hp-input-group span {
+    display: block;
+    width: 36px;
+    height: 2px;
+    margin: 2px 0;
+    background: #4a2e1d;
+    font-size: 0;      /* hides the "/" character, we only want the line */
+    line-height: 0;
+    color: transparent;
+}
+
+/* ============================= */
+/* === Attack buttons        === */
+/* ============================= */
+
+.dustperados.sheet .attack-buttons {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.dustperados.sheet .attack-buttons:empty {
+    display: none;
+}
+
+.dustperados.sheet .attack-btn {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 8px 6px;
+    background: linear-gradient(to bottom, #5c3a26, #4a2e1d);
+    color: #fff;
+    border: 2px solid #3d2a1b;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.dustperados.sheet .attack-btn:hover {
+    background: linear-gradient(to bottom, #7a4e33, #5c3a26);
 }
