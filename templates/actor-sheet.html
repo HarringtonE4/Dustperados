@@ -48,6 +48,11 @@
                     <input type="number" name="system.abilities.wits.value" value="{{actor.system.abilities.wits.value}}" data-dtype="Number" />
                 </div>
             </div>
+
+            <div class="ability-item movement">
+                <label>{{localize "DUSTPERADOS.Actor.Movement"}}</label>
+                <div class="movement-value">{{actor.system.movement}}</div>
+            </div>
         </div>
     </div>
 
@@ -62,7 +67,7 @@
                             <label>{{localize "DUSTPERADOS.Actor.HitLocations.LeftArm"}}</label>
                             <div class="hp-input-group">
                                 <input type="number" name="system.hitLocations.leftArm.value" value="{{actor.system.hitLocations.leftArm.value}}" data-dtype="Number" />
-                                <span>————</span>
+                                <span>/</span>
                                 <input type="number" name="system.hitLocations.leftArm.max" value="{{actor.system.hitLocations.leftArm.max}}" data-dtype="Number" />
                             </div>
                         </div>
@@ -70,7 +75,7 @@
                             <label>{{localize "DUSTPERADOS.Actor.HitLocations.Head"}}</label>
                             <div class="hp-input-group">
                                 <input type="number" name="system.hitLocations.head.value" value="{{actor.system.hitLocations.head.value}}" data-dtype="Number" />
-                                <span>————</span>
+                                <span>/</span>
                                 <input type="number" name="system.hitLocations.head.max" value="{{actor.system.hitLocations.head.max}}" data-dtype="Number" />
                             </div>
                         </div>
@@ -78,7 +83,7 @@
                             <label>{{localize "DUSTPERADOS.Actor.HitLocations.RightArm"}}</label>
                             <div class="hp-input-group">
                                 <input type="number" name="system.hitLocations.rightArm.value" value="{{actor.system.hitLocations.rightArm.value}}" data-dtype="Number" />
-                                <span>————</span>
+                                <span>/</span>
                                 <input type="number" name="system.hitLocations.rightArm.max" value="{{actor.system.hitLocations.rightArm.max}}" data-dtype="Number" />
                             </div>
                         </div>
@@ -87,7 +92,7 @@
                             <label>{{localize "DUSTPERADOS.Actor.HitLocations.LeftLeg"}}</label>
                             <div class="hp-input-group">
                                 <input type="number" name="system.hitLocations.leftLeg.value" value="{{actor.system.hitLocations.leftLeg.value}}" data-dtype="Number" />
-                                <span>————</span>
+                                <span>/</span>
                                 <input type="number" name="system.hitLocations.leftLeg.max" value="{{actor.system.hitLocations.leftLeg.max}}" data-dtype="Number" />
                             </div>
                         </div>
@@ -95,7 +100,7 @@
                             <label>{{localize "DUSTPERADOS.Actor.HitLocations.Body"}}</label>
                             <div class="hp-input-group">
                                 <input type="number" name="system.hitLocations.body.value" value="{{actor.system.hitLocations.body.value}}" data-dtype="Number" />
-                                <span>————</span>
+                                <span>/</span>
                                 <input type="number" name="system.hitLocations.body.max" value="{{actor.system.hitLocations.body.max}}" data-dtype="Number" />
                             </div>
                         </div>
@@ -103,7 +108,7 @@
                             <label>{{localize "DUSTPERADOS.Actor.HitLocations.RightLeg"}}</label>
                             <div class="hp-input-group">
                                 <input type="number" name="system.hitLocations.rightLeg.value" value="{{actor.system.hitLocations.rightLeg.value}}" data-dtype="Number" />
-                                <span>————</span>
+                                <span>/</span>
                                 <input type="number" name="system.hitLocations.rightLeg.max" value="{{actor.system.hitLocations.rightLeg.max}}" data-dtype="Number" />
                             </div>
                         </div>
@@ -121,14 +126,77 @@
                      <h3>{{localize "DUSTPERADOS.ActionBar.ActionBar"}}</h3>
                      <div class="luck-jinx-control">
                         <label>{{localize "DUSTPERADOS.ActionBar.LuckJinx"}}</label>
-                         <a class="action-bar-btn" data-action="decrease-luck" title="Decrease Value"><i class="fa-solid fa-minus"></i></a>
-                         <input type="text" name="system.luckjinx.value" value="{{actor.system.luckjinx.value}}" data-dtype="Number" readonly />
-                         <a class="action-bar-btn" data-action="increase-luck" title="Increase Value"><i class="fa-solid fa-plus"></i></a>
+                         <a class="luck-jinx-btn" data-action="decrease-luck" title="Decrease Value"><i class="fa-solid fa-minus"></i></a>
+                         <input type="text" name="system.condition.luckjinx" value="{{actor.system.condition.luckjinx}}" data-dtype="Number" readonly />
+                         <a class="luck-jinx-btn" data-action="increase-luck" title="Increase Value"><i class="fa-solid fa-plus"></i></a>
                      </div>
                  </div>
-                {{!-- Damage Threshold Section --}}
+                {{!-- Equipped Weapons Section --}}
+                <div class="equipped-weapons-section section-block">
+                    <h3>{{localize "DUSTPERADOS.Equipped.Title"}}</h3>
+
+                    {{!-- Which hand is the player's main hand --}}
+                    <div class="handedness-control">
+                        <label>{{localize "DUSTPERADOS.Equipped.Handedness"}}</label>
+                        <select name="system.dominantHand" data-dtype="String">
+                            <option value="right" {{#if (eq actor.system.dominantHand "right")}}selected{{/if}}>{{localize "DUSTPERADOS.Equipped.RightHanded"}}</option>
+                            <option value="left" {{#if (eq actor.system.dominantHand "left")}}selected{{/if}}>{{localize "DUSTPERADOS.Equipped.LeftHanded"}}</option>
+                        </select>
+                    </div>
+
+                    <div class="equipped-weapons-grid">
+                        {{#each equippedSlots as |slot|}}
+                            {{#if slot.locked}}
+                            {{!-- A two-handed weapon in the other hand locks this slot --}}
+                            <div class="equipped-slot equipped-slot--locked" data-slot="{{slot.key}}">
+                                <div class="equipped-slot-label">{{slot.label}}</div>
+                                <div class="equipped-locked-msg">{{localize "DUSTPERADOS.Equipped.TwoHandedLocked"}}</div>
+                            </div>
+                            {{else}}
+                            <div class="equipped-slot" data-slot="{{slot.key}}">
+                                <div class="equipped-slot-label">{{slot.label}}</div>
+                                {{#if slot.item}}
+                                    <div class="equipped-weapon-info">
+                                        <img class="item-img" src="{{slot.item.img}}" title="{{slot.item.name}}" />
+                                        <div class="equipped-weapon-details">
+                                            <span class="equipped-weapon-name">{{slot.item.name}}</span>
+                                            <span class="equipped-weapon-stats">{{slot.item.damage}} | {{slot.item.range}}{{#if slot.item.usesAmmo}} | {{slot.item.ammoValue}}/{{slot.item.ammoMax}}{{/if}}</span>
+                                        </div>
+                                        <div class="equipped-slot-controls">
+                                            {{#if slot.item.usesAmmo}}
+                                            <a class="item-reload" data-item-id="{{slot.item.id}}" title="{{localize 'DUSTPERADOS.Item.Reload'}}"><i class="fas fa-rotate"></i></a>
+                                            {{/if}}
+                                            <a class="equipped-unequip" data-slot="{{slot.key}}" title="{{localize 'DUSTPERADOS.Equipped.Unequip'}}"><i class="fas fa-times"></i></a>
+                                        </div>
+                                    </div>
+                                {{else}}
+                                    <div class="equipped-empty">{{localize "DUSTPERADOS.Equipped.Empty"}}</div>
+                                {{/if}}
+                            </div>
+                            {{/if}}
+                        {{/each}}
+                    </div>
+
+                    {{!-- One attack button per hand that is holding a weapon --}}
+                    <div class="attack-buttons">
+                        {{#each equippedSlots as |slot|}}
+                            {{#if slot.item}}
+                            <button type="button" class="attack-btn" data-role="{{slot.role}}">
+                                <i class="fas fa-crosshairs"></i> {{slot.attackLabel}}
+                            </button>
+                            {{/if}}
+                        {{/each}}
+                    </div>
+
+                    {{!-- Only shown when both hands hold a one-handed weapon --}}
+                    {{#if canDualWield}}
+                    <button type="button" class="dual-wield-btn">
+                        <i class="fas fa-crosshairs"></i> {{localize "DUSTPERADOS.Equipped.DualWield"}}
+                    </button>
+                    {{/if}}
+                </div>
                 <div class="damage-status-section section-block">
-                    <h3>Damage Thresholds</h3>
+                    <h3>{{localize "DUSTPERADOS.Actor.DamageStatus.Title"}}</h3>
                     <div class="damage-status-grid">
                         <div class="status-item">
                             <input type="number" name="system.damageStatus.graze.value" value="{{actor.system.damageStatus.graze.value}}" data-dtype="Number" />
@@ -144,7 +212,7 @@
                         </div>
                     </div>
                 </div>
-                                {{!-- Inventory Section --}}
+                {{!-- Inventory Section --}}
                 <div class="inventory-section section-block">
                     <h3>{{localize "DUSTPERADOS.Item.Items"}}</h3>
                     <div id="inventory-content-container" class="inventory-list">
@@ -157,6 +225,9 @@
                                     <h4>{{item.name}}</h4>
                                 </div>
                                 <div class="item-controls">
+                                    {{#if (eq item.type "weapon")}}
+                                    <a class="item-equip" data-item-id="{{item._id}}" title="{{localize 'DUSTPERADOS.Equipped.Equip'}}"><i class="fas fa-hand-paper"></i></a>
+                                    {{/if}}
                                     <a class="item-edit" title="{{localize 'DUSTPERADOS.Item.Edit'}}"><i class="fas fa-edit"></i></a>
                                     <a class="item-delete" title="{{localize 'DUSTPERADOS.Item.Delete'}}"><i class="fas fa-trash"></i></a>
                                 </div>
