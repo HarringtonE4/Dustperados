@@ -3,11 +3,10 @@
     "title": "Dustperados",
     "description": "A simple system for Foundry VTT.",
     "version": "0.0.1",
-    "template": "template.json",
     "compatibility": {
         "minimum": "13.0.0",
         "verified": "13.0.0",
-        "maximum": "13.999"
+        "maximum": "14.999"
     },
     "authors": [{
         "name": "HarringtonE4",
@@ -39,10 +38,9 @@
             }
         }
     },
-    "template": "template.json",
     "packs": [],
     "url": "https://github.com/HarringtonE4/Dustperados",
     "manifest": "https://raw.githubusercontent.com/HarringtonE4/Dustperados/main/system.json",
     "download": "https://github.com/HarringtonE4/Dustperados/archive/refs/heads/main.zip",
-    "license": "LICENSE.txt"
+    "license": "license.txt"
 }

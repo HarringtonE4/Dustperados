@@ -1,7 +1,12 @@
 // Dustperados/module/dustperados.js
 
+import { registerSystemSettings } from "./settings.js";
+import { registerChatListeners } from "./chat-damage.js";
 import { DustperadosActorSheet } from "./sheets/actor-sheet.js";
 import { DustperadosItemSheet } from "./sheets/item-sheet.js";
+import DustperadosCharacter from "./data/actor-character.js";
+import DustperadosWeapon from "./data/item-weapon.js";
+import DustperadosEquipment from "./data/item-equipment.js";
 
 /**
  * Foundry VTT is initialized.
@@ -10,97 +15,139 @@ import { DustperadosItemSheet } from "./sheets/item-sheet.js";
 Hooks.once("init", async function() {
     console.log("Dustperados | Initializing Dustperados System (Init Hook)");
 
-    // --- Define Custom Status Effects ---
-    // This array will replace the default Foundry status effects.
-    const DUSTPERADOS_STATUS_EFFECTS = [
-        {
-            id: 'dying',
-            label: 'DUSTPERADOS.Condition.Dying',
-            icon: 'icons/svg/skull.svg'
-        },
-        {
-            id: 'unconscious',
-            label: 'DUSTPERADOS.Condition.Unconscious',
-            icon: 'icons/svg/stoned.svg'
-        },
-        {
-            id: 'halfCover',
-            label: 'DUSTPERADOS.Condition.HalfCover',
-            icon: 'icons/svg/barrel.svg' // Using aura to suggest partial protection
-        },
-        {
-            id: 'fullCover',
-            label: 'DUSTPERADOS.Condition.FullCover',
-            icon: 'icons/svg/shield.svg' // Using a solid shield for full protection
-        },
-        {
-            id: 'kneeling',
-            label: 'DUSTPERADOS.Condition.Kneeling',
-            icon: 'icons/svg/statue.svg'
-        },
-        {
-            id: 'prone',
-            label: 'DUSTPERADOS.Condition.Prone',
-            icon: 'icons/svg/falling.svg'
-        },
-        {
-            id: 'riding',
-            label: 'DUSTPERADOS.Condition.Riding',
-            icon: 'icons/svg/angel.svg' // Placeholder, suggests "mounted up"
-        },
-        {
-            id: 'luck',
-            label: 'DUSTPERADOS.Condition.Luck',
-            icon: 'icons/svg/up.svg'
-        },
-        {
-            id: 'jinx',
-            label: 'DUSTPERADOS.Condition.Jinx',
-            icon: 'icons/svg/down.svg'
-        },
-    ];
+    registerSystemSettings();
 
-    // Overwrite the default status effects with our custom list.
-    CONFIG.statusEffects = DUSTPERADOS_STATUS_EFFECTS;
+    // Make the "Roll Damage" chat buttons work for everyone
+    registerChatListeners();
 
-    const templatePaths = []; 
-    await foundry.applications.handlebars.loadTemplates(templatePaths); 
-});
-
-/**
- * The game is fully ready.
- * This hook is fired once all other initialization is complete and the game is ready to be used.
- */
-Hooks.once("ready", async function() {
-    console.log("Dustperados | System Ready (Ready Hook)");
-
-    // Correctly unregister default sheets and register custom ones
-
-    // Unregister default Actor sheet
-    // Use the global Actor class for unregisterSheet
-    DocumentSheetConfig.unregisterSheet(Actor, "core", ActorSheet); 
-    
-    // Register your custom character sheet
-    DocumentSheetConfig.registerSheet(Actor, "dustperados", DustperadosActorSheet, {
+    Actors.registerSheet("dustperados", DustperadosActorSheet, {
         types: ["character"],
         makeDefault: true,
         label: "DUSTPERADOS.SheetTitleCharacter"
     });
 
-    // Unregister default Item sheet
-    // Use the global Item class for unregisterSheet
-    DocumentSheetConfig.unregisterSheet(Item, "core", ItemSheet); 
-
-    // Register your custom item sheet for weapon and equipment types
-    DocumentSheetConfig.registerSheet(Item, "dustperados", DustperadosItemSheet, {
+    Items.registerSheet("dustperados", DustperadosItemSheet, {
         types: ["weapon", "equipment"],
         makeDefault: true,
         label: "DUSTPERADOS.SheetTitleItem"
     });
 
-    // This hook fires BEFORE an Actor document is created
-    Hooks.on("preCreateActor", (document, data, options, userId) => {
-        console.log("Dustperados | preCreateActor Hook - Initial Data:", data);
-        console.log("Dustperados | preCreateActor Hook - Actor System Data:", data.system);
-    });
+    CONFIG.Actor.dataModels = {
+        character: DustperadosCharacter
+    };
+
+    // Register Item Data Models
+    CONFIG.Item.dataModels = {
+        weapon: DustperadosWeapon,
+        equipment: DustperadosEquipment
+    };
+
+    // Define Custom Status Effects
+    const DUSTPERADOS_STATUS_EFFECTS = [
+        {
+            id: 'dying',
+            name: 'DUSTPERADOS.Condition.Dying',
+            img: 'icons/svg/skull.svg'
+        },
+        {
+            id: 'unconscious',
+            name: 'DUSTPERADOS.Condition.Unconscious',
+            img: 'icons/svg/stoned.svg'
+        },
+        {
+            id: 'leftCover',
+            name: 'DUSTPERADOS.Condition.LeftCover',
+            img: 'icons/svg/mage-shield.svg'
+        },
+        {
+            id: 'rightCover',
+            name: 'DUSTPERADOS.Condition.RightCover',
+            img: 'icons/svg/mage-shield.svg'
+        },
+        {
+            id: 'lowCover',
+            name: 'DUSTPERADOS.Condition.LowCover',
+            img: 'icons/svg/barrel.svg'
+        },
+        {
+            id: 'fullCover',
+            name: 'DUSTPERADOS.Condition.FullCover',
+            img: 'icons/svg/shield.svg'
+        },
+        {
+            id: 'kneeling',
+            name: 'DUSTPERADOS.Condition.Kneeling',
+            img: 'icons/svg/statue.svg'
+        },
+        {
+            id: 'prone',
+            name: 'DUSTPERADOS.Condition.Prone',
+            img: 'icons/svg/falling.svg'
+        },
+        {
+            id: 'riding',
+            name: 'DUSTPERADOS.Condition.Riding',
+            img: 'icons/svg/angel.svg'
+        },
+        {
+            id: 'luck',
+            name: 'DUSTPERADOS.Condition.Luck',
+            img: 'icons/svg/up.svg'
+        },
+        {
+            id: 'jinx',
+            name: 'DUSTPERADOS.Condition.Jinx',
+            img: 'icons/svg/down.svg'
+        },
+    ];
+
+    // Overwrite the default status effects with our custom list
+    CONFIG.statusEffects = DUSTPERADOS_STATUS_EFFECTS;
+
+    // Set initiative formula: d20 + Quickness
+    CONFIG.Combat.initiative = {
+        formula: "1d20 + @abilities.quickness.value",
+        decimals: 2
+    };
+
+    // Load any Handlebars partial templates if needed
+    const templatePaths = [];
+    await foundry.applications.handlebars.loadTemplates(templatePaths);
+});
+
+/**
+ * When an actor's Luck/Jinx value changes, update the Luck/Jinx icon.
+ *
+ * Every connected player's computer hears about every change. Without the
+ * "userId" check below, each computer would try to add the icon at once and
+ * you'd get duplicates. Now only the person who made the change does the work.
+ */
+Hooks.on("updateActor", (actor, updateData, options, userId) => {
+    if (userId !== game.user.id) return;
+
+    if (updateData.system?.condition?.luckjinx !== undefined) {
+        const sheet = actor.sheet;
+        if (sheet && sheet._updateLuckJinxIcon) {
+            sheet._updateLuckJinxIcon(actor.system.condition.luckjinx);
+        }
+    }
+});
+
+/**
+ * When a weapon is deleted, empty any hand slot that was holding it.
+ * This prevents a "ghost" weapon (a slot pointing at something that no
+ * longer exists).
+ */
+Hooks.on("deleteItem", (item, options, userId) => {
+    if (userId !== game.user.id) return;
+
+    const actor = item.parent;
+    if (!actor || actor.type !== "character") return;
+
+    const equipped = actor.system.equipped;
+    const updates = {};
+    if (equipped.leftHand === item.id)  updates["system.equipped.leftHand"] = "";
+    if (equipped.rightHand === item.id) updates["system.equipped.rightHand"] = "";
+
+    if (Object.keys(updates).length > 0) actor.update(updates);
 });
