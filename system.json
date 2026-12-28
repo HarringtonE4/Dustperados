@@ -2,7 +2,7 @@
     "id": "dustperados",
     "title": "Dustperados",
     "description": "A simple system for Foundry VTT.",
-    "version": "0.10.0",
+    "version": "0.11.0",
     "compatibility": {
         "minimum": "13",
         "verified": "14",
@@ -19,7 +19,8 @@
         "module/dustperados.js"
     ],
     "styles": [
-        "css/dustperados.css"
+        "css/dustperados.css",
+        "css/actor-sheet.css"
     ],
     "languages": [
         {

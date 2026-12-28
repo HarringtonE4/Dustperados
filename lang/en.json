@@ -95,12 +95,15 @@
     },
     "ActionBar": {
       "ActionBar": "Action Bar",
-      "LuckJinx": "Luck/Jinx"
+      "LuckJinx": "Luck / Jinx",
+      "MoreLuck": "More luck",
+      "MoreJinx": "More jinx"
     },
     "SheetTitleCharacter": "Dustperados Character Sheet",
     "SheetTitleItem": "Dustperados Item Sheet",
     "Equipped": {
       "Title": "Equipped Weapons",
+      "Weapons": "Weapons",
       "Empty": "— Empty —",
       "Equip": "Equip Weapon",
       "Unequip": "Unequip",
@@ -111,8 +114,8 @@
       "RightHanded": "Right-handed",
       "LeftHanded": "Left-handed",
       "DualWield": "Dual-Wield Shot",
-      "MainAttack": "Main Hand Attack",
-      "OffAttack": "Off Hand Attack",
+      "MainAttack": "Main Attack",
+      "OffAttack": "Off Attack",
       "FistAttack": "Fist Attack",
       "StockAttack": "Gun Stock",
       "StockAttackHint": "Hit with the stock of the gun instead of shooting. Melee, uses no ammo."

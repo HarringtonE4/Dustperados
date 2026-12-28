@@ -10,7 +10,7 @@ A Western-themed game system for Foundry VTT. Rolls use a **d20** with
 ## How the rules work in the system
 - **Attack roll:** roll 1d20 and compare to the character's Graze / Hit / Crit numbers
   (defaults 7 / 14 / 20).
-- **Luck / Jinx (-5 to +5):** each point adds an extra d20. Luck keeps the highest die,
+- **Luck / Jinx (-5 to +5):** slide the belt buckle on the sheet, or use + and -. Each point adds an extra d20. Luck keeps the highest die,
   Jinx keeps the lowest.
 - **Damage:** after a Graze, Hit or Crit, click **Roll Damage** in chat. Graze = half damage
   (rounded up), Hit = normal, Crit = double. A hit location die rolls at the same time
@@ -27,7 +27,7 @@ A Western-themed game system for Foundry VTT. Rolls use a **d20** with
   Attacking with the **Off hand** adds +1 Jinx. Two-handed weapons use both hands.
 - **Ammo:** weapons have Shots Loaded, Max Shots (0 = no ammo needed) and a Reload Amount.
   Each attack uses 1 shot. A weapon at 0 shots cannot attack until reloaded.
-- **Attacks:** a Main Hand Attack and an Off Hand Attack button appear for each hand holding a weapon.
+- **Attacks:** a Main Attack and an Off Attack button appear for each hand holding a weapon.
 - **Melee and Ranged:** tick one or both on a weapon. With both (a knife you can throw), the game asks
   how you are attacking. Melee never uses ammo.
 - **Gun Stock:** a weapon with gun stock damage (Rifle, Shotgun) gets a Gun Stock button. It is a melee
@@ -63,8 +63,10 @@ The same rules, in simple terms and with links, are in the game: open the **Rule
 - `module/sheets/` – the character and item sheet code
 - `module/data/` – what information each character / item stores
 - `templates/` – the layout (HTML) of the sheets
-- `css/dustperados.css` – colors and styling
-- `icons/` – pictures for items, characters and status effects (see `icons/CREDITS.md`)
+- `css/actor-sheet.css` – the look of the character sheet
+- `css/dustperados.css` – the look of item windows and chat cards
+- `fonts/` – the two fonts on the character sheet (free to share, see the OFL files beside them)
+- `icons/` – pictures for items, characters and status effects, and the drawings on the character sheet (`icons/sheet`) (see `icons/CREDITS.md`)
 - `packs/` – the linked rules journal, and the ready-made weapons, equipment and sample characters
 - `packs-source/` – the same things as readable text, used to build `packs/`
 - `lang/en.json` – English text

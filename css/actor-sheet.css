@@ -1,0 +1,990 @@
+/* Dustperados character sheet: stitched saddle leather.
+   The sheet is drawn 1100 wide. The code in module/sheets/actor-sheet.js
+   makes it bigger or smaller to fit the window.
+   The pictures are in icons/sheet and the fonts are in fonts. */
+
+@font-face {
+    font-family: "Dustperados Title";
+    src: url("../fonts/sancreek.woff2") format("woff2");
+}
+@font-face {
+    font-family: "Dustperados Text";
+    font-weight: 500;
+    src: url("../fonts/vollkorn-500.woff2") format("woff2");
+}
+@font-face {
+    font-family: "Dustperados Text";
+    font-weight: 600;
+    src: url("../fonts/vollkorn-600.woff2") format("woff2");
+}
+@font-face {
+    font-family: "Dustperados Text";
+    font-weight: 700;
+    src: url("../fonts/vollkorn-700.woff2") format("woff2");
+}
+
+/* ===== The window ===== */
+
+.dustperados.sheet.actor:not(.minimized) {
+    min-width: 560px;
+    min-height: 400px;
+}
+
+.dustperados.sheet.actor .window-header {
+    background: #3a170b;
+    border-bottom: 1px solid #1d0c06;
+}
+
+.dustperados.sheet.actor .window-header,
+.dustperados.sheet.actor .window-header .window-title,
+.dustperados.sheet.actor .window-header a {
+    color: #f7e6c6 !important;
+}
+
+.dustperados.sheet.actor .window-header a:hover {
+    color: #ffffff !important;
+}
+
+.dustperados.sheet.actor .window-content {
+    display: block;
+    height: 100%;
+    padding: 0;
+    margin: 0;
+    overflow: hidden auto;
+    background: #6b3218;
+}
+
+/* ===== The leather ===== */
+
+.leather-sheet {
+    --cream: #f7e6c6;
+    --brass: #dcb05c;
+    --stitch: #d8b684;
+    --dark: #2c130a;
+    --brass-shine: radial-gradient(circle at 34% 28%, #fbe6ad, #d3a24a 46%, #8d5f1f 100%);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    width: 1100px;
+    height: auto;
+    min-height: 1036px;
+    margin: 0;
+    padding: 34px 40px 22px;
+    box-sizing: border-box;
+    background: url("../icons/sheet/leather.webp") #6b3218;
+    color: var(--cream);
+    font: 500 16px/1.35 "Dustperados Text", Georgia, serif;
+    font-variant-numeric: lining-nums;
+    text-align: left;
+}
+
+.leather-sheet * {
+    box-sizing: border-box;
+}
+
+/* The stitched line around the edge */
+.leather-sheet::before {
+    content: "";
+    position: absolute;
+    inset: 13px;
+    border: 3px dashed #e5c491;
+    border-radius: 22px;
+    box-shadow: 0 0 0 1px rgba(44, 19, 10, 0.8), inset 0 0 0 1px rgba(44, 19, 10, 0.8);
+    pointer-events: none;
+}
+
+/* Clear Foundry's own box styling before adding ours */
+.leather-sheet h2,
+.leather-sheet input,
+.leather-sheet button,
+.leather-sheet select,
+.leather-sheet label,
+.leather-sheet img,
+.leather-sheet ol,
+.leather-sheet li {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    box-shadow: none;
+    text-shadow: none;
+    color: inherit;
+    font-family: inherit;
+    font-variant-numeric: inherit;
+    flex: none;
+}
+
+.leather-sheet input {
+    height: auto;
+    min-width: 0;
+    text-align: center;
+    border-radius: 6px;
+    opacity: 1;
+}
+
+.leather-sheet input[type="number"] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+.leather-sheet input[type="number"]::-webkit-inner-spin-button,
+.leather-sheet input[type="number"]::-webkit-outer-spin-button {
+    appearance: none;
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.leather-sheet input:not([type="range"]):not(:disabled):hover {
+    background: rgba(220, 176, 92, 0.2);
+}
+
+.leather-sheet input:not([type="range"]):focus,
+.leather-sheet button:focus-visible,
+.leather-sheet select:focus-visible {
+    outline: 2px solid var(--brass);
+    outline-offset: 1px;
+}
+
+.leather-sheet h2 {
+    color: var(--brass);
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.1;
+    white-space: nowrap;
+}
+
+.leather-sheet a {
+    color: inherit;
+    text-decoration: none;
+    text-shadow: none;
+    cursor: pointer;
+}
+
+/* ===== Name ===== */
+
+.leather-sheet .name-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 88px;
+    margin-bottom: 24px;
+    padding: 0 4px;
+}
+
+.leather-sheet .name-flower {
+    width: 136px;
+    height: 76px;
+}
+
+.leather-sheet .name-flower--right {
+    transform: scaleX(-1);
+}
+
+.leather-sheet .name-plate {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    flex: 1;
+    min-width: 0;
+}
+
+.leather-sheet .portrait {
+    flex: none;
+    width: 88px;
+    height: 88px;
+    padding: 5px;
+    border-radius: 50%;
+    background: var(--brass-shine);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.6);
+}
+
+.leather-sheet .portrait img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    border-radius: 50%;
+    background: #3a170b;
+    object-fit: cover;
+    object-position: top;
+    cursor: pointer;
+}
+
+.leather-sheet input.name-input {
+    field-sizing: content;
+    width: auto;
+    min-width: 260px;
+    max-width: 610px;
+    height: 88px;
+    padding: 0 6px;
+    font-family: "Dustperados Title", Rockwell, serif;
+    font-size: 74px;
+    font-weight: 400;
+    line-height: 88px;
+    text-align: left;
+    color: var(--cream);
+    text-shadow: 0 2px 0 var(--dark), 0 3px 5px #000;
+}
+
+.leather-sheet input.name-input::placeholder {
+    color: rgba(247, 230, 198, 0.45);
+}
+
+/* ===== Ability cards and the Movement boot ===== */
+
+.leather-sheet .cards-row {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 16px;
+    height: 194px;
+}
+
+.leather-sheet .ability-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 124px;
+    height: 164px;
+    max-width: none;
+    border-radius: 9px;
+    background: radial-gradient(ellipse at 50% 45%, #f3e4c2 55%, #d9bd88);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.55);
+    color: #2a1710;
+    line-height: 1;
+}
+
+/* Fan the cards out like a hand */
+.leather-sheet .ability-card:nth-child(1) { transform: rotate(-5deg) translateY(8px); }
+.leather-sheet .ability-card:nth-child(2) { transform: rotate(-2.5deg) translateY(2px); }
+.leather-sheet .ability-card:nth-child(4) { transform: rotate(2.5deg) translateY(2px); }
+.leather-sheet .ability-card:nth-child(5) { transform: rotate(5deg) translateY(8px); }
+
+.leather-sheet .ability-card::before {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1.5px solid #b9935a;
+    border-radius: 6px;
+    pointer-events: none;
+}
+
+.leather-sheet .ability-card--heart,
+.leather-sheet .ability-card--diamond {
+    color: #8f1f17;
+}
+
+.leather-sheet .ability-card input {
+    width: 84px;
+    height: 66px;
+    font-size: 68px;
+    font-weight: 700;
+    line-height: 66px;
+}
+
+.leather-sheet .card-name {
+    margin-top: 4px;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.leather-sheet .card-suit {
+    position: absolute;
+    left: 11px;
+    top: 11px;
+    width: 17px;
+    height: 17px;
+}
+
+.leather-sheet .card-suit--bottom {
+    left: auto;
+    top: auto;
+    right: 11px;
+    bottom: 11px;
+    transform: rotate(180deg);
+}
+
+.leather-sheet .ability-card--joker input {
+    width: 72px;
+    margin-top: 40px;
+    height: 60px;
+    line-height: 60px;
+    font-size: 64px;
+}
+
+.leather-sheet .joker-hat {
+    position: absolute;
+    left: 33px;
+    top: 9px;
+    width: 58px;
+    height: 58px;
+    pointer-events: none;
+}
+
+.leather-sheet .joker-word {
+    position: absolute;
+    left: 11px;
+    top: 13px;
+    width: 14px;
+    font: 400 12px/12px "Dustperados Title", Rockwell, serif;
+    text-align: center;
+    color: #8f1f17;
+}
+
+.leather-sheet .joker-word--bottom {
+    left: auto;
+    top: auto;
+    right: 11px;
+    bottom: 13px;
+    transform: rotate(180deg);
+}
+
+.leather-sheet .movement-boot {
+    width: 157px;
+    margin-left: 14px;
+    padding-left: 21px;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1;
+    text-align: center;
+    background: url("../icons/sheet/boot.svg") 0 0 / 157px 147px no-repeat;
+}
+
+.leather-sheet .movement-value {
+    width: 63px;
+    height: 147px;
+    margin: 0 0 6px 16px;
+    padding: 25px 0 0;
+    font-size: 49px;
+    font-weight: 700;
+    line-height: 56px;
+    text-align: center;
+    color: #fff3da;
+    text-shadow: 0 2px 2px rgba(40, 15, 3, 0.8);
+}
+
+/* ===== Stitched panels ===== */
+
+.leather-sheet .panels {
+    flex: 1 0 560px;
+    display: grid;
+    grid-template-columns: 376px minmax(0, 1fr) 280px;
+    grid-template-rows: minmax(0, 1fr);
+    gap: 16px;
+    min-height: 560px;
+}
+
+.leather-sheet .panel {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    padding: 23px 25px;
+    border-radius: 18px;
+    background: rgba(35, 12, 5, 0.36);
+    box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.55), 0 1px 0 rgba(255, 214, 160, 0.22);
+}
+
+.leather-sheet .panel::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 2px dashed var(--stitch);
+    border-radius: 14px;
+    pointer-events: none;
+}
+
+.leather-sheet .hit-panel h2,
+.leather-sheet .thresholds-panel h2 {
+    text-align: center;
+}
+
+/* ===== Hit locations ===== */
+
+.leather-sheet .hit-panel {
+    padding: 23px 17px;
+    display: flex;
+    flex-direction: column;
+}
+
+.leather-sheet .rider {
+    position: relative;
+    width: 340px;
+    height: 479px;
+    margin: auto;
+}
+
+.leather-sheet .rider-figure {
+    position: absolute;
+    left: 53px;
+    top: 37px;
+    width: 233px;
+    height: 444px;
+    max-width: none;
+}
+
+.leather-sheet .hp-plate {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    width: 86px;
+    height: 58px;
+    border: 1.5px dashed #e5c491;
+    border-radius: 10px;
+    background: #8a4623;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.55);
+}
+
+.leather-sheet .hp-plate--head { left: 127px; top: 0; }
+.leather-sheet .hp-plate--body { left: 129px; top: 188px; width: 82px; }
+.leather-sheet .hp-plate--leftArm { left: 0; top: 190px; }
+.leather-sheet .hp-plate--rightArm { right: 0; top: 190px; }
+.leather-sheet .hp-plate--leftLeg { left: 4px; top: 370px; }
+.leather-sheet .hp-plate--rightLeg { right: 4px; top: 370px; }
+
+/* A body part at 0 health */
+.leather-sheet .hp-plate--destroyed {
+    background: #4a0d0d;
+    border-color: #e08a72;
+}
+
+.leather-sheet .hp-name {
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.leather-sheet .hp-numbers {
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 3px;
+    line-height: 1;
+}
+
+.leather-sheet input.hp-now {
+    width: 34px;
+    height: 30px;
+    font-size: 29px;
+    font-weight: 700;
+    line-height: 30px;
+    text-align: right;
+}
+
+.leather-sheet input.hp-max {
+    width: 28px;
+    height: 24px;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 24px;
+    text-align: left;
+}
+
+/* ===== Weapons ===== */
+
+.leather-sheet .weapons-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.leather-sheet .panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 26px;
+}
+
+.leather-sheet select {
+    width: auto;
+    height: 28px;
+    padding: 0 6px;
+    border-radius: 6px;
+    background: #3a170b;
+    color: var(--cream);
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 28px;
+    cursor: pointer;
+}
+
+.leather-sheet select option {
+    background: #3a170b;
+    color: var(--cream);
+}
+
+.leather-sheet .equipped-slot {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 62px;
+    border-radius: 8px;
+}
+
+.leather-sheet .equipped-slot.drag-over {
+    background: rgba(220, 176, 92, 0.25);
+    outline: 2px dashed var(--brass);
+    outline-offset: 4px;
+}
+
+.leather-sheet .equipped-slot--locked {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.leather-sheet .weapon-img {
+    flex: none;
+    width: 54px;
+    height: 54px;
+    border: 2px solid #b98a3c;
+    border-radius: 9px;
+    object-fit: cover;
+}
+
+.leather-sheet .weapon-img--empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-style: dashed;
+    color: var(--brass);
+    font-size: 22px;
+}
+
+.leather-sheet .weapon-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    line-height: 1.12;
+}
+
+.leather-sheet .slot-label {
+    font-size: 15px;
+}
+
+.leather-sheet .weapon-name {
+    overflow: hidden;
+    font-size: 22px;
+    font-weight: 700;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.leather-sheet .weapon-ammo {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    height: 25px;
+}
+
+.leather-sheet .weapon-ammo b {
+    margin-right: 5px;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.leather-sheet .bullet {
+    width: 8px;
+    height: 23px;
+    background: url("../icons/sheet/bullet.svg") center / contain no-repeat;
+}
+
+.leather-sheet .bullet--spent {
+    background-image: url("../icons/sheet/bullet-spent.svg");
+}
+
+.leather-sheet .slot-buttons {
+    display: flex;
+    gap: 2px;
+}
+
+.leather-sheet .slot-buttons a,
+.leather-sheet .item a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    width: 28px;
+    height: 30px;
+    font-size: 14px;
+    opacity: 0.85;
+}
+
+.leather-sheet .slot-buttons a:hover,
+.leather-sheet .item a:hover {
+    color: #f2cd7d;
+    opacity: 1;
+}
+
+.leather-sheet .attack-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.leather-sheet .sheet-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: 100%;
+    min-width: 0;
+    height: 42px;
+    min-height: 0;
+    border-radius: 8px;
+    background: var(--brass-shine);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+    color: #2c1606;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+/* A button with no partner takes the whole row */
+.leather-sheet .sheet-btn:only-child,
+.leather-sheet .sheet-btn--dark {
+    grid-column: 1 / -1;
+}
+
+.leather-sheet .sheet-btn--dark {
+    border: 2px solid var(--brass);
+    background: #3a170b;
+    color: var(--cream);
+}
+
+.leather-sheet .sheet-btn:not(:disabled):hover,
+.leather-sheet .luck-jinx-btn:not(:disabled):hover {
+    filter: brightness(1.15);
+}
+
+.leather-sheet .sheet-btn:not(:disabled):active,
+.leather-sheet .luck-jinx-btn:not(:disabled):active {
+    transform: translateY(1px);
+}
+
+/* ===== Description ===== */
+
+.leather-sheet .description {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    padding-top: 12px;
+    border-top: 1px solid rgba(247, 230, 198, 0.3);
+}
+
+.leather-sheet .description .editor {
+    position: static;
+    flex: 1;
+    height: auto;
+    min-height: 0;
+    margin: 6px 0 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    background: none;
+}
+
+.leather-sheet .description .editor-content {
+    height: 100%;
+    min-height: 0;
+    padding: 0 4px 0 0;
+    overflow-y: auto;
+    color: inherit;
+    font: inherit;
+}
+
+.leather-sheet .description .editor-content > :first-child {
+    margin-top: 0;
+}
+
+.leather-sheet .description .editor-edit {
+    position: absolute;
+    top: 8px;
+    right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    font-size: 14px;
+    opacity: 0.85;
+    visibility: visible;
+}
+
+/* While you write, the description covers the whole panel on light paper */
+.leather-sheet .description:has(.ProseMirror) {
+    position: absolute;
+    inset: 12px;
+    z-index: 5;
+    padding: 10px;
+    border: 0;
+    border-radius: 10px;
+    background: #f3e4c2;
+    color: #2a1710;
+}
+
+.leather-sheet .description:has(.ProseMirror) h2 {
+    color: #6b3218;
+}
+
+.leather-sheet .description:has(.ProseMirror) .editor {
+    overflow-y: auto;
+}
+
+.leather-sheet .description:has(.ProseMirror) .editor-content {
+    height: auto;
+    min-height: 200px;
+    overflow: visible;
+}
+
+.leather-sheet .description:has(.ProseMirror) .editor-edit {
+    display: none;
+}
+
+/* ===== Damage thresholds and items ===== */
+
+.leather-sheet .right-column {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-height: 0;
+}
+
+.leather-sheet .thresholds-panel {
+    flex: none;
+    padding: 21px;
+}
+
+.leather-sheet .thresholds {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 8px;
+}
+
+.leather-sheet .thresholds label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.leather-sheet .thresholds input {
+    width: 64px;
+    height: 38px;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 38px;
+}
+
+.leather-sheet .items-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 23px 19px 21px 25px;
+}
+
+.leather-sheet .item-list {
+    flex: 1;
+    min-height: 0;
+    margin-top: 6px;
+    padding-right: 6px;
+    overflow-y: auto;
+    list-style: none;
+}
+
+.leather-sheet .item {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    height: 41px;
+    border-bottom: 1px solid rgba(247, 230, 198, 0.22);
+}
+
+.leather-sheet .item img {
+    width: 28px;
+    height: 28px;
+    margin-right: 8px;
+    border-radius: 5px;
+    object-fit: cover;
+}
+
+.leather-sheet .item-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    font-size: 17px;
+    font-weight: 600;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.leather-sheet .item a {
+    width: 25px;
+}
+
+.leather-sheet .item-list,
+.leather-sheet .editor-content,
+.leather-sheet .editor {
+    scrollbar-width: thin;
+    scrollbar-color: #a8743a transparent;
+}
+
+/* ===== Luck / Jinx belt ===== */
+
+.leather-sheet .luck-belt {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    height: 92px;
+    margin: 18px -23px 0;
+    padding: 0 31px;
+}
+
+/* The strap */
+.leather-sheet .luck-belt::before,
+.leather-sheet .luck-belt::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    pointer-events: none;
+}
+
+.leather-sheet .luck-belt::before {
+    top: 4px;
+    height: 56px;
+    background: linear-gradient(#a8622f, #8a4a20 50%, #6e3616);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.6);
+}
+
+.leather-sheet .luck-belt::after {
+    top: 9px;
+    height: 46px;
+    border: solid transparent;
+    border-width: 0;
+    border-top: 2px dashed #f0d6a4;
+    border-bottom: 2px dashed #f0d6a4;
+}
+
+.leather-sheet .luck-belt > * {
+    position: relative;
+    z-index: 1;
+}
+
+.leather-sheet .luck-belt h2 {
+    width: 134px;
+    padding-top: 18px;
+    font-size: 22px;
+    line-height: 28px;
+    color: #fff3da;
+    text-shadow: 0 2px 2px rgba(40, 15, 3, 0.8);
+}
+
+.leather-sheet .luck-jinx-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    min-height: 0;
+    margin-top: 13px;
+    border-radius: 50%;
+    background: var(--brass-shine);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+    color: #2c1606;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.leather-sheet .belt-holes {
+    position: relative;
+    flex: 1;
+    height: 88px;
+    margin: 0 58px;
+}
+
+.leather-sheet .belt-hole {
+    position: absolute;
+    top: 64px;
+    left: calc((var(--hole) + 5) * 10%);
+    width: 36px;
+    margin-left: -18px;
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+}
+
+.leather-sheet .belt-hole i {
+    position: absolute;
+    top: -38px;
+    left: 12px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #1a0804;
+    box-shadow: 0 0 0 2px #c79a4a;
+}
+
+.leather-sheet .belt-buckle {
+    position: absolute;
+    top: -4px;
+    left: calc((var(--luck) + 5) * 10%);
+    width: 58px;
+    height: 72px;
+    max-width: none;
+    margin-left: -29px;
+    filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.5));
+    transition: left 0.12s ease-out;
+    pointer-events: none;
+}
+
+/* The real slider is invisible and lies over the holes and the buckle */
+.leather-sheet input.luck-slider {
+    position: absolute;
+    top: 0;
+    left: -9px;
+    width: calc(100% + 18px);
+    height: 88px;
+    margin: 0;
+    opacity: 0;
+    cursor: grab;
+}
+
+.leather-sheet input.luck-slider:active {
+    cursor: grabbing;
+}
+
+.leather-sheet .belt-holes:has(.luck-slider:focus-visible) {
+    outline: 2px solid var(--brass);
+    outline-offset: 12px;
+    border-radius: 4px;
+}
+
+.leather-sheet .luck-number {
+    width: 100px;
+    padding-top: 10px;
+    font-size: 42px;
+    font-weight: 700;
+    line-height: 44px;
+    text-align: center;
+    color: #fff3da;
+    text-shadow: 0 2px 2px rgba(40, 15, 3, 0.8);
+}

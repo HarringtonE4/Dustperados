@@ -24,7 +24,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.10.0"
+        "systemVersion": "0.11.0"
       }
     },
     {
@@ -48,7 +48,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.10.0"
+        "systemVersion": "0.11.0"
       }
     },
     {
@@ -72,7 +72,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.10.0"
+        "systemVersion": "0.11.0"
       }
     },
     {
@@ -96,7 +96,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.10.0"
+        "systemVersion": "0.11.0"
       }
     },
     {
@@ -120,7 +120,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.10.0"
+        "systemVersion": "0.11.0"
       }
     },
     {
@@ -134,7 +134,7 @@
       },
       "text": {
         "format": 1,
-        "content": "<p>Luck and Jinx change how many 20-sided dice you roll when you attack. Luck is good and Jinx is bad.</p><table><thead><tr><th>You have</th><th>Roll</th><th>Keep</th></tr></thead><tbody><tr><td>Luck 2</td><td>3d20</td><td>The highest</td></tr><tr><td>Luck 1</td><td>2d20</td><td>The highest</td></tr><tr><td>Neither</td><td>1d20</td><td>That one</td></tr><tr><td>Jinx 1</td><td>2d20</td><td>The lowest</td></tr><tr><td>Jinx 2</td><td>3d20</td><td>The lowest</td></tr></tbody></table><h2>Your Luck and Jinx number</h2><p>Your sheet has one number for both, from -5 to +5. Above zero is Luck and below zero is Jinx. Use the + and - buttons to change it. An arrow on your token shows the number to everyone.</p><h2>Changing it by hand</h2><p>The game doesn’t know when you @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#aim]{aim}, use @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#dead-eye]{Dead-Eye} or shoot at someone @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.H59Z9GYD2wvsvb3r#prone]{prone}. Click + for each Luck or - for each Jinx before you attack, then set the number back afterward.</p><h2>Adding them together</h2><p>Luck and Jinx cancel out one for one. If you have 2 Luck and attack with your off hand (1 Jinx), you have 1 Luck left, so roll 2d20 and keep the highest.</p><h2>What adds Jinx</h2><p>The game adds these to an attack for you. They stack.</p><ul><li><p>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.2PeXImK2351OB2RF#off-hand]{Attacking with your off hand}: 1 Jinx</p></li><li><p>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.2PeXImK2351OB2RF#dual-wield-shot]{Dual-Wield Shot}: 1 Jinx on both attacks, on top of the off hand Jinx</p></li><li><p>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.vwKhMsn4fhJoqMFi#throwing]{Throwing} a @UUID[Compendium.dustperados.weapons.Item.dOmN45ZOZsZsW1Fu]{Knife} or @UUID[Compendium.dustperados.weapons.Item.ztuUhXl7HZ9GvlBa]{Tomahawk}: 1 Jinx</p></li><li><p>Using a @UUID[Compendium.dustperados.weapons.Item.kW0qkuUWo78S6EES]{Rifle} or @UUID[Compendium.dustperados.weapons.Item.5Rku4t0cuTkZHY8D]{Bow} on a target @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.vwKhMsn4fhJoqMFi#too-close-to-aim]{within 1 yard}: 1 Jinx</p></li><li><p>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.vwKhMsn4fhJoqMFi#long-shots]{Shooting past your weapon’s range}: 1 Jinx for each extra length of its range</p></li></ul><p>These you add by hand:</p><ul><li><p>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#dead-eye]{Dead-Eye}: 1 Jinx for the body, 2 for an arm or leg, 3 for the head</p></li><li><p>A ranged attack on a @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.H59Z9GYD2wvsvb3r#prone]{Prone} target: 1 Jinx</p></li></ul><h2>What adds Luck</h2><p>Each time you @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#aim]{aim}, your next attack this round gets Luck. You add it by hand.</p>"
+        "content": "<p>Luck and Jinx change how many 20-sided dice you roll when you attack. Luck is good and Jinx is bad.</p><table><thead><tr><th>You have</th><th>Roll</th><th>Keep</th></tr></thead><tbody><tr><td>Luck 2</td><td>3d20</td><td>The highest</td></tr><tr><td>Luck 1</td><td>2d20</td><td>The highest</td></tr><tr><td>Neither</td><td>1d20</td><td>That one</td></tr><tr><td>Jinx 1</td><td>2d20</td><td>The lowest</td></tr><tr><td>Jinx 2</td><td>3d20</td><td>The lowest</td></tr></tbody></table><h2>Your Luck and Jinx number</h2><p>Your sheet has one number for both, from -5 to +5. Above zero is Luck and below zero is Jinx. Slide the belt buckle at the bottom of the sheet, or use the + and - buttons, to change it. An arrow on your token shows the number to everyone.</p><h2>Changing it by hand</h2><p>The game doesn’t know when you @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#aim]{aim}, use @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#dead-eye]{Dead-Eye} or shoot at someone @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.H59Z9GYD2wvsvb3r#prone]{prone}. Click + for each Luck or - for each Jinx before you attack, then set the number back afterward.</p><h2>Adding them together</h2><p>Luck and Jinx cancel out one for one. If you have 2 Luck and attack with your off hand (1 Jinx), you have 1 Luck left, so roll 2d20 and keep the highest.</p><h2>What adds Jinx</h2><p>The game adds these to an attack for you. They stack.</p><ul><li><p>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.2PeXImK2351OB2RF#off-hand]{Attacking with your off hand}: 1 Jinx</p></li><li><p>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.2PeXImK2351OB2RF#dual-wield-shot]{Dual-Wield Shot}: 1 Jinx on both attacks, on top of the off hand Jinx</p></li><li><p>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.vwKhMsn4fhJoqMFi#throwing]{Throwing} a @UUID[Compendium.dustperados.weapons.Item.dOmN45ZOZsZsW1Fu]{Knife} or @UUID[Compendium.dustperados.weapons.Item.ztuUhXl7HZ9GvlBa]{Tomahawk}: 1 Jinx</p></li><li><p>Using a @UUID[Compendium.dustperados.weapons.Item.kW0qkuUWo78S6EES]{Rifle} or @UUID[Compendium.dustperados.weapons.Item.5Rku4t0cuTkZHY8D]{Bow} on a target @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.vwKhMsn4fhJoqMFi#too-close-to-aim]{within 1 yard}: 1 Jinx</p></li><li><p>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.vwKhMsn4fhJoqMFi#long-shots]{Shooting past your weapon’s range}: 1 Jinx for each extra length of its range</p></li></ul><p>These you add by hand:</p><ul><li><p>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#dead-eye]{Dead-Eye}: 1 Jinx for the body, 2 for an arm or leg, 3 for the head</p></li><li><p>A ranged attack on a @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.H59Z9GYD2wvsvb3r#prone]{Prone} target: 1 Jinx</p></li></ul><h2>What adds Luck</h2><p>Each time you @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#aim]{aim}, your next attack this round gets Luck. You add it by hand.</p>"
       },
       "sort": 600000,
       "ownership": {
@@ -144,7 +144,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.10.0"
+        "systemVersion": "0.11.0"
       }
     },
     {
@@ -168,7 +168,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.10.0"
+        "systemVersion": "0.11.0"
       }
     },
     {
@@ -192,7 +192,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.10.0"
+        "systemVersion": "0.11.0"
       }
     },
     {
@@ -216,7 +216,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.10.0"
+        "systemVersion": "0.11.0"
       }
     },
     {
@@ -230,7 +230,7 @@
       },
       "text": {
         "format": 1,
-        "content": "<h2>Main hand</h2><p>Your main hand is the one you’re best with. Set it with Handedness on your sheet. Attacking with it has no penalty.</p><h2>Off hand</h2><p>Your off hand is the other one. Attacking with it adds 1 @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.IpMObODsECdsZh0x]{Jinx}. You might need it if your main arm is @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.9FKJMuS7h2M2lXHS#destroyed-body-parts]{destroyed}.</p><h2>Two-handed weapons</h2><p>The @UUID[Compendium.dustperados.weapons.Item.kW0qkuUWo78S6EES]{Rifle}, @UUID[Compendium.dustperados.weapons.Item.ecKZlHlOFoMRlFPB]{Shotgun}, @UUID[Compendium.dustperados.weapons.Item.5Rku4t0cuTkZHY8D]{Bow} and @UUID[Compendium.dustperados.weapons.Item.DcZSJEFqFjzxDUsN]{Spear} fill both hands. They count as your main hand, so they get no off hand Jinx.</p><h2>Dual-Wield Shot</h2><p>With a different one-handed weapon in each hand, you can attack with both using one action. They can be the same kind, such as two Pistols, as long as each is its own item on your sheet.</p><ul><li><p>The main hand attack gets 1 Jinx.</p></li><li><p>The off hand attack gets 2 Jinx: 1 for Dual-Wield and 1 for the off hand.</p></li><li><p>Each attack has its own roll and its own damage. One can hit while the other misses.</p></li><li><p>If either gun is @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.GARkAfb6xUEEYfui]{empty}, you can’t do it until you reload.</p></li></ul><p>Later, you will need the Dual-Wield feat to do this. @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.dB79Hq9pndxNZY0p#feats]{Feats} aren’t in the game yet, so for now anyone can.</p>"
+        "content": "<h2>Main hand</h2><p>Your main hand is the one you’re best with. Pick Right-handed or Left-handed at the top of Weapons on your sheet. Attacking with it has no penalty.</p><h2>Off hand</h2><p>Your off hand is the other one. Attacking with it adds 1 @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.IpMObODsECdsZh0x]{Jinx}. You might need it if your main arm is @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.9FKJMuS7h2M2lXHS#destroyed-body-parts]{destroyed}.</p><h2>Two-handed weapons</h2><p>The @UUID[Compendium.dustperados.weapons.Item.kW0qkuUWo78S6EES]{Rifle}, @UUID[Compendium.dustperados.weapons.Item.ecKZlHlOFoMRlFPB]{Shotgun}, @UUID[Compendium.dustperados.weapons.Item.5Rku4t0cuTkZHY8D]{Bow} and @UUID[Compendium.dustperados.weapons.Item.DcZSJEFqFjzxDUsN]{Spear} fill both hands. They count as your main hand, so they get no off hand Jinx.</p><h2>Dual-Wield Shot</h2><p>With a different one-handed weapon in each hand, you can attack with both using one action. They can be the same kind, such as two Pistols, as long as each is its own item on your sheet.</p><ul><li><p>The main hand attack gets 1 Jinx.</p></li><li><p>The off hand attack gets 2 Jinx: 1 for Dual-Wield and 1 for the off hand.</p></li><li><p>Each attack has its own roll and its own damage. One can hit while the other misses.</p></li><li><p>If either gun is @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.GARkAfb6xUEEYfui]{empty}, you can’t do it until you reload.</p></li></ul><p>Later, you will need the Dual-Wield feat to do this. @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.dB79Hq9pndxNZY0p#feats]{Feats} aren’t in the game yet, so for now anyone can.</p>"
       },
       "sort": 1000000,
       "ownership": {
@@ -240,7 +240,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.10.0"
+        "systemVersion": "0.11.0"
       }
     },
     {
@@ -264,7 +264,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.10.0"
+        "systemVersion": "0.11.0"
       }
     },
     {
@@ -288,7 +288,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.10.0"
+        "systemVersion": "0.11.0"
       }
     },
     {
@@ -312,7 +312,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.10.0"
+        "systemVersion": "0.11.0"
       }
     },
     {
@@ -336,7 +336,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.10.0"
+        "systemVersion": "0.11.0"
       }
     },
     {
@@ -360,7 +360,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.10.0"
+        "systemVersion": "0.11.0"
       }
     },
     {
@@ -384,7 +384,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.10.0"
+        "systemVersion": "0.11.0"
       }
     },
     {
@@ -408,7 +408,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.10.0"
+        "systemVersion": "0.11.0"
       }
     }
   ],
@@ -421,6 +421,6 @@
   "_stats": {
     "coreVersion": "14.368",
     "systemId": "dustperados",
-    "systemVersion": "0.10.0"
+    "systemVersion": "0.11.0"
   }
 }

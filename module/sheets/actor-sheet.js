@@ -3,15 +3,54 @@
 import { getSlotKeys, canDualWield, getRangeText, attack, fistAttack, stockStrike, reload, dualWield } from "../combat-actions.js";
 import { tidyDamage } from "../damage-text.js";
 
+/** The sheet's design size. It is made bigger or smaller to fit the window. */
+const DESIGN_WIDTH = 1100;
+const DESIGN_HEIGHT = 1036;
+
+/** The order of the ability cards, and the card each ability is drawn on. */
+const ABILITY_CARDS = [
+    { key: "brawn", suit: "club", label: "DUSTPERADOS.Actor.Abilities.Brawn" },
+    { key: "quickness", suit: "spade", label: "DUSTPERADOS.Actor.Abilities.Quickness" },
+    { key: "resolve", suit: "heart", label: "DUSTPERADOS.Actor.Abilities.Resolve" },
+    { key: "charm", suit: "diamond", label: "DUSTPERADOS.Actor.Abilities.Charm" },
+    { key: "wits", suit: "joker", label: "DUSTPERADOS.Actor.Abilities.Wits" }
+];
+
+/** The plates around the figure. */
+const BODY_PARTS = [
+    { key: "head", label: "DUSTPERADOS.Actor.HitLocations.Head" },
+    { key: "leftArm", label: "DUSTPERADOS.Actor.HitLocations.LeftArm" },
+    { key: "body", label: "DUSTPERADOS.Actor.HitLocations.Body" },
+    { key: "rightArm", label: "DUSTPERADOS.Actor.HitLocations.RightArm" },
+    { key: "leftLeg", label: "DUSTPERADOS.Actor.HitLocations.LeftLeg" },
+    { key: "rightLeg", label: "DUSTPERADOS.Actor.HitLocations.RightLeg" }
+];
+
+/** Weapons holding more shots than this show only the number, not little bullets. */
+const MOST_BULLETS_DRAWN = 10;
+
+/** Turns 2 into "+2". */
+const withSign = number => (number > 0 ? `+${number}` : `${number}`);
+
 export class DustperadosActorSheet extends foundry.appv1.sheets.ActorSheet {
 
     /** @override */
     static get defaultOptions() {
+        // Open as large as the screen allows, up to the full design size
+        const header = 40;
+        const scale = Math.clamp(Math.min(
+            (window.innerHeight - 40 - header) / DESIGN_HEIGHT,
+            (window.innerWidth - 40) / DESIGN_WIDTH
+        ), 0.7, 1);
+
         return foundry.utils.mergeObject(super.defaultOptions, {
             classes: ["dustperados", "sheet", "actor"],
             template: "systems/dustperados/templates/actor-sheet.html",
-            width: 720,
-            height: 800,
+            width: Math.round(DESIGN_WIDTH * scale),
+            height: Math.round(DESIGN_HEIGHT * scale) + header,
+            resizable: true,
+            // Keep these where they were scrolled to when the sheet updates
+            scrollY: [".window-content", ".item-list", ".editor-content"],
             // Tell Foundry which rows can be dragged. Foundry then handles
             // dragging items around and dropping new items onto the sheet.
             dragDrop: [{ dragSelector: ".item-list .item", dropSelector: null }]
@@ -22,6 +61,25 @@ export class DustperadosActorSheet extends foundry.appv1.sheets.ActorSheet {
     getData() {
         const context = super.getData();
         context.system = this.actor.system;
+
+        context.abilityCards = ABILITY_CARDS.map(card => ({
+            ...card,
+            label: game.i18n.localize(card.label),
+            joker: card.suit === "joker",
+            value: context.system.abilities[card.key].value
+        }));
+
+        context.bodyParts = BODY_PARTS.map(part => {
+            const { value, max } = context.system.hitLocations[part.key];
+            return { key: part.key, label: game.i18n.localize(part.label), value, max, destroyed: max > 0 && value <= 0 };
+        });
+
+        const luck = context.system.condition.luckjinx;
+        context.luck = {
+            value: luck,
+            text: withSign(luck),
+            holes: Array.from({ length: 11 }, (_, i) => ({ value: i - 5, text: withSign(i - 5) }))
+        };
 
         // Build the two hand slots (Main first, then Off) for the template
         const { main, off } = getSlotKeys(this.actor);
@@ -67,9 +125,67 @@ export class DustperadosActorSheet extends foundry.appv1.sheets.ActorSheet {
                 stockDamage: tidyDamage(item.system.stockDamage),
                 usesAmmo: item.system.ammo?.max > 0,
                 ammoValue: item.system.ammo?.value,
-                ammoMax: item.system.ammo?.max
+                ammoMax: item.system.ammo?.max,
+                bullets: this._buildBullets(item.system.ammo)
             } : null
         };
+    }
+
+    /**
+     * One entry per little bullet picture: true = loaded, false = spent.
+     */
+    _buildBullets(ammo) {
+        if (!(ammo?.max > 0) || ammo.max > MOST_BULLETS_DRAWN) return [];
+        return Array.from({ length: ammo.max }, (_, i) => i < ammo.value);
+    }
+
+    /** @override */
+    setPosition(position = {}) {
+        const result = super.setPosition(position);
+        this._fitToWindow();
+        return result;
+    }
+
+    /** @override */
+    async maximize() {
+        await super.maximize();
+        this._fitToWindow();
+    }
+
+    /**
+     * Makes the sheet bigger or smaller so its width fills the window.
+     * If the window is taller than the sheet, the panels stretch to fill it.
+     */
+    _fitToWindow() {
+        const sheet = this.form;
+        const content = sheet?.closest(".window-content");
+        if (!content || this._minimized || content.clientWidth === 0) return;
+
+        const fit = () => {
+            const scale = content.clientWidth / DESIGN_WIDTH;
+            sheet.style.zoom = scale;
+            sheet.style.minHeight = `${Math.max(DESIGN_HEIGHT, Math.floor(content.clientHeight / scale))}px`;
+        };
+        const widthBefore = content.clientWidth;
+        fit();
+        // A scroll bar appeared or went away, which changes the width. Fit once more.
+        if (content.clientWidth !== widthBefore) fit();
+
+        this._fitName();
+    }
+
+    /**
+     * Shrinks the letters of a long name until it fits.
+     */
+    _fitName() {
+        const input = this.form?.querySelector(".name-input");
+        if (!input) return;
+        let size = 74;
+        input.style.fontSize = "";
+        while (size > 22 && input.scrollWidth > input.clientWidth + 1) {
+            size -= 2;
+            input.style.fontSize = `${size}px`;
+        }
     }
 
     /** @override */
@@ -79,6 +195,17 @@ export class DustperadosActorSheet extends foundry.appv1.sheets.ActorSheet {
 
         // Action Bar (Luck/Jinx) Button Listeners
         html.find('.luck-jinx-btn').on('click', this._onActionBarClick.bind(this));
+        html.find('.luck-slider').on('input', this._onLuckSlide.bind(this));
+        html.find('.luck-slider').on('change', this._onLuckSliderChange.bind(this));
+        html.find('.name-input').on('input', this._fitName.bind(this));
+        document.fonts.load('74px "Dustperados Title"').then(() => this._fitName());
+
+        // The sheet is redrawn after each change. Pick the slider up again so
+        // the arrow keys can keep moving it.
+        if (this._sliderInUse) {
+            this._sliderInUse = false;
+            html.find('.luck-slider').trigger('focus');
+        }
 
         // Item Management Listeners
         html.find('.item-edit').on('click', this._onItemEdit.bind(this));
@@ -303,7 +430,30 @@ export class DustperadosActorSheet extends foundry.appv1.sheets.ActorSheet {
     }
 
     /**
-     * Handle clicks on the Action Bar +/- buttons.
+     * While the buckle is being dragged, move it and show the number.
+     * Nothing is saved until it is let go.
+     */
+    _onLuckSlide(event) {
+        const slider = event.currentTarget;
+        const belt = slider.closest(".luck-belt");
+        belt.style.setProperty("--luck", slider.value);
+        belt.querySelector(".luck-number").textContent = withSign(Number(slider.value));
+    }
+
+    /**
+     * The buckle was let go: save the new Luck/Jinx number.
+     */
+    async _onLuckSliderChange(event) {
+        // Stop Foundry from also saving the whole sheet for this same change
+        event.stopPropagation();
+        const newValue = Number(event.currentTarget.value);
+        if (newValue === this.actor.system.condition.luckjinx) return;
+        this._sliderInUse = true;
+        await this.actor.update({ 'system.condition.luckjinx': newValue });
+    }
+
+    /**
+     * Handle clicks on the Luck/Jinx +/- buttons.
      * @param {Event} event The originating click event
      * @private
      */
