@@ -2,7 +2,7 @@
     "id": "dustperados",
     "title": "Dustperados",
     "description": "A simple system for Foundry VTT.",
-    "version": "0.7.0",
+    "version": "0.8.0",
     "compatibility": {
         "minimum": "13",
         "verified": "14",
