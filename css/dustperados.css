@@ -78,7 +78,7 @@
     /* Center the name */
 }
 
-.dustperados.sheet .charname-wrapper input {
+.dustperados.sheet .charname-wrapper input[type="text"] {
     width: 100%;
     font-size: 2.2em;
     font-weight: bold;

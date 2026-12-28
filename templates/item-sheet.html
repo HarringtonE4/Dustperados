@@ -17,7 +17,7 @@
         {{#if (eq item.type "equipment")}}
         <div class="stat-item">
           <label>{{localize "DUSTPERADOS.Item.Equipment.Weight"}}</label>
-          <input type="number" name="system.weight" value="{{item.system.weight}}" data-dtype="Number" />
+          <input type="number" name="system.weight" step="any" value="{{item.system.weight}}" data-dtype="Number" />
         </div>
         <div class="stat-item">
           <label>{{localize "DUSTPERADOS.Item.Equipment.Quantity"}}</label>
@@ -60,9 +60,7 @@
 
     <div class="section-block description-section">
         <h3>{{localize "DUSTPERADOS.Common.Description"}}</h3>
-        <div class="editor">
-            <textarea name="system.description">{{item.system.description}}</textarea>
-        </div>
+        {{editor item.system.description target="system.description" button=true editable=editable engine="prosemirror"}}
     </div>
   </section>
 </form>

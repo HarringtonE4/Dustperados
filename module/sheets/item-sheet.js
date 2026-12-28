@@ -1,51 +1,18 @@
 // Dustperados/module/sheets/item-sheet.js
 
 /**
- * Extend the basic ItemSheet with some improvements.
- * @extends {ItemSheet}
+ * The window that opens when you edit a weapon or a piece of equipment.
+ * Its layout is in templates/item-sheet.html.
  */
-export class DustperadosItemSheet extends ItemSheet {
+export class DustperadosItemSheet extends foundry.appv1.sheets.ItemSheet {
 
     /** @override */
     static get defaultOptions() {
         return foundry.utils.mergeObject(super.defaultOptions, {
             classes: ["dustperados", "sheet", "item"],
-            template: "systems/dustperados/templates/item-sheet.html", // Points to your new HTML
+            template: "systems/dustperados/templates/item-sheet.html",
             width: 520,
-            height: 480,
+            height: 480
         });
-    }
-
-    /** @override */
-    getData() {
-        const data = super.getData();
-        return data;
-    }
-
-    /** @override */
-    activateListeners(html) {
-        super.activateListeners(html);
-
-        // --- IMPORTANT: Use the same HTML injection workaround here if your Item Sheet uses partials ---
-        // If your item-sheet.html eventually uses partials like `{{> "item-details-partial"}}`,
-        // you would implement the fetch and inject logic here, similar to actor-sheet.js.
-        // For now, this basic item sheet doesn't use any partials, so no extra code is needed.
-        // But keep this in mind for the future!
-        // Example:
-        /*
-        const myPartialContainer = html.find("#my-partial-container");
-        if (myPartialContainer.length > 0) {
-            const partialPath = "systems/dustperados/templates/my-item-partial.html";
-            fetch(partialPath)
-                .then(response => response.text())
-                .then(htmlContent => {
-                    const compiledTemplate = Handlebars.compile(htmlContent);
-                    const renderedHtml = compiledTemplate(this.getData()); // Pass item data
-                    myPartialContainer.html(renderedHtml);
-                })
-                .catch(error => console.error("Error loading item partial:", error));
-        }
-        */
-        // --- End HTML injection workaround reminder ---
     }
 }

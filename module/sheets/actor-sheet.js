@@ -2,17 +2,7 @@
 
 import { getSlotKeys, canDualWield, attack, reload, dualWield } from "../combat-actions.js";
 
-/**
- * Cover rules. Each cover lists the hit location die results it blocks.
- * To change a rule later, just edit the numbers here.
- */
-const COVER_RULES = {
-    leftCover:  { label: "Left Cover",  blocks: [1, 2, 5] },
-    rightCover: { label: "Right Cover", blocks: [3, 4, 6] },
-    lowCover:   { label: "Low Cover",   blocks: [1, 2, 3, 4] }
-};
-
-export class DustperadosActorSheet extends ActorSheet {
+export class DustperadosActorSheet extends foundry.appv1.sheets.ActorSheet {
 
     /** @override */
     static get defaultOptions() {
@@ -129,152 +119,10 @@ export class DustperadosActorSheet extends ActorSheet {
     }
 
     /**
-     * When the attacker has targeted more than one token, ask which one
-     * this shot is aimed at. Returns the chosen token, or null if cancelled.
-     * @param {Token[]} targets
-     * @private
-     */
-    async _chooseTarget(targets) {
-        const buttons = targets.map(t => ({
-            action: t.id,
-            label: t.name,
-            callback: () => t
-        }));
-        return foundry.applications.api.DialogV2.wait({
-            window: { title: "Choose Target" },
-            content: "<p>Which target is this shot aimed at?</p>",
-            buttons: buttons,
-            rejectClose: false
-        });
-    }
-    
-    /**
      * Handle clicking the equip button on a weapon inventory row.
      * Two-handed weapons fill both slots with the same item ID.
      * One-handed weapons cycle: unequipped → main hand → off hand → unequipped.
      */
-    async _onDamageRoll(event) {
-        event.preventDefault();
-        const button = event.currentTarget;
-        const itemId = button.dataset.itemId;
-        const damageType = button.dataset.damageType;
-        const weaponDamage = button.dataset.weaponDamage;
-
-        const item = this.actor.items.get(itemId);
-        if (!item) return;
-
-        // NEW: Work out who is being shot at.
-        // 0 targets = no cover check, 1 target = use it, 2+ targets = ask.
-        let target = null;
-        const targets = Array.from(game.user.targets);
-        if (targets.length === 1) {
-            target = targets[0];
-        } else if (targets.length > 1) {
-            target = await this._chooseTarget(targets);
-            if (!target) return; // The player closed the pop-up, so cancel the roll
-        }
-
-        // Determine the hit location die size for this result type
-        let locationDie;
-        if (damageType === "graze")     locationDie = "1d6";
-        else if (damageType === "hit")  locationDie = "1d8";
-        else if (damageType === "crit") locationDie = "1d10";
-
-        const combinedRoll = await new Roll(`${weaponDamage} + ${locationDie}`).evaluate();
-
-        const terms = combinedRoll.terms;
-        const locationTerm = terms[terms.length - 1];
-        const hitLocResult = locationTerm.total;
-        const hitLocation  = this._getHitLocation(hitLocResult);
-
-        // NEW: Check whether the target has a cover that blocks this location roll
-        let blockingCovers = [];
-        if (target?.actor) {
-            blockingCovers = Object.entries(COVER_RULES)
-                .filter(([statusId, rule]) =>
-                    target.actor.statuses.has(statusId) && rule.blocks.includes(hitLocResult))
-                .map(([statusId, rule]) => rule.label);
-        }
-        const targetText = target ? ` → ${target.name}` : "";
-
-        // NEW: If cover blocks the shot, show a "hit the cover" message and stop here
-        if (blockingCovers.length > 0) {
-            const coverFlavorText = `
-                <div class="dustperados-damage-roll">
-                    <h3>${item.name} - Hit Location${targetText}</h3>
-                    <div class="hit-location-result">
-                        <div class="hit-location-die-info">
-                            <small>Hit Location: ${locationDie} → rolled ${hitLocResult} (${hitLocation})</small>
-                        </div>
-                        <div class="hit-location-name">
-                            🧱 <strong>The shot hits the cover!</strong>
-                        </div>
-                        <div class="hit-location-die-info">
-                            <small>Blocked by: ${blockingCovers.join(", ")}</small>
-                        </div>
-                    </div>
-                    <div class="final-damage">
-                        <strong>No damage</strong>
-                    </div>
-                </div>
-            `;
-            combinedRoll.toMessage({
-                speaker: ChatMessage.getSpeaker({ actor: this.actor }),
-                flavor: coverFlavorText
-            });
-            return;
-        }
-
-        // ---- Normal damage (no cover in the way), same as before ----
-        const baseDamage = combinedRoll.total - hitLocResult;
-
-        let finalDamage;
-        let modifierText;
-        let calculationText;
-
-        if (damageType === "graze") {
-            finalDamage     = Math.ceil(baseDamage / 2);
-            modifierText    = "Graze (÷2, round up)";
-            calculationText = `${baseDamage} ÷ 2 = ${finalDamage}`;
-        } else if (damageType === "hit") {
-            finalDamage     = baseDamage;
-            modifierText    = "Hit (normal damage)";
-            calculationText = `${baseDamage}`;
-        } else if (damageType === "crit") {
-            finalDamage     = baseDamage * 2;
-            modifierText    = "Critical (×2)";
-            calculationText = `${baseDamage} × 2 = ${finalDamage}`;
-        }
-
-        const damageFlavorText = `
-            <div class="dustperados-damage-roll">
-                <h3>${item.name} - Damage &amp; Hit Location${targetText}</h3>
-
-                <div class="damage-calculation">
-                    <div><strong>Base Roll:</strong> ${weaponDamage} = ${baseDamage}</div>
-                    <div><strong>Modifier:</strong> ${modifierText}</div>
-                    <div class="calculation">${calculationText}</div>
-                </div>
-                <div class="final-damage">
-                    <strong>💥 Final Damage: ${finalDamage}</strong>
-                </div>
-
-                <div class="hit-location-result">
-                    <div class="hit-location-die-info">
-                        <small>Hit Location: ${locationDie} → rolled ${hitLocResult}</small>
-                    </div>
-                    <div class="hit-location-name">
-                        📍 <strong>${hitLocation}</strong>
-                    </div>
-                </div>
-            </div>
-        `;
-
-        combinedRoll.toMessage({
-            speaker: ChatMessage.getSpeaker({ actor: this.actor }),
-            flavor: damageFlavorText
-        });
-    }
     async _onItemEquip(event) {
         event.preventDefault();
         const itemId = event.currentTarget.dataset.itemId;
@@ -395,7 +243,16 @@ export class DustperadosActorSheet extends ActorSheet {
             if (leftHand && leftHand === rightHand) {
                 await this.actor.update({ "system.equipped.leftHand": slot === "leftHand" ? actorItem.id : "", "system.equipped.rightHand": slot === "rightHand" ? actorItem.id : "" });
             } else {
-                await this.actor.update({ [`system.equipped.${slot}`]: actorItem.id });
+                const updates = { [`system.equipped.${slot}`]: actorItem.id };
+
+                // If this weapon was already in the other hand, move it instead
+                // of copying it. Whatever was in this hand swaps places with it.
+                const otherSlot = slot === "leftHand" ? "rightHand" : "leftHand";
+                const equipped = this.actor.system.equipped;
+                if (equipped[otherSlot] === actorItem.id) {
+                    updates[`system.equipped.${otherSlot}`] = equipped[slot];
+                }
+                await this.actor.update(updates);
             }
         }
     }
@@ -458,63 +315,6 @@ export class DustperadosActorSheet extends ActorSheet {
         // Only update if the value has changed
         if (newValue !== currentValue) {
             await this.actor.update({ 'system.condition.luckjinx': newValue });
-        }
-    }
-
-    /**
-     * Automatically toggles the Luck or Jinx icon on the actor's token
-     * by creating or removing an Active Effect.
-     * @param {number} currentValue The new value of the luckjinx attribute
-     * @private
-     */
-    async _updateLuckJinxIcon(currentValue) {
-        // Prevent concurrent executions with a flag
-        if (this._updatingLuckJinx) return;
-        this._updatingLuckJinx = true;
-
-        try {
-            // Foundry now calls the effect's picture "img" (it used to be "icon")
-            const luckEffectData = {
-                name: 'Luck',
-                img: 'icons/svg/up.svg',
-                statuses: ['luck']
-            };
-            const jinxEffectData = {
-                name: 'Jinx',
-                img: 'icons/svg/down.svg',
-                statuses: ['jinx']
-            };
-
-            // Find existing effects on the actor
-            const existingLuck = this.actor.effects.find(e => e.statuses.has('luck'));
-            const existingJinx = this.actor.effects.find(e => e.statuses.has('jinx'));
-
-            const effectsToDelete = [];
-
-            if (currentValue > 0) {
-                // Remove jinx if present, add luck if missing
-                if (existingJinx) effectsToDelete.push(existingJinx.id);
-                if (!existingLuck) {
-                    await ActiveEffect.create(luckEffectData, { parent: this.actor });
-                }
-            } else if (currentValue < 0) {
-                // Remove luck if present, add jinx if missing
-                if (existingLuck) effectsToDelete.push(existingLuck.id);
-                if (!existingJinx) {
-                    await ActiveEffect.create(jinxEffectData, { parent: this.actor });
-                }
-            } else {
-                // Zero: remove both
-                if (existingLuck) effectsToDelete.push(existingLuck.id);
-                if (existingJinx) effectsToDelete.push(existingJinx.id);
-            }
-
-            // Delete all effects at once to avoid timing issues
-            if (effectsToDelete.length > 0) {
-                await this.actor.deleteEmbeddedDocuments("ActiveEffect", effectsToDelete);
-            }
-        } finally {
-            this._updatingLuckJinx = false;
         }
     }
 }

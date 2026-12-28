@@ -118,9 +118,12 @@ async function rollDamage(item, damageType, weaponDamage) {
 
     // Roll the weapon damage and the hit location die as ONE roll so
     // Dice So Nice shows all the dice together.
+    // "rollData" lets a Damage box use the character's numbers, for example
+    // 1d6 + @abilities.brawn.value
+    const rollData = item.actor?.getRollData() ?? {};
     let combinedRoll;
     try {
-        combinedRoll = await new Roll(`${weaponDamage} + ${locationDie}`).evaluate();
+        combinedRoll = await new Roll(`${weaponDamage} + ${locationDie}`, rollData).evaluate();
     } catch (err) {
         console.error("Dustperados | Bad damage formula:", weaponDamage, err);
         return ui.notifications.error(`"${weaponDamage}" is not a valid damage roll. Check the weapon's Damage field.`);
@@ -143,7 +146,7 @@ async function rollDamage(item, damageType, weaponDamage) {
 
     // If cover blocks the shot, show a "hit the cover" message and stop here
     if (blockingCovers.length > 0) {
-        const coverFlavor = `
+        const coverContent = `
             <div class="dustperados-damage-roll">
                 <h3>${item.name} - Hit Location${targetText}</h3>
                 <div class="hit-location-result">
@@ -162,9 +165,11 @@ async function rollDamage(item, damageType, weaponDamage) {
                 </div>
             </div>
         `;
+        // The message goes in "content" (not "flavor") so Foundry doesn't add its own
+        // big total underneath, which would mix the damage and body part dice together.
         await combinedRoll.toMessage({
             speaker: ChatMessage.getSpeaker({ actor: item.actor }),
-            flavor: coverFlavor
+            content: coverContent
         });
         return;
     }
@@ -173,6 +178,10 @@ async function rollDamage(item, damageType, weaponDamage) {
 
     // Base damage = everything except the location die
     const baseDamage = combinedRoll.total - hitLocResult;
+
+    // Show what each damage die rolled, for example "(dice: 3, 5)"
+    const diceRolled = combinedRoll.dice.slice(0, -1).flatMap(die => die.results.map(r => r.result));
+    const diceText = diceRolled.length ? ` <small>(dice: ${diceRolled.join(", ")})</small>` : "";
 
     let finalDamage;
     let modifierText;
@@ -194,12 +203,12 @@ async function rollDamage(item, damageType, weaponDamage) {
         return ui.notifications.warn("Unknown damage type on this button.");
     }
 
-    const flavor = `
+    const content = `
         <div class="dustperados-damage-roll">
             <h3>${item.name} - Damage &amp; Hit Location${targetText}</h3>
 
             <div class="damage-calculation">
-                <div><strong>Base Roll:</strong> ${weaponDamage} = ${baseDamage}</div>
+                <div><strong>Base Roll:</strong> ${weaponDamage} = ${baseDamage}${diceText}</div>
                 <div><strong>Modifier:</strong> ${modifierText}</div>
                 <div class="calculation">${calculationText}</div>
             </div>
@@ -218,8 +227,9 @@ async function rollDamage(item, damageType, weaponDamage) {
         </div>
     `;
 
+    // As above: "content" keeps Foundry from adding a misleading total.
     await combinedRoll.toMessage({
         speaker: ChatMessage.getSpeaker({ actor: item.actor }),
-        flavor
+        content
     });
-}
+}

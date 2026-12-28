@@ -2,6 +2,8 @@
 
 import { registerSystemSettings } from "./settings.js";
 import { registerChatListeners } from "./chat-damage.js";
+import { getSlotKeys } from "./combat-actions.js";
+import { updateLuckJinxIcon } from "./luck-jinx.js";
 import { DustperadosActorSheet } from "./sheets/actor-sheet.js";
 import { DustperadosItemSheet } from "./sheets/item-sheet.js";
 import DustperadosCharacter from "./data/actor-character.js";
@@ -12,7 +14,7 @@ import DustperadosEquipment from "./data/item-equipment.js";
  * Foundry VTT is initialized.
  * This hook is fired once Foundry has finished its initialization process.
  */
-Hooks.once("init", async function() {
+Hooks.once("init", function() {
     console.log("Dustperados | Initializing Dustperados System (Init Hook)");
 
     registerSystemSettings();
@@ -20,13 +22,13 @@ Hooks.once("init", async function() {
     // Make the "Roll Damage" chat buttons work for everyone
     registerChatListeners();
 
-    Actors.registerSheet("dustperados", DustperadosActorSheet, {
+    foundry.documents.collections.Actors.registerSheet("dustperados", DustperadosActorSheet, {
         types: ["character"],
         makeDefault: true,
         label: "DUSTPERADOS.SheetTitleCharacter"
     });
 
-    Items.registerSheet("dustperados", DustperadosItemSheet, {
+    foundry.documents.collections.Items.registerSheet("dustperados", DustperadosItemSheet, {
         types: ["weapon", "equipment"],
         makeDefault: true,
         label: "DUSTPERADOS.SheetTitleItem"
@@ -43,11 +45,17 @@ Hooks.once("init", async function() {
     };
 
     // Define Custom Status Effects
+    // (Foundry's combat list needs one called "dead" for its Defeated button.)
     const DUSTPERADOS_STATUS_EFFECTS = [
+        {
+            id: 'dead',
+            name: 'DUSTPERADOS.Condition.Dead',
+            img: 'icons/svg/skull.svg'
+        },
         {
             id: 'dying',
             name: 'DUSTPERADOS.Condition.Dying',
-            img: 'icons/svg/skull.svg'
+            img: 'icons/svg/blood.svg'
         },
         {
             id: 'unconscious',
@@ -57,12 +65,12 @@ Hooks.once("init", async function() {
         {
             id: 'leftCover',
             name: 'DUSTPERADOS.Condition.LeftCover',
-            img: 'icons/svg/mage-shield.svg'
+            img: 'systems/dustperados/icons/left-cover.svg'
         },
         {
             id: 'rightCover',
             name: 'DUSTPERADOS.Condition.RightCover',
-            img: 'icons/svg/mage-shield.svg'
+            img: 'systems/dustperados/icons/right-cover.svg'
         },
         {
             id: 'lowCover',
@@ -102,17 +110,15 @@ Hooks.once("init", async function() {
     ];
 
     // Overwrite the default status effects with our custom list
-    CONFIG.statusEffects = DUSTPERADOS_STATUS_EFFECTS;
+    // "showIcon: 2" means "always show the icon". Foundry 14 otherwise hides
+    // the icon of any effect that has no time limit.
+    CONFIG.statusEffects = DUSTPERADOS_STATUS_EFFECTS.map(effect => ({ ...effect, showIcon: 2 }));
 
     // Set initiative formula: d20 + Quickness
     CONFIG.Combat.initiative = {
         formula: "1d20 + @abilities.quickness.value",
         decimals: 2
     };
-
-    // Load any Handlebars partial templates if needed
-    const templatePaths = [];
-    await foundry.applications.handlebars.loadTemplates(templatePaths);
 });
 
 /**
@@ -126,10 +132,7 @@ Hooks.on("updateActor", (actor, updateData, options, userId) => {
     if (userId !== game.user.id) return;
 
     if (updateData.system?.condition?.luckjinx !== undefined) {
-        const sheet = actor.sheet;
-        if (sheet && sheet._updateLuckJinxIcon) {
-            sheet._updateLuckJinxIcon(actor.system.condition.luckjinx);
-        }
+        updateLuckJinxIcon(actor);
     }
 });
 
@@ -150,4 +153,26 @@ Hooks.on("deleteItem", (item, options, userId) => {
     if (equipped.rightHand === item.id) updates["system.equipped.rightHand"] = "";
 
     if (Object.keys(updates).length > 0) actor.update(updates);
+});
+
+/**
+ * When a held weapon is changed between one-handed and two-handed, fix the
+ * hand slots to match. A two-handed weapon fills both hands. A weapon that
+ * became one-handed stays in the main hand only.
+ */
+Hooks.on("updateItem", (item, changes, options, userId) => {
+    if (userId !== game.user.id) return;
+    if (changes.system?.hands === undefined) return;
+
+    const actor = item.parent;
+    if (!actor || actor.type !== "character") return;
+
+    const { leftHand, rightHand } = actor.system.equipped;
+    if (leftHand !== item.id && rightHand !== item.id) return;
+
+    if (item.system.hands === "two") {
+        actor.update({ "system.equipped.leftHand": item.id, "system.equipped.rightHand": item.id });
+    } else if (leftHand === rightHand) {
+        actor.update({ [`system.equipped.${getSlotKeys(actor).off}`]: "" });
+    }
 });

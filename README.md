@@ -1,11 +1,11 @@
-# Dustperados (Foundry VTT v13)
+# Dustperados (Foundry VTT v14)
 
 A Western-themed game system for Foundry VTT. Rolls use a **d20** with
 **Luck/Jinx** and three **damage thresholds** (Graze / Hit / Crit).
 
 ## Install (Development)
 1. Put this folder in your Foundry data folder under `Data/systems/dustperados`.
-2. Start Foundry v13 and pick **Dustperados** as the game system.
+2. Start Foundry v14 and pick **Dustperados** as the game system.
 
 ## How the rules work in the system
 - **Attack roll:** roll 1d20 and compare to the character's Graze / Hit / Crit numbers
@@ -24,7 +24,9 @@ A Western-themed game system for Foundry VTT. Rolls use a **d20** with
 - **Attacks:** a Main Hand Attack and an Off Hand Attack button appear for each hand holding a weapon.
 - **Reload:** the reload button next to a weapon restores shots and
   announces in chat that the player used an action.
-- **Cover:** Left Cover, Right Cover and Low Cover status effects (effects to be added later).
+- **Cover:** target an enemy before clicking **Roll Damage**. If the body part roll lands on a
+  number their cover blocks, the shot hits the cover and does no damage. Left Cover blocks 1, 2, 5.
+  Right Cover blocks 3, 4, 6. Low Cover blocks 1 to 4. Several covers add together.
 - **Dual-Wield shot:** with a one-handed weapon in each hand, one action fires both.
   The main hand shot gets +1 Jinx, the off hand shot gets +2 Jinx.
 
@@ -33,10 +35,12 @@ A Western-themed game system for Foundry VTT. Rolls use a **d20** with
 - `module/dustperados.js` – startup code
 - `module/chat-damage.js` – the Roll Damage chat button and hit locations
 - `module/combat-actions.js` – attack, reload and Dual-Wield rules
+- `module/luck-jinx.js` – keeps the Luck/Jinx icon matching the number
 - `module/sheets/` – the character and item sheet code
 - `module/data/` – what information each character / item stores
 - `templates/` – the layout (HTML) of the sheets
 - `css/dustperados.css` – colors and styling
+- `icons/` – the Left Cover and Right Cover pictures
 - `lang/en.json` – English text
 
 ## License

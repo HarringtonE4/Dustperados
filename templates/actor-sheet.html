@@ -117,7 +117,7 @@
                 {{!-- Description Section --}}
                 <div class="description-section section-block">
                     <h3>{{localize "DUSTPERADOS.Common.Description"}}</h3>
-                    {{editor actor.system.description target="system.description" rollData=rollData button=true owner=owner editable=editable}}
+                    {{editor actor.system.description target="system.description" button=true editable=editable engine="prosemirror"}}
                 </div>
             </div> {{!-- End left-panel --}}
             <div class="right-panel flexcol">
@@ -221,7 +221,7 @@
                             {{#each actor.items as |item id|}}
                             <li class="item flexrow" data-item-id="{{item._id}}" draggable="true">
                                 <div class="item-name flexrow">
-                                    <img class="item-img" src="{{item.img}}" data-edit="img" title="{{item.name}}"/>
+                                    <img class="item-img" src="{{item.img}}" title="{{item.name}}"/>
                                     <h4>{{item.name}}</h4>
                                 </div>
                                 <div class="item-controls">

@@ -1,4 +1,13 @@
 {
+  "TYPES": {
+    "Actor": {
+      "character": "Character"
+    },
+    "Item": {
+      "weapon": "Weapon",
+      "equipment": "Equipment"
+    }
+  },
   "DUSTPERADOS": {
     "Actor": {
       "NamePlaceholder": "Character Name",
@@ -31,6 +40,7 @@
       "Movement": "Movement"
     },
     "Condition": {
+      "Dead": "Dead",
       "Dying": "Dying",
       "Unconscious": "Unconscious",
       "FullCover": "Full Cover",

@@ -7,6 +7,33 @@
 import { getHitLocationDie } from "./chat-damage.js";
 
 /* ------------------------------------------------------------------ */
+/*  One action at a time                                               */
+/* ------------------------------------------------------------------ */
+
+/** Characters whose attack or reload is still being worked out. */
+const busyActors = new Set();
+
+/**
+ * Runs one action for a character and ignores any extra clicks until it is
+ * finished. Without this, a double-click fires twice but uses only one bullet.
+ */
+async function oneAtATime(actor, action) {
+    if (busyActors.has(actor.uuid)) return false;
+    busyActors.add(actor.uuid);
+    try {
+        return await action();
+    } finally {
+        busyActors.delete(actor.uuid);
+    }
+}
+
+/** Uses the number if there is one, otherwise the fallback (for empty boxes). */
+function numberOr(value, fallback) {
+    const number = parseInt(value);
+    return Number.isNaN(number) ? fallback : number;
+}
+
+/* ------------------------------------------------------------------ */
 /*  Hands                                                              */
 /* ------------------------------------------------------------------ */
 
@@ -71,7 +98,11 @@ export function canDualWield(actor) {
  * Main hand attack gets +1 jinx, off hand attack gets +1 jinx plus the
  * normal +1 off-hand jinx (so +2 in total).
  */
-export async function dualWield(actor) {
+export function dualWield(actor) {
+    return oneAtATime(actor, () => doDualWield(actor));
+}
+
+async function doDualWield(actor) {
     if (!canDualWield(actor)) {
         return ui.notifications.warn("Dual-Wield needs a one-handed weapon in each hand.");
     }
@@ -87,8 +118,8 @@ export async function dualWield(actor) {
         }
     }
 
-    await attack(actor, mainItem, { extraJinx: 1, heading: "Dual-Wield (Main Hand)" });
-    await attack(actor, offItem,  { extraJinx: 1, heading: "Dual-Wield (Off Hand)" });
+    await doAttack(actor, mainItem, { extraJinx: 1, heading: "Dual-Wield (Main Hand)" });
+    await doAttack(actor, offItem,  { extraJinx: 1, heading: "Dual-Wield (Off Hand)" });
 }
 
 /* ------------------------------------------------------------------ */
@@ -99,7 +130,11 @@ export async function dualWield(actor) {
  * Reload a weapon. Puts back up to "Reload Amount" shots (never more than
  * the weapon's maximum) and tells the chat the player used an action.
  */
-export async function reload(actor, item) {
+export function reload(actor, item) {
+    return oneAtATime(actor, () => doReload(actor, item));
+}
+
+async function doReload(actor, item) {
     if (!weaponUsesAmmo(item)) {
         return ui.notifications.warn(`${item.name} doesn't use ammo.`);
     }
@@ -109,7 +144,7 @@ export async function reload(actor, item) {
         return ui.notifications.info(`${item.name} is already fully loaded.`);
     }
 
-    const loaded = Math.min(item.system.reload, max - value);
+    const loaded = Math.min(numberOr(item.system.reload, 6), max - value);
     const newValue = value + loaded;
     await item.update({ "system.ammo.value": newValue });
 
@@ -144,7 +179,11 @@ export async function reload(actor, item) {
  * @param {number} [options.extraJinx=0]  extra jinx to add to this attack
  * @param {string} [options.heading=""]   extra text for the chat title
  */
-export async function attack(actor, item, { extraJinx = 0, heading = "" } = {}) {
+export function attack(actor, item, options = {}) {
+    return oneAtATime(actor, () => doAttack(actor, item, options));
+}
+
+async function doAttack(actor, item, { extraJinx = 0, heading = "" } = {}) {
     if (!item || item.type !== "weapon") return false;
 
     // Out of ammo? Block the attack.
@@ -186,9 +225,9 @@ export async function attack(actor, item, { extraJinx = 0, heading = "" } = {}) 
     const roll = await new Roll(rollFormula).evaluate();
     const rollTotal = roll.total;
 
-    const graze = parseInt(actor.system.damageStatus.graze.value) || 0;
-    const hit   = parseInt(actor.system.damageStatus.hit.value)   || 0;
-    const crit  = parseInt(actor.system.damageStatus.crit.value)  || 0;
+    const graze = numberOr(actor.system.damageStatus.graze.value, 7);
+    const hit   = numberOr(actor.system.damageStatus.hit.value, 14);
+    const crit  = numberOr(actor.system.damageStatus.crit.value, 20);
 
     let resultText = "";
     let resultClass = "";
@@ -261,4 +300,4 @@ export async function attack(actor, item, { extraJinx = 0, heading = "" } = {}) 
     });
 
     return true;
-}
+}
