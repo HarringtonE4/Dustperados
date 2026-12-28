@@ -10,6 +10,12 @@
 //   targetUuid  who was hit ("" if nobody was targeted)
 //   hits        the damage for each body part, such as [{ part: "body", amount: 3 }]
 //   applied     what was really taken off, or null if it hasn't been applied
+//   madeDying   true if this damage gave the target the Dying condition
+//
+// The rules it follows:
+// - Damage to an arm or leg that is already destroyed (at 0) goes to the body.
+// - Damage to a part the creature doesn't have (a maximum of 0) goes to the body.
+// - When the body reaches 0, the target is Dying.
 
 import { chooseTarget } from "./weapon-rules.js";
 
@@ -22,6 +28,8 @@ const BODY_PARTS = {
     leftLeg: "Left Leg",
     rightLeg: "Right Leg"
 };
+
+const LIMBS = ["leftArm", "rightArm", "leftLeg", "rightLeg"];
 
 /** The name of the request a player's computer sends to the GM's. */
 const QUERY = "dustperados.applyDamage";
@@ -72,7 +80,7 @@ export function addDamageButtons(message, html) {
     if (damage.applied) {
         const result = document.createElement("div");
         result.classList.add("apply-damage-result");
-        for (const line of describeResult(target, damage.applied, ownsTarget)) {
+        for (const line of describeResult(target, damage, ownsTarget)) {
             const row = document.createElement("div");
             row.textContent = line;
             result.append(row);
@@ -101,13 +109,22 @@ export function addDamageButtons(message, html) {
  * Says what happened. Only people who can open the target's sheet see its
  * health, so an enemy's health stays secret from the players.
  */
-function describeResult(target, applied, showHealth) {
-    return applied.map(({ part, amount, before, after }) => {
-        const start = `${target?.name ?? "Target"}: ${amount} damage to ${BODY_PARTS[part]}`;
-        if (!showHealth) return start;
-        const extra = amount - (before - after);
-        return `${start} (${before} → ${after}${extra > 0 ? `, ${extra} more than it had left` : ""})`;
+function describeResult(target, { applied, madeDying }, showHealth) {
+    const name = target?.name ?? "Target";
+    const lines = applied.map(({ part, amount, before, after, redirect }) => {
+        let line = `${name}: ${amount} damage to ${BODY_PARTS[part]}`;
+        if (showHealth) {
+            const extra = amount - (before - after);
+            line += ` (${before} → ${after}${extra > 0 ? `, ${extra} more than it had left` : ""})`;
+        }
+        if (redirect) {
+            const aimedPart = BODY_PARTS[redirect.from];
+            line += redirect.missing ? `, because it has no ${aimedPart}` : `, because the ${aimedPart} is already destroyed`;
+        }
+        return line;
     });
+    if (madeDying) lines.push(`${name} is Dying`);
+    return lines;
 }
 
 async function onClick(message, undo) {
@@ -148,6 +165,19 @@ async function onClick(message, undo) {
 /* ------------------------------------------------------------------ */
 
 /**
+ * Decides which body part really takes a hit.
+ * @returns {{part: string, redirect: object|null}}   "redirect" says why it moved to the body
+ */
+function findDamagedPart(part, health) {
+    if (part === "body") return { part, redirect: null };
+
+    const missing = health[part].max <= 0;
+    const destroyed = LIMBS.includes(part) && health[part].value <= 0;
+    if (!missing && !destroyed) return { part, redirect: null };
+    return { part: "body", redirect: { from: part, missing } };
+}
+
+/**
  * Takes the damage off the target, or puts it back.
  * Runs on the computer of someone who is allowed to change the target.
  * @returns {Promise<string>}   what went wrong, or "" if it worked
@@ -164,26 +194,46 @@ async function changeDamage(message, targetUuid, undo) {
         const health = actor?.system.hitLocations;
         if (!health) return "That target has no body parts to damage.";
 
-        const updates = {};
+        // Each part's health, changed step by step below. (A shotgun can hit the
+        // body twice, once directly and once through a destroyed limb.)
+        const newHealth = Object.fromEntries(Object.keys(BODY_PARTS).map(part => [part, health[part].value]));
         let applied = null;
         if (undo) {
             // Put back only what was taken off, in case the health changed since
-            for (const { part, before, after } of damage.applied) {
-                updates[`system.hitLocations.${part}.value`] = health[part].value + (before - after);
-            }
+            for (const { part, before, after } of damage.applied) newHealth[part] += before - after;
         } else {
-            applied = damage.hits.map(({ part, amount }) => {
-                const before = health[part].value;
+            applied = damage.hits.map(hit => {
+                const { part, redirect } = findDamagedPart(hit.part, health);
+                const before = newHealth[part];
                 // Health stops at 0. (If it was already below 0, leave it there.)
-                const after = Math.min(before, Math.max(0, before - amount));
-                updates[`system.hitLocations.${part}.value`] = after;
-                return { part, amount, before, after };
+                const after = Math.min(before, Math.max(0, before - hit.amount));
+                newHealth[part] = after;
+                return { part, amount: hit.amount, before, after, redirect };
             });
         }
 
+        const updates = {};
+        for (const { part } of applied ?? damage.applied) {
+            updates[`system.hitLocations.${part}.value`] = newHealth[part];
+        }
         await actor.update(updates);
+
+        // A destroyed body means Dying. Undo takes that away again, but only if
+        // this damage caused it and the body is back above 0.
+        let madeDying = false;
+        if (undo) {
+            if (damage.madeDying && newHealth.body > 0) {
+                await actor.toggleStatusEffect("dying", { active: false });
+            }
+        } else if (applied.some(({ part }) => part === "body") && health.body.max > 0 && newHealth.body <= 0
+            && !actor.statuses.has("dying") && !actor.statuses.has("dead")) {
+            await actor.toggleStatusEffect("dying", { active: true });
+            madeDying = true;
+        }
+
         await message.update({
             "flags.dustperados.damage.applied": applied,
+            "flags.dustperados.damage.madeDying": madeDying,
             "flags.dustperados.damage.targetUuid": targetUuid
         });
         return "";

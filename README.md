@@ -16,7 +16,8 @@ A Western-themed game system for Foundry VTT. Rolls use a **d20** with
   (rounded up), Hit = normal, Crit = double. A hit location die rolls at the same time
   (Graze d6, Hit d8, Crit d10).
 - **Apply Damage:** a button on the damage card takes the damage off the body part that was hit (no lower
-  than 0). Undo Damage puts it back. A GM must be online for players to use it on characters they don't own.
+  than 0). If that arm or leg is already destroyed, or the creature doesn't have that part, the damage goes to
+  the body. A body at 0 makes the target Dying. Undo Damage puts it all back. A GM must be online for players to use it on characters they don't own.
 - **Initiative:** 1d20 + Quickness.
 - **Distances:** everything is in yards, and one square on the map is 1 yard. New scenes start out that way.
 - **Movement:** half of Quickness, rounded up (shown on the sheet).
