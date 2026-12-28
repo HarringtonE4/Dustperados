@@ -17,11 +17,14 @@ A Western-themed game system for Foundry VTT. Rolls use a **d20** with
   (Graze d6, Hit d8, Crit d10).
 - **Apply Damage:** a button on the damage card takes the damage off the body part that was hit (no lower
   than 0). If that arm or leg is already destroyed, or the creature doesn't have that part, the damage goes to
-  the body. A head or body at 0 makes the target Dying. Undo Damage puts it all back. A GM must be online for players to use it on characters they don't own.
+  the body. Leftover damage from a hit that destroys an arm or leg goes to the body too. A head or body at 0 makes the target Dying. Undo Damage puts it all back. A GM must be online for players to use it on characters they don't own.
 - **Initiative:** 1d20 + Quickness.
 - **Distances:** everything is in yards, and one square on the map is 1 yard. New scenes start out that way.
 - **Long shots:** each range band past a weapon's range adds 1 Jinx. A band is one more length of that range,
-  so a Pistol (25) gets +1 from 26 to 50 yards and +2 from 51 to 75. With no target, nothing is added.
+  so a Pistol (10) gets +1 from 11 to 20 yards and +2 from 21 to 30. With no target, nothing is added.
+  A shotgun loses a damage die per band instead.
+- **Thrown weapons:** after a melee weapon is thrown, it shows as Thrown on the sheet and can't be used until
+  someone clicks Recover.
 - **Movement:** half of Quickness, rounded up (shown on the sheet).
 - **Hands:** each character is right- or left-handed. The dominant hand is the **Main hand**.
   Attacking with the **Off hand** adds +1 Jinx. Two-handed weapons use both hands.

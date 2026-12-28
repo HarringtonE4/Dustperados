@@ -654,6 +654,67 @@
     transform: translateY(1px);
 }
 
+.leather-sheet .sheet-btn:disabled {
+    filter: grayscale(0.7) brightness(0.6);
+    cursor: not-allowed;
+}
+
+/* ===== Thrown weapons: dark, with a red word on top and a Recover button ===== */
+
+.leather-sheet .is-thrown {
+    position: relative;
+}
+
+.leather-sheet .is-thrown > * {
+    filter: brightness(0.4);
+}
+
+.leather-sheet .is-thrown > .thrown-word {
+    position: absolute;
+    inset: 0 150px 0 0; /* leave the buttons on the right uncovered */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    filter: none;
+    color: #ff3b30;
+    font-family: "Dustperados Title", serif;
+    font-size: 34px;
+    line-height: 1;
+    text-shadow: 0 0 4px #000, 0 2px 4px #000;
+    transform: rotate(-6deg);
+    pointer-events: none;
+}
+
+.leather-sheet .is-thrown > .item-recover {
+    position: relative;
+    order: 1;
+    flex: none;
+    width: auto;
+    height: 34px;
+    padding: 0 12px;
+    filter: none;
+    font-size: 15px;
+}
+
+.leather-sheet .item.is-thrown > .thrown-word {
+    right: 130px;
+    font-size: 23px;
+}
+
+.leather-sheet .item.is-thrown > .item-recover {
+    height: 26px;
+    padding: 0 8px;
+    font-size: 14px;
+}
+
+/* The buttons that still work stay bright */
+.leather-sheet .is-thrown > .slot-buttons,
+.leather-sheet .is-thrown > a {
+    position: relative;
+    order: 2;
+    filter: none;
+}
+
 /* ===== Description ===== */
 
 .leather-sheet .description {

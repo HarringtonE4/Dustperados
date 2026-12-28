@@ -118,6 +118,8 @@
       "OffAttack": "Off Attack",
       "FistAttack": "Fist Attack",
       "StockAttack": "Gun Stock",
+      "Thrown": "Thrown",
+      "Recover": "Recover",
       "StockAttackHint": "Hit with the stock of the gun instead of shooting. Melee, uses no ammo."
     }
   }

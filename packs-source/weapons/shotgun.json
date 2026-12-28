@@ -8,7 +8,7 @@
     "notes": "-1d4 damage for every range band of distance. Damage is always split in half between limb and body (body takes more) due to pellet spread.",
     "value": 12,
     "damage": "4d4",
-    "range": "10",
+    "range": "5",
     "hands": "two",
     "ammo": {
       "value": 2,
@@ -34,6 +34,6 @@
   "_stats": {
     "coreVersion": "14.368",
     "systemId": "dustperados",
-    "systemVersion": "0.4.0"
+    "systemVersion": "0.12.0"
   }
 }

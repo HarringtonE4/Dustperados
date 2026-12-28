@@ -8,7 +8,7 @@
     "notes": "1x Jinx if the target is in melee.",
     "value": 16,
     "damage": "1d8",
-    "range": "50",
+    "range": "20",
     "hands": "two",
     "ammo": {
       "value": 8,
@@ -34,6 +34,6 @@
   "_stats": {
     "coreVersion": "14.368",
     "systemId": "dustperados",
-    "systemVersion": "0.4.0"
+    "systemVersion": "0.12.0"
   }
 }

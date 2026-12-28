@@ -94,7 +94,7 @@
         "notes": "",
         "value": 14,
         "damage": "1d6",
-        "range": "25",
+        "range": "10",
         "hands": "one",
         "ammo": {
           "value": 6,
@@ -120,7 +120,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.12.0",
         "compendiumSource": "Compendium.dustperados.weapons.Item.KmCjfD6xWIOcoOU6"
       }
     },
@@ -134,7 +134,7 @@
         "notes": "1x Jinx if the target is in melee.",
         "value": 16,
         "damage": "1d8",
-        "range": "50",
+        "range": "20",
         "hands": "two",
         "ammo": {
           "value": 8,
@@ -160,7 +160,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.12.0",
         "compendiumSource": "Compendium.dustperados.weapons.Item.kW0qkuUWo78S6EES"
       }
     },
@@ -200,7 +200,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.12.0",
         "compendiumSource": "Compendium.dustperados.weapons.Item.dOmN45ZOZsZsW1Fu"
       }
     },
@@ -226,7 +226,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.12.0",
         "compendiumSource": "Compendium.dustperados.equipment.Item.vfMVw2Otk5wHNMwt"
       }
     },
@@ -252,7 +252,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.12.0",
         "compendiumSource": "Compendium.dustperados.equipment.Item.s4NoDkRvGyNVyVsr"
       }
     },
@@ -278,7 +278,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.12.0",
         "compendiumSource": "Compendium.dustperados.equipment.Item.8Pi6SDFj6lZfRBr8"
       }
     },
@@ -304,7 +304,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.12.0",
         "compendiumSource": "Compendium.dustperados.equipment.Item.eFqSA7zyxOb1Ru41"
       }
     }
@@ -319,6 +319,6 @@
   "_stats": {
     "coreVersion": "14.368",
     "systemId": "dustperados",
-    "systemVersion": "0.4.0"
+    "systemVersion": "0.12.0"
   }
 }

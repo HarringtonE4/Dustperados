@@ -103,6 +103,18 @@ export function getAttackModes(item) {
     return modes;
 }
 
+/** True if this weapon was thrown and hasn't been picked up yet. Warns the player. */
+function isStillThrown(item) {
+    if (!item.system.thrown) return false;
+    ui.notifications.warn(`${item.name} was thrown. Click Recover to pick it up first.`);
+    return true;
+}
+
+/** Pick up a thrown weapon, so it can be used again. */
+export function recover(item) {
+    return item.update({ "system.thrown": false });
+}
+
 /** The weapon's range with its unit: "50 yd". Text that isn't just a number is left as typed. */
 function getRangeInYards(item) {
     const range = String(item.system.range).trim();
@@ -174,6 +186,8 @@ async function doDualWield(actor) {
     const { main, off } = getSlotKeys(actor);
     const mainItem = actor.items.get(actor.system.equipped[main]);
     const offItem  = actor.items.get(actor.system.equipped[off]);
+
+    if (isStillThrown(mainItem) || isStillThrown(offItem)) return;
 
     const mainMode = await chooseMode(mainItem);
     if (!mainMode) return;
@@ -269,6 +283,7 @@ const FIST = { name: "Fist", damage: "1 + Brawn" };
 export function attack(actor, item) {
     return oneAtATime(actor, "attack", async () => {
         if (!item || item.type !== "weapon") return false;
+        if (isStillThrown(item)) return false;
 
         const mode = await chooseMode(item);
         if (!mode) return false;
@@ -438,6 +453,11 @@ async function rollAttack(actor, item, mode, { shot = {}, withStock = false, ext
         const shotsLeft = item.system.ammo.value - 1;
         await item.update({ "system.ammo.value": shotsLeft });
         ammoHtml = `<div class="threshold-info"><small>Ammo: ${shotsLeft}/${item.system.ammo.max}</small></div>`;
+    }
+
+    // --- Throwing a melee weapon leaves it out of reach ------------
+    if (item && mode === "ranged" && getAttackModes(item).includes("melee")) {
+        await item.update({ "system.thrown": true });
     }
 
     // Say how it was used if the weapon can do both

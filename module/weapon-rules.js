@@ -80,8 +80,9 @@ function countRangeBands(distance, bandSize) {
 
 /**
  * Works out the distance and a weapon's special rules before a ranged or thrown
- * attack. Every ranged attack gets 1 jinx for each range band past the weapon's
- * range, so a range of 25 means +1 jinx from 26 to 50 yards, +2 from 51 to 75.
+ * attack. A ranged attack gets 1 jinx for each range band past the weapon's range,
+ * so a range of 10 means +1 jinx from 11 to 20 yards, +2 from 21 to 30. A shotgun
+ * loses a damage die for each band instead.
  *
  * @returns {Promise<object|null>} null if the attack is refused or cancelled, otherwise:
  *   jinxNotes   the extra jinx: a list of { reason, amount }
@@ -124,10 +125,7 @@ export async function prepareShot(actor, item, mode) {
         ui.notifications.info(`${item.name}: +1 Jinx, because the target is in melee (within ${MELEE_DISTANCE} yard).`);
     }
 
-    // --- Past the weapon's range ---
-    // With no target on the map there is nothing to measure, so roll normally
     const range = parseFloat(item.system.range) || 0;
-    let bandsPastRange = distance !== null && range > 0 ? countRangeBands(distance, range) : 0;
 
     // --- Damage drops with distance (Shotgun) ---
     if (spread) {
@@ -145,9 +143,12 @@ export async function prepareShot(actor, item, mode) {
             return null;
         }
         shot.rangeBands = bands;
-        bandsPastRange = bands;
+        return shot;
     }
 
+    // --- Past the weapon's range (everything else) ---
+    // With no target on the map there is nothing to measure, so roll normally
+    const bandsPastRange = distance !== null && range > 0 ? countRangeBands(distance, range) : 0;
     if (bandsPastRange > 0) {
         const bandText = `${bandsPastRange} range band${bandsPastRange > 1 ? "s" : ""}`;
         shot.jinxNotes.push({ reason: `Past range (${bandText})`, amount: bandsPastRange });

@@ -62,9 +62,13 @@
             </div>
 
             {{#each equippedSlots as |slot|}}
-            <div class="equipped-slot {{#if slot.locked}}equipped-slot--locked{{/if}}" data-slot="{{slot.key}}">
+            <div class="equipped-slot {{#if slot.locked}}equipped-slot--locked{{/if}} {{#if slot.item.thrown}}is-thrown{{/if}}" data-slot="{{slot.key}}">
                 {{#if slot.item}}
                 <img class="weapon-img" src="{{slot.item.img}}" alt="" />
+                {{#if slot.item.thrown}}
+                <span class="thrown-word">{{localize "DUSTPERADOS.Equipped.Thrown"}}</span>
+                <button type="button" class="sheet-btn item-recover" data-item-id="{{slot.item.id}}">{{localize "DUSTPERADOS.Equipped.Recover"}}</button>
+                {{/if}}
                 <div class="weapon-info">
                     <span class="slot-label">{{slot.label}}</span>
                     <span class="weapon-name" title="{{slot.item.notes}}">{{slot.item.name}}</span>
@@ -100,7 +104,7 @@
                 {{/if}}
                 {{#each equippedSlots as |slot|}}
                     {{#if slot.item}}
-                    <button type="button" class="sheet-btn attack-btn" data-role="{{slot.role}}">
+                    <button type="button" class="sheet-btn attack-btn" data-role="{{slot.role}}" {{#if slot.item.thrown}}disabled{{/if}}>
                         <i class="fas fa-crosshairs"></i> {{slot.attackLabel}}
                     </button>
                     {{#if slot.item.stockDamage}}
@@ -145,10 +149,13 @@
                 <h2>{{localize "DUSTPERADOS.Item.Items"}}</h2>
                 <ol class="item-list">
                     {{#each actor.items as |item id|}}
-                    <li class="item" data-item-id="{{item._id}}" draggable="true">
+                    <li class="item {{#if item.system.thrown}}is-thrown{{/if}}" data-item-id="{{item._id}}" draggable="true">
                         <img src="{{item.img}}" alt="" draggable="false" />
                         <span class="item-name" title="{{item.name}}">{{item.name}}</span>
-                        {{#if (eq item.type "weapon")}}
+                        {{#if item.system.thrown}}
+                        <span class="thrown-word">{{localize "DUSTPERADOS.Equipped.Thrown"}}</span>
+                        <button type="button" class="sheet-btn item-recover" data-item-id="{{item._id}}">{{localize "DUSTPERADOS.Equipped.Recover"}}</button>
+                        {{else if (eq item.type "weapon")}}
                         <a class="item-equip" data-item-id="{{item._id}}" title="{{localize 'DUSTPERADOS.Equipped.Equip'}}"><i class="fas fa-hand"></i></a>
                         {{/if}}
                         <a class="item-edit" title="{{localize 'DUSTPERADOS.Item.Edit'}}"><i class="fas fa-pen"></i></a>

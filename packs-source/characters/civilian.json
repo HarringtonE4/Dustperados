@@ -106,7 +106,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.12.0",
         "compendiumSource": "Compendium.dustperados.equipment.Item.E4QsesCv6bjYBZ4R"
       }
     },
@@ -132,7 +132,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.12.0",
         "compendiumSource": "Compendium.dustperados.equipment.Item.eFqSA7zyxOb1Ru41"
       }
     }
@@ -147,6 +147,6 @@
   "_stats": {
     "coreVersion": "14.368",
     "systemId": "dustperados",
-    "systemVersion": "0.4.0"
+    "systemVersion": "0.12.0"
   }
 }

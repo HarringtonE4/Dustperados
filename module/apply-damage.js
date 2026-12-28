@@ -14,6 +14,7 @@
 //
 // The rules it follows:
 // - Damage to an arm or leg that is already destroyed (at 0) goes to the body.
+// - When a hit destroys an arm or leg, the leftover damage goes to the body.
 // - Damage to a part the creature doesn't have (a maximum of 0) goes to the body.
 // - When the head or body reaches 0, the target is Dying.
 
@@ -122,7 +123,9 @@ function describeResult(target, { applied, madeDying }, showHealth) {
         }
         if (redirect) {
             const aimedPart = BODY_PARTS[redirect.from];
-            line += redirect.missing ? `, because it has no ${aimedPart}` : `, because the ${aimedPart} is already destroyed`;
+            if (redirect.missing) line += `, because it has no ${aimedPart}`;
+            else if (redirect.leftover) line += `, left over from the ${aimedPart}`;
+            else line += `, because the ${aimedPart} is already destroyed`;
         }
         return line;
     });
@@ -168,16 +171,22 @@ async function onClick(message, undo) {
 /* ------------------------------------------------------------------ */
 
 /**
- * Decides which body part really takes a hit.
- * @returns {{part: string, redirect: object|null}}   "redirect" says why it moved to the body
+ * Decides which body parts really take a hit. Usually that is the part that was
+ * hit, but some or all of the damage can move on to the body.
+ * @returns {{part: string, amount: number, redirect: object|null}[]}
+ *          "redirect" says why the damage moved to the body
  */
-function findDamagedPart(part, health) {
-    if (part === "body") return { part, redirect: null };
-
-    const missing = health[part].max <= 0;
-    const destroyed = LIMBS.includes(part) && health[part].value <= 0;
-    if (!missing && !destroyed) return { part, redirect: null };
-    return { part: "body", redirect: { from: part, missing } };
+function spreadHit({ part, amount }, health) {
+    const { value, max } = health[part];
+    if (part === "body") return [{ part, amount, redirect: null }];
+    if (max <= 0) return [{ part: "body", amount, redirect: { from: part, missing: true } }];
+    if (!LIMBS.includes(part)) return [{ part, amount, redirect: null }];
+    if (value <= 0) return [{ part: "body", amount, redirect: { from: part } }];
+    if (amount <= value) return [{ part, amount, redirect: null }];
+    return [
+        { part, amount: value, redirect: null },
+        { part: "body", amount: amount - value, redirect: { from: part, leftover: true } }
+    ];
 }
 
 /**
@@ -205,13 +214,12 @@ async function changeDamage(message, targetUuid, undo) {
             // Put back only what was taken off, in case the health changed since
             for (const { part, before, after } of damage.applied) newHealth[part] += before - after;
         } else {
-            applied = damage.hits.map(hit => {
-                const { part, redirect } = findDamagedPart(hit.part, health);
+            applied = damage.hits.flatMap(hit => spreadHit(hit, health)).map(({ part, amount, redirect }) => {
                 const before = newHealth[part];
                 // Health stops at 0. (If it was already below 0, leave it there.)
-                const after = Math.min(before, Math.max(0, before - hit.amount));
+                const after = Math.min(before, Math.max(0, before - amount));
                 newHealth[part] = after;
-                return { part, amount: hit.amount, before, after, redirect };
+                return { part, amount, before, after, redirect };
             });
         }
 
@@ -231,7 +239,7 @@ async function changeDamage(message, targetUuid, undo) {
             }
         } else if (applied.some(({ part }) => VITAL_PARTS.includes(part) && isDestroyed(part))
             && !actor.statuses.has("dying") && !actor.statuses.has("dead")) {
-            await actor.toggleStatusEffect("dying", { active: true });
+            await actor.toggleStatusEffect("dying", { active: true, overlay: true });
             madeDying = true;
         }
 

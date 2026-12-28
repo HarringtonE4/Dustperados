@@ -126,6 +126,13 @@ Hooks.once("init", function() {
 });
 
 /**
+ * Always show Dying as one large icon over the whole token, however it was added.
+ */
+Hooks.on("preCreateActiveEffect", effect => {
+    if (effect.statuses.has("dying")) effect.updateSource({ "flags.core.overlay": true });
+});
+
+/**
  * When an actor's Luck/Jinx value changes, update the Luck/Jinx icon.
  *
  * Every connected player's computer hears about every change. Without the

@@ -1,6 +1,6 @@
 // Dustperados/module/sheets/actor-sheet.js
 
-import { getSlotKeys, canDualWield, getRangeText, attack, fistAttack, stockStrike, reload, dualWield } from "../combat-actions.js";
+import { getSlotKeys, canDualWield, getRangeText, attack, fistAttack, stockStrike, reload, recover, dualWield } from "../combat-actions.js";
 import { tidyDamage } from "../damage-text.js";
 
 /** The sheet's design size. It is made bigger or smaller to fit the window. */
@@ -90,11 +90,13 @@ export class DustperadosActorSheet extends foundry.appv1.sheets.ActorSheet {
             this._buildSlot(off, "off", twoHandedLock)
         ];
 
-        // With no weapon in either hand, show a Fist Attack button instead
-        context.unarmed = !context.equippedSlots.some(slot => slot.item);
+        // With no weapon in either hand, show a Fist Attack button instead.
+        // A thrown weapon is no longer in the hand.
+        const inHand = context.equippedSlots.filter(slot => slot.item && !slot.item.thrown);
+        context.unarmed = inHand.length === 0;
 
         // Show the Dual-Wield button only when it can be used
-        context.canDualWield = canDualWield(this.actor);
+        context.canDualWield = canDualWield(this.actor) && inHand.length === 2;
         return context;
     }
 
@@ -121,6 +123,7 @@ export class DustperadosActorSheet extends foundry.appv1.sheets.ActorSheet {
                 img: item.img,
                 damage: tidyDamage(item.system.damage) || "No damage",
                 notes: item.system.notes,
+                thrown: item.system.thrown,
                 range: getRangeText(item),
                 stockDamage: tidyDamage(item.system.stockDamage),
                 usesAmmo: item.system.ammo?.max > 0,
@@ -212,6 +215,7 @@ export class DustperadosActorSheet extends foundry.appv1.sheets.ActorSheet {
         html.find('.item-delete').on('click', this._onItemDelete.bind(this));
         html.find('.attack-btn').on('click', this._onSlotAttack.bind(this));
         html.find('.item-reload').on('click', this._onItemReload.bind(this));
+        html.find('.item-recover').on('click', this._onItemRecover.bind(this));
         html.find('.dual-wield-btn').on('click', this._onDualWield.bind(this));
         html.find('.item-equip').on('click', this._onItemEquip.bind(this));
         html.find('.equipped-unequip').on('click', this._onUnequip.bind(this));
@@ -419,6 +423,15 @@ export class DustperadosActorSheet extends foundry.appv1.sheets.ActorSheet {
         if (!item) return;
 
         await reload(this.actor, item);
+    }
+
+    /**
+     * Pick up a weapon that was thrown.
+     */
+    async _onItemRecover(event) {
+        event.preventDefault();
+        const item = this.actor.items.get(event.currentTarget.dataset.itemId);
+        if (item) await recover(item);
     }
 
     /**

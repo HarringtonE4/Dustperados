@@ -19,6 +19,9 @@ export default class DustperadosWeapon extends foundry.abstract.TypeDataModel {
       // Shotgun: loses a damage die per range band, and splits damage between limb and body
       spread: new fields.BooleanField({required: true, initial: false}),
 
+      // True after a melee weapon is thrown, until someone picks it up again
+      thrown: new fields.BooleanField({required: true, initial: false}),
+
       // Damage when a gun's stock is used as a club, such as "1d4". Empty = it can't be.
       stockDamage: new fields.StringField({required: true, initial: "", blank: true}),
 
@@ -53,6 +56,8 @@ export default class DustperadosWeapon extends foundry.abstract.TypeDataModel {
   async _preCreate(data, options, user) {
     const allowed = await super._preCreate(data, options, user);
     if (allowed === false) return false;
+    // A copy given to someone else starts out in their hands
+    if (this.thrown) this.parent.updateSource({ "system.thrown": false });
     if (data.system?.melee === undefined && data.system?.ranged === undefined) {
       this.parent.updateSource({ "system.melee": false, "system.ranged": true });
     }

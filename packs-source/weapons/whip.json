@@ -8,7 +8,7 @@
     "notes": "Max range 10 yards. Cannot be used against targets in melee.",
     "value": 1.5,
     "damage": "1d4",
-    "range": "10",
+    "range": "5",
     "hands": "one",
     "ammo": {
       "value": 0,
@@ -34,6 +34,6 @@
   "_stats": {
     "coreVersion": "14.368",
     "systemId": "dustperados",
-    "systemVersion": "0.4.0"
+    "systemVersion": "0.12.0"
   }
 }
