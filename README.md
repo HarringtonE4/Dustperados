@@ -25,6 +25,7 @@ A Western-themed game system for Foundry VTT. Rolls use a **d20** with
   A shotgun loses a damage die per band instead.
 - **Thrown weapons:** after a melee weapon is thrown, it shows as Thrown on the sheet and can't be used until
   someone clicks Recover.
+- **New characters:** while every ability is 0, a die to the left of the cards rolls 3d6 for each one.
 - **Movement:** half of Quickness, rounded up (shown on the sheet).
 - **Hands:** each character is right- or left-handed. The dominant hand is the **Main hand**.
   Attacking with the **Off hand** adds +1 Jinx. Two-handed weapons use both hands.
@@ -60,6 +61,7 @@ The same rules, in simple terms and with links, are in the game: open the **Rule
 - `module/chat-damage.js` – the Roll Damage chat button and hit locations
 - `module/apply-damage.js` – the Apply Damage and Undo buttons
 - `module/combat-actions.js` – attack, reload and Dual-Wield rules
+- `module/roll-abilities.js` – the die that rolls a new character's abilities
 - `module/luck-jinx.js` – keeps the Luck/Jinx icon matching the number
 - `module/weapon-rules.js` – the special rules checked before a ranged attack
 - `module/damage-text.js` – turns `1d6 + Brawn` into something Foundry can roll

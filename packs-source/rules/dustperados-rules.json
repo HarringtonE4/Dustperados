@@ -24,7 +24,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.13.0"
+        "systemVersion": "0.14.0"
       }
     },
     {
@@ -48,7 +48,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.13.0"
+        "systemVersion": "0.14.0"
       }
     },
     {
@@ -72,7 +72,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.13.0"
+        "systemVersion": "0.14.0"
       }
     },
     {
@@ -96,7 +96,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.13.0"
+        "systemVersion": "0.14.0"
       }
     },
     {
@@ -110,7 +110,7 @@
       },
       "text": {
         "format": 1,
-        "content": "<h2>Abilities</h2><p>Your character has five abilities. A higher number is better.</p><p>For a new character, roll 3d6 for each ability. That means roll three 6-sided dice and add them up, so each one starts between 3 and 18.</p><table><thead><tr><th>Ability</th><th>What it does in the rules now</th></tr></thead><tbody><tr><td>Brawn</td><td>Adds to @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.Glyw8p15Q4IL9tII#fists]{fist} damage, and to any weapon with “+ Brawn” in its Damage box</td></tr><tr><td>Quickness</td><td>Sets your @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.dkia2DneGxtB7pTp#turn-order]{turn order} and @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.dkia2DneGxtB7pTp#movement]{Movement}</td></tr><tr><td>Resolve</td><td>Adds Body health to @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.IXhTBSCwcx9bXRwH#enemy-health]{enemies}</td></tr><tr><td>Charm</td><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.dB79Hq9pndxNZY0p#ability-and-skill-rolls]{Nothing yet}</td></tr><tr><td>Wits</td><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.dB79Hq9pndxNZY0p#ability-and-skill-rolls]{Nothing yet}</td></tr></tbody></table><h2>Turn order</h2><p>Roll a d20 and add your Quickness. The highest number goes first.</p><h2>Movement</h2><p>Your Movement is half of your Quickness, rounded up. The sheet works it out for you. With 11 Quickness you have 6 Movement.</p><p>It’s how many yards you can go with one @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#move]{Move}, @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#charge]{Charge} or @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#slide]{Slide} action. One square on the map is 1 yard. The game doesn’t stop you from going farther.</p><h2>Health</h2><p>You don’t have one health number. Your head, body, arms and legs each have their own. The first number is what’s left and the second is the most it can be. When one reaches 0, it’s @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.9FKJMuS7h2M2lXHS#destroyed-body-parts]{destroyed}.</p><h2>Graze, Hit and Crit</h2><p>These three numbers decide how good your attack rolls need to be. See @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.Glyw8p15Q4IL9tII#your-three-numbers]{how they work}.</p><h2>Right or left handed</h2><p>Choose which hand is your main hand. The other one is your off hand, and it’s @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.2PeXImK2351OB2RF#off-hand]{worse at attacking}.</p>"
+        "content": "<h2>Abilities</h2><p>Your character has five abilities. A higher number is better.</p><p>For a new character, roll 3d6 for each ability. That means roll three 6-sided dice and add them up, so each one starts between 3 and 18. The die to the left of the cards on the sheet does it for you. It’s only there while all five are 0.</p><table><thead><tr><th>Ability</th><th>What it does in the rules now</th></tr></thead><tbody><tr><td>Brawn</td><td>Adds to @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.Glyw8p15Q4IL9tII#fists]{fist} damage, and to any weapon with “+ Brawn” in its Damage box</td></tr><tr><td>Quickness</td><td>Sets your @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.dkia2DneGxtB7pTp#turn-order]{turn order} and @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.dkia2DneGxtB7pTp#movement]{Movement}</td></tr><tr><td>Resolve</td><td>Adds Body health to @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.IXhTBSCwcx9bXRwH#enemy-health]{enemies}</td></tr><tr><td>Charm</td><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.dB79Hq9pndxNZY0p#ability-and-skill-rolls]{Nothing yet}</td></tr><tr><td>Wits</td><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.dB79Hq9pndxNZY0p#ability-and-skill-rolls]{Nothing yet}</td></tr></tbody></table><h2>Turn order</h2><p>Roll a d20 and add your Quickness. The highest number goes first.</p><h2>Movement</h2><p>Your Movement is half of your Quickness, rounded up. The sheet works it out for you. With 11 Quickness you have 6 Movement.</p><p>It’s how many yards you can go with one @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#move]{Move}, @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#charge]{Charge} or @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#slide]{Slide} action. One square on the map is 1 yard. The game doesn’t stop you from going farther.</p><h2>Health</h2><p>You don’t have one health number. Your head, body, arms and legs each have their own. The first number is what’s left and the second is the most it can be. When one reaches 0, it’s @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.9FKJMuS7h2M2lXHS#destroyed-body-parts]{destroyed}.</p><h2>Graze, Hit and Crit</h2><p>These three numbers decide how good your attack rolls need to be. See @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.Glyw8p15Q4IL9tII#your-three-numbers]{how they work}.</p><h2>Right or left handed</h2><p>Choose which hand is your main hand. The other one is your off hand, and it’s @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.2PeXImK2351OB2RF#off-hand]{worse at attacking}.</p>"
       },
       "sort": 500000,
       "ownership": {
@@ -120,7 +120,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.13.0"
+        "systemVersion": "0.14.0"
       }
     },
     {
@@ -144,7 +144,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.13.0"
+        "systemVersion": "0.14.0"
       }
     },
     {
@@ -168,7 +168,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.13.0"
+        "systemVersion": "0.14.0"
       }
     },
     {
@@ -192,7 +192,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.13.0"
+        "systemVersion": "0.14.0"
       }
     },
     {
@@ -216,7 +216,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.13.0"
+        "systemVersion": "0.14.0"
       }
     },
     {
@@ -240,7 +240,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.13.0"
+        "systemVersion": "0.14.0"
       }
     },
     {
@@ -264,7 +264,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.13.0"
+        "systemVersion": "0.14.0"
       }
     },
     {
@@ -288,7 +288,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.13.0"
+        "systemVersion": "0.14.0"
       }
     },
     {
@@ -312,7 +312,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.13.0"
+        "systemVersion": "0.14.0"
       }
     },
     {
@@ -336,7 +336,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.13.0"
+        "systemVersion": "0.14.0"
       }
     },
     {
@@ -360,7 +360,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.13.0"
+        "systemVersion": "0.14.0"
       }
     },
     {
@@ -384,7 +384,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.13.0"
+        "systemVersion": "0.14.0"
       }
     },
     {
@@ -408,7 +408,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.13.0"
+        "systemVersion": "0.14.0"
       }
     }
   ],
@@ -421,6 +421,6 @@
   "_stats": {
     "coreVersion": "14.368",
     "systemId": "dustperados",
-    "systemVersion": "0.13.0"
+    "systemVersion": "0.14.0"
   }
 }

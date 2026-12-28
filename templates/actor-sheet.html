@@ -12,6 +12,13 @@
 
     {{!-- Abilities as playing cards, one of each suit and a joker. Movement is the boot. --}}
     <section class="cards-row">
+        {{!-- Only a new character (every ability at 0) has the die --}}
+        {{#if canRollAbilities}}
+        <button type="button" class="roll-abilities" title="{{localize 'DUSTPERADOS.Actor.RollAbilitiesHint'}}">
+            <img src="systems/dustperados/icons/sheet/die.svg" alt="" />
+            {{localize "DUSTPERADOS.Actor.RollAbilities"}}
+        </button>
+        {{/if}}
         {{#each abilityCards as |card|}}
         <label class="ability-card ability-card--{{card.suit}}">
             {{#if card.joker}}

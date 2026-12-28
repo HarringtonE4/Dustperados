@@ -516,3 +516,19 @@
     background: #f5f0e6;
     color: #4a2e1d;
 }
+
+/* Chat: the stats rolled for a new character */
+.dustperados-ability-rolls h3 {
+    margin: 0 0 6px 0;
+    color: #5c3a26;
+    font-size: 1.1em;
+    text-align: center;
+}
+
+.dustperados-ability-rolls table {
+    margin: 0;
+}
+
+.dustperados-ability-rolls td {
+    padding: 3px 8px;
+}

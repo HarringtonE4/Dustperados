@@ -1,6 +1,7 @@
 // Dustperados/module/sheets/actor-sheet.js
 
 import { getSlotKeys, canDualWield, getRangeText, attack, fistAttack, stockStrike, reload, recover, dualWield } from "../combat-actions.js";
+import { needsAbilities, rollAbilities } from "../roll-abilities.js";
 import { tidyDamage } from "../damage-text.js";
 
 /** The sheet's design size. It is made bigger or smaller to fit the window. */
@@ -68,6 +69,9 @@ export class DustperadosActorSheet extends foundry.appv1.sheets.ActorSheet {
             joker: card.suit === "joker",
             value: context.system.abilities[card.key].value
         }));
+
+        // The die that rolls the abilities is only for new characters
+        context.canRollAbilities = this.options.editable && needsAbilities(this.actor);
 
         context.bodyParts = BODY_PARTS.map(part => {
             const { value, max } = context.system.hitLocations[part.key];
@@ -200,6 +204,7 @@ export class DustperadosActorSheet extends foundry.appv1.sheets.ActorSheet {
         html.find('.luck-jinx-btn').on('click', this._onActionBarClick.bind(this));
         html.find('.luck-slider').on('input', this._onLuckSlide.bind(this));
         html.find('.luck-slider').on('change', this._onLuckSliderChange.bind(this));
+        html.find('.roll-abilities').on('click', () => rollAbilities(this.actor));
         html.find('.name-input').on('input', this._fitName.bind(this));
         document.fonts.load('74px "Dustperados Title"').then(() => this._fitName());
 

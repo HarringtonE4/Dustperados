@@ -37,7 +37,10 @@
         "Hit": "Hit",
         "Crit": "Crit"
       },
-      "Movement": "Movement"
+      "Movement": "Movement",
+      "RollAbilities": "Roll Stats",
+      "RollAbilitiesHint": "Roll 3d6 for each stat",
+      "NewAbilities": "New character stats"
     },
     "Condition": {
       "Dead": "Dead",
