@@ -28,7 +28,14 @@
         {{#if (eq item.type "weapon")}}
         <div class="stat-item">
           <label>{{localize "DUSTPERADOS.Item.Weapon.Damage"}}</label>
-          <input type="text" name="system.damage" value="{{item.system.damage}}" data-dtype="String" />
+          <input type="text" name="system.damage" value="{{damageText}}" placeholder="1d6 + Brawn" data-dtype="String" />
+        </div>
+        <div class="stat-item">
+          <label>{{localize "DUSTPERADOS.Item.Weapon.AttackType"}}</label>
+          <div class="attack-type-boxes">
+            <label><input type="checkbox" name="system.melee" {{#if isMelee}}checked{{/if}} /> {{localize "DUSTPERADOS.Item.Weapon.Melee"}}</label>
+            <label><input type="checkbox" name="system.ranged" {{#if isRanged}}checked{{/if}} /> {{localize "DUSTPERADOS.Item.Weapon.Ranged"}}</label>
+          </div>
         </div>
         <div class="stat-item">
           <label>{{localize "DUSTPERADOS.Item.Weapon.Range"}}</label>

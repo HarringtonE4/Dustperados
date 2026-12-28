@@ -1,0 +1,25 @@
+{
+  "_id": "i9ymq2UzQp1v6CuE",
+  "_key": "!items!i9ymq2UzQp1v6CuE",
+  "name": "Whiskey",
+  "type": "equipment",
+  "system": {
+    "description": "<p>For courage, or for cleaning a wound.</p>",
+    "value": 2,
+    "weight": 1.5,
+    "quantity": 1
+  },
+  "img": "systems/dustperados/icons/items/brandy-bottle.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 600000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.2.0"
+  }
+}

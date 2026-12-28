@@ -1,0 +1,25 @@
+{
+  "_id": "37DWbAP8CB9l6oRq",
+  "_key": "!items!37DWbAP8CB9l6oRq",
+  "name": "Box of Bullets",
+  "type": "equipment",
+  "system": {
+    "description": "<p>Spare ammunition. The game does not count these yet.</p>",
+    "value": 2,
+    "weight": 1,
+    "quantity": 50
+  },
+  "img": "systems/dustperados/icons/items/bullets.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 300000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.2.0"
+  }
+}

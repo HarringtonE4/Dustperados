@@ -1,0 +1,25 @@
+{
+  "_id": "Tw6ugnAg6vh5Hz3j",
+  "_key": "!items!Tw6ugnAg6vh5Hz3j",
+  "name": "Spyglass",
+  "type": "equipment",
+  "system": {
+    "description": "<p>For seeing trouble before it sees you.</p>",
+    "value": 15,
+    "weight": 1,
+    "quantity": 1
+  },
+  "img": "systems/dustperados/icons/items/spyglass.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 1100000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.2.0"
+  }
+}

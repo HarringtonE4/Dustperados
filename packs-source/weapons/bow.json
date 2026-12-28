@@ -1,0 +1,33 @@
+{
+  "_id": "5Rku4t0cuTkZHY8D",
+  "_key": "!items!5Rku4t0cuTkZHY8D",
+  "name": "Bow",
+  "type": "weapon",
+  "system": {
+    "description": "<p>Quiet. Arrows are not counted.</p>",
+    "value": 10,
+    "damage": "1d8",
+    "range": "80",
+    "hands": "two",
+    "ammo": {
+      "value": 0,
+      "max": 0
+    },
+    "reload": 1,
+    "melee": false,
+    "ranged": true
+  },
+  "img": "systems/dustperados/icons/items/pocket-bow.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 600000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.2.0"
+  }
+}

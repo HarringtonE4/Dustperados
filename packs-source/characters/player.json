@@ -1,0 +1,306 @@
+{
+  "_id": "9pz02YYzvucMZbS9",
+  "_key": "!actors!9pz02YYzvucMZbS9",
+  "name": "Player",
+  "type": "character",
+  "img": "systems/dustperados/icons/characters/western-hat.svg",
+  "system": {
+    "description": "<p>A ready-made hero. Change the name, picture and numbers to make it yours.</p>",
+    "abilities": {
+      "brawn": {
+        "value": 2
+      },
+      "quickness": {
+        "value": 3
+      },
+      "resolve": {
+        "value": 2
+      },
+      "charm": {
+        "value": 2
+      },
+      "wits": {
+        "value": 2
+      }
+    },
+    "hitLocations": {
+      "head": {
+        "value": 4,
+        "max": 4
+      },
+      "body": {
+        "value": 8,
+        "max": 8
+      },
+      "leftArm": {
+        "value": 5,
+        "max": 5
+      },
+      "rightArm": {
+        "value": 5,
+        "max": 5
+      },
+      "leftLeg": {
+        "value": 5,
+        "max": 5
+      },
+      "rightLeg": {
+        "value": 5,
+        "max": 5
+      }
+    },
+    "damageStatus": {
+      "graze": {
+        "value": 7
+      },
+      "hit": {
+        "value": 14
+      },
+      "crit": {
+        "value": 20
+      }
+    },
+    "condition": {
+      "luckjinx": 0
+    },
+    "equipped": {
+      "leftHand": "",
+      "rightHand": "G3CDAA5xMbPPEatc"
+    },
+    "dominantHand": "right"
+  },
+  "prototypeToken": {
+    "name": "Player",
+    "actorLink": true,
+    "disposition": 1,
+    "displayName": 20,
+    "texture": {
+      "src": "systems/dustperados/icons/characters/western-hat.svg"
+    },
+    "width": 1,
+    "height": 1,
+    "sight": {
+      "enabled": true
+    }
+  },
+  "items": [
+    {
+      "_id": "G3CDAA5xMbPPEatc",
+      "_key": "!actors.items!9pz02YYzvucMZbS9.G3CDAA5xMbPPEatc",
+      "name": "Revolver",
+      "type": "weapon",
+      "system": {
+        "description": "<p>A six-shooter. The most common gun in the West.</p>",
+        "value": 15,
+        "damage": "1d8",
+        "range": "50",
+        "hands": "one",
+        "ammo": {
+          "value": 6,
+          "max": 6
+        },
+        "reload": 6,
+        "melee": false,
+        "ranged": true
+      },
+      "img": "systems/dustperados/icons/items/revolver.svg",
+      "effects": [],
+      "folder": null,
+      "sort": 100000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.368",
+        "systemId": "dustperados",
+        "systemVersion": "0.2.0",
+        "compendiumSource": "Compendium.dustperados.weapons.Item.SxHF3ynP73wITxmg"
+      }
+    },
+    {
+      "_id": "gKIrxUjGqoavKy1x",
+      "_key": "!actors.items!9pz02YYzvucMZbS9.gKIrxUjGqoavKy1x",
+      "name": "Rifle",
+      "type": "weapon",
+      "system": {
+        "description": "<p>A lever-action rifle for long shots.</p>",
+        "value": 30,
+        "damage": "1d10",
+        "range": "150",
+        "hands": "two",
+        "ammo": {
+          "value": 10,
+          "max": 10
+        },
+        "reload": 5,
+        "melee": false,
+        "ranged": true
+      },
+      "img": "systems/dustperados/icons/items/winchester-rifle.svg",
+      "effects": [],
+      "folder": null,
+      "sort": 200000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.368",
+        "systemId": "dustperados",
+        "systemVersion": "0.2.0",
+        "compendiumSource": "Compendium.dustperados.weapons.Item.kW0qkuUWo78S6EES"
+      }
+    },
+    {
+      "_id": "ELrAaURBTqVgLva4",
+      "_key": "!actors.items!9pz02YYzvucMZbS9.ELrAaURBTqVgLva4",
+      "name": "Bowie Knife",
+      "type": "weapon",
+      "system": {
+        "description": "<p>Stab with it or throw it.</p>",
+        "value": 2,
+        "damage": "1d4 + Brawn",
+        "range": "20",
+        "hands": "one",
+        "ammo": {
+          "value": 0,
+          "max": 0
+        },
+        "reload": 1,
+        "melee": true,
+        "ranged": true
+      },
+      "img": "systems/dustperados/icons/items/bowie-knife.svg",
+      "effects": [],
+      "folder": null,
+      "sort": 300000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.368",
+        "systemId": "dustperados",
+        "systemVersion": "0.2.0",
+        "compendiumSource": "Compendium.dustperados.weapons.Item.nF1892eVUcLqisK9"
+      }
+    },
+    {
+      "_id": "la8wlV4ZElY84gEU",
+      "_key": "!actors.items!9pz02YYzvucMZbS9.la8wlV4ZElY84gEU",
+      "name": "Bandages",
+      "type": "equipment",
+      "system": {
+        "description": "<p>Clean cloth for patching up wounds.</p>",
+        "value": 1,
+        "weight": 0.5,
+        "quantity": 3
+      },
+      "img": "systems/dustperados/icons/items/bandage-roll.svg",
+      "effects": [],
+      "folder": null,
+      "sort": 400000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.368",
+        "systemId": "dustperados",
+        "systemVersion": "0.2.0",
+        "compendiumSource": "Compendium.dustperados.equipment.Item.vfMVw2Otk5wHNMwt"
+      }
+    },
+    {
+      "_id": "WgGZWARO1NMWfddg",
+      "_key": "!actors.items!9pz02YYzvucMZbS9.WgGZWARO1NMWfddg",
+      "name": "Canteen",
+      "type": "equipment",
+      "system": {
+        "description": "<p>Holds a day's water.</p>",
+        "value": 1,
+        "weight": 2,
+        "quantity": 1
+      },
+      "img": "systems/dustperados/icons/items/water-flask.svg",
+      "effects": [],
+      "folder": null,
+      "sort": 500000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.368",
+        "systemId": "dustperados",
+        "systemVersion": "0.2.0",
+        "compendiumSource": "Compendium.dustperados.equipment.Item.s4NoDkRvGyNVyVsr"
+      }
+    },
+    {
+      "_id": "b8D5xEoAItp5aG8R",
+      "_key": "!actors.items!9pz02YYzvucMZbS9.b8D5xEoAItp5aG8R",
+      "name": "Rope",
+      "type": "equipment",
+      "system": {
+        "description": "<p>Fifty feet of strong rope.</p>",
+        "value": 2,
+        "weight": 5,
+        "quantity": 1
+      },
+      "img": "systems/dustperados/icons/items/rope-coil.svg",
+      "effects": [],
+      "folder": null,
+      "sort": 600000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.368",
+        "systemId": "dustperados",
+        "systemVersion": "0.2.0",
+        "compendiumSource": "Compendium.dustperados.equipment.Item.PzbJmF8YP1kbhZdk"
+      }
+    },
+    {
+      "_id": "XPpiobiVpJmv4MJc",
+      "_key": "!actors.items!9pz02YYzvucMZbS9.XPpiobiVpJmv4MJc",
+      "name": "Western Hat",
+      "type": "equipment",
+      "system": {
+        "description": "<p>Keeps the sun off.</p>",
+        "value": 5,
+        "weight": 0.5,
+        "quantity": 1
+      },
+      "img": "systems/dustperados/icons/items/western-hat.svg",
+      "effects": [],
+      "folder": null,
+      "sort": 700000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.368",
+        "systemId": "dustperados",
+        "systemVersion": "0.2.0",
+        "compendiumSource": "Compendium.dustperados.equipment.Item.eFqSA7zyxOb1Ru41"
+      }
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 300000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.2.0"
+  }
+}

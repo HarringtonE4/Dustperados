@@ -1,0 +1,33 @@
+{
+  "_id": "bs342Jktm9k6eowA",
+  "_key": "!items!bs342Jktm9k6eowA",
+  "name": "Dynamite",
+  "type": "weapon",
+  "system": {
+    "description": "<p>Light it and throw it. Reload to take out another stick.</p>",
+    "value": 3,
+    "damage": "3d6",
+    "range": "30",
+    "hands": "one",
+    "ammo": {
+      "value": 1,
+      "max": 1
+    },
+    "reload": 1,
+    "melee": false,
+    "ranged": true
+  },
+  "img": "systems/dustperados/icons/items/dynamite.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 700000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.2.0"
+  }
+}

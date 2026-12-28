@@ -22,12 +22,16 @@ A Western-themed game system for Foundry VTT. Rolls use a **d20** with
 - **Ammo:** weapons have Shots Loaded, Max Shots (0 = no ammo needed) and a Reload Amount.
   Each attack uses 1 shot. A weapon at 0 shots cannot attack until reloaded.
 - **Attacks:** a Main Hand Attack and an Off Hand Attack button appear for each hand holding a weapon.
+- **Melee and Ranged:** tick one or both on a weapon. With both (a knife you can throw), the game asks
+  how you are attacking. Melee never uses ammo.
+- **Fists:** with no weapon in either hand, a Fist Attack button appears (1 + Brawn damage, melee).
+- **Damage box:** can use ability names, such as `1d6 + Brawn`.
 - **Reload:** the reload button next to a weapon restores shots and
   announces in chat that the player used an action.
 - **Cover:** target an enemy before clicking **Roll Damage**. If the body part roll lands on a
   number their cover blocks, the shot hits the cover and does no damage. Left Cover blocks 1, 2, 5.
   Right Cover blocks 3, 4, 6. Low Cover blocks 1 to 4. Several covers add together.
-  Cover only stops guns: weapons with Max Shots 0 (knives, fists) ignore it.
+  Cover only stops ranged attacks. Melee attacks and fists ignore it.
 - **Dual-Wield shot:** with a one-handed weapon in each hand, one action fires both.
   The main hand shot gets +1 Jinx, the off hand shot gets +2 Jinx.
 
@@ -37,11 +41,14 @@ A Western-themed game system for Foundry VTT. Rolls use a **d20** with
 - `module/chat-damage.js` – the Roll Damage chat button and hit locations
 - `module/combat-actions.js` – attack, reload and Dual-Wield rules
 - `module/luck-jinx.js` – keeps the Luck/Jinx icon matching the number
+- `module/damage-text.js` – turns `1d6 + Brawn` into something Foundry can roll
 - `module/sheets/` – the character and item sheet code
 - `module/data/` – what information each character / item stores
 - `templates/` – the layout (HTML) of the sheets
 - `css/dustperados.css` – colors and styling
-- `icons/` – the Left Cover and Right Cover pictures
+- `icons/` – pictures for items, characters and status effects (see `icons/CREDITS.md`)
+- `packs/` – the ready-made weapons, equipment and sample characters
+- `packs-source/` – the same things as readable text, used to build `packs/`
 - `lang/en.json` – English text
 
 ## License

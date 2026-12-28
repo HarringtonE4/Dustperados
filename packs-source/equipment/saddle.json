@@ -1,0 +1,25 @@
+{
+  "_id": "2lCG8iJJArAr4goW",
+  "_key": "!items!2lCG8iJJArAr4goW",
+  "name": "Saddle",
+  "type": "equipment",
+  "system": {
+    "description": "<p>A sturdy riding saddle.</p>",
+    "value": 30,
+    "weight": 20,
+    "quantity": 1
+  },
+  "img": "systems/dustperados/icons/items/saddle.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 1300000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.2.0"
+  }
+}

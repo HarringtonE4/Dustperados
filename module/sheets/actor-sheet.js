@@ -1,6 +1,7 @@
 // Dustperados/module/sheets/actor-sheet.js
 
-import { getSlotKeys, canDualWield, attack, reload, dualWield } from "../combat-actions.js";
+import { getSlotKeys, canDualWield, getRangeText, attack, fistAttack, reload, dualWield } from "../combat-actions.js";
+import { tidyDamage } from "../damage-text.js";
 
 export class DustperadosActorSheet extends foundry.appv1.sheets.ActorSheet {
 
@@ -31,6 +32,9 @@ export class DustperadosActorSheet extends foundry.appv1.sheets.ActorSheet {
             this._buildSlot(off, "off", twoHandedLock)
         ];
 
+        // With no weapon in either hand, show a Fist Attack button instead
+        context.unarmed = !context.equippedSlots.some(slot => slot.item);
+
         // Show the Dual-Wield button only when it can be used
         context.canDualWield = canDualWield(this.actor);
         return context;
@@ -57,8 +61,8 @@ export class DustperadosActorSheet extends foundry.appv1.sheets.ActorSheet {
                 id: item.id,
                 name: item.name,
                 img: item.img,
-                damage: item.system.damage,
-                range: item.system.range,
+                damage: tidyDamage(item.system.damage),
+                range: getRangeText(item),
                 usesAmmo: item.system.ammo?.max > 0,
                 ammoValue: item.system.ammo?.value,
                 ammoMax: item.system.ammo?.max
@@ -263,7 +267,9 @@ export class DustperadosActorSheet extends foundry.appv1.sheets.ActorSheet {
      */
     async _onSlotAttack(event) {
         event.preventDefault();
-        const role = event.currentTarget.dataset.role; // "main" or "off"
+        const role = event.currentTarget.dataset.role; // "main", "off" or "fist"
+        if (role === "fist") return fistAttack(this.actor);
+
         const { main, off } = getSlotKeys(this.actor);
         const itemId = this.actor.system.equipped[role === "main" ? main : off];
         const item = itemId ? this.actor.items.get(itemId) : null;

@@ -1,0 +1,220 @@
+{
+  "_id": "96FA63MOjSL8MQVF",
+  "_key": "!actors!96FA63MOjSL8MQVF",
+  "name": "Bandit",
+  "type": "character",
+  "img": "systems/dustperados/icons/characters/bandit.svg",
+  "system": {
+    "description": "<p>A masked outlaw. Body health is 6 plus 2 for Resolve.</p>",
+    "abilities": {
+      "brawn": {
+        "value": 2
+      },
+      "quickness": {
+        "value": 2
+      },
+      "resolve": {
+        "value": 2
+      },
+      "charm": {
+        "value": 0
+      },
+      "wits": {
+        "value": 1
+      }
+    },
+    "hitLocations": {
+      "head": {
+        "value": 3,
+        "max": 3
+      },
+      "body": {
+        "value": 8,
+        "max": 8
+      },
+      "leftArm": {
+        "value": 4,
+        "max": 4
+      },
+      "rightArm": {
+        "value": 4,
+        "max": 4
+      },
+      "leftLeg": {
+        "value": 4,
+        "max": 4
+      },
+      "rightLeg": {
+        "value": 4,
+        "max": 4
+      }
+    },
+    "damageStatus": {
+      "graze": {
+        "value": 7
+      },
+      "hit": {
+        "value": 14
+      },
+      "crit": {
+        "value": 20
+      }
+    },
+    "condition": {
+      "luckjinx": 0
+    },
+    "equipped": {
+      "leftHand": "",
+      "rightHand": "Yq7ojsJhKBnn4lmc"
+    },
+    "dominantHand": "right"
+  },
+  "prototypeToken": {
+    "name": "Bandit",
+    "actorLink": false,
+    "disposition": -1,
+    "displayName": 20,
+    "texture": {
+      "src": "systems/dustperados/icons/characters/bandit.svg"
+    },
+    "width": 1,
+    "height": 1,
+    "sight": {
+      "enabled": false
+    }
+  },
+  "items": [
+    {
+      "_id": "Yq7ojsJhKBnn4lmc",
+      "_key": "!actors.items!96FA63MOjSL8MQVF.Yq7ojsJhKBnn4lmc",
+      "name": "Revolver",
+      "type": "weapon",
+      "system": {
+        "description": "<p>A six-shooter. The most common gun in the West.</p>",
+        "value": 15,
+        "damage": "1d8",
+        "range": "50",
+        "hands": "one",
+        "ammo": {
+          "value": 6,
+          "max": 6
+        },
+        "reload": 6,
+        "melee": false,
+        "ranged": true
+      },
+      "img": "systems/dustperados/icons/items/revolver.svg",
+      "effects": [],
+      "folder": null,
+      "sort": 100000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.368",
+        "systemId": "dustperados",
+        "systemVersion": "0.2.0",
+        "compendiumSource": "Compendium.dustperados.weapons.Item.SxHF3ynP73wITxmg"
+      }
+    },
+    {
+      "_id": "QUoyVFCjgE89IbOM",
+      "_key": "!actors.items!96FA63MOjSL8MQVF.QUoyVFCjgE89IbOM",
+      "name": "Bowie Knife",
+      "type": "weapon",
+      "system": {
+        "description": "<p>Stab with it or throw it.</p>",
+        "value": 2,
+        "damage": "1d4 + Brawn",
+        "range": "20",
+        "hands": "one",
+        "ammo": {
+          "value": 0,
+          "max": 0
+        },
+        "reload": 1,
+        "melee": true,
+        "ranged": true
+      },
+      "img": "systems/dustperados/icons/items/bowie-knife.svg",
+      "effects": [],
+      "folder": null,
+      "sort": 200000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.368",
+        "systemId": "dustperados",
+        "systemVersion": "0.2.0",
+        "compendiumSource": "Compendium.dustperados.weapons.Item.nF1892eVUcLqisK9"
+      }
+    },
+    {
+      "_id": "hkILYfdcWUQRSFJA",
+      "_key": "!actors.items!96FA63MOjSL8MQVF.hkILYfdcWUQRSFJA",
+      "name": "Bandana",
+      "type": "equipment",
+      "system": {
+        "description": "<p>Keeps out the dust, and hides a face.</p>",
+        "value": 1,
+        "weight": 0.1,
+        "quantity": 1
+      },
+      "img": "systems/dustperados/icons/items/bandana.svg",
+      "effects": [],
+      "folder": null,
+      "sort": 300000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.368",
+        "systemId": "dustperados",
+        "systemVersion": "0.2.0",
+        "compendiumSource": "Compendium.dustperados.equipment.Item.hkcyxwschcWZi6uB"
+      }
+    },
+    {
+      "_id": "XsxobElqBWp8MK0P",
+      "_key": "!actors.items!96FA63MOjSL8MQVF.XsxobElqBWp8MK0P",
+      "name": "Whiskey",
+      "type": "equipment",
+      "system": {
+        "description": "<p>For courage, or for cleaning a wound.</p>",
+        "value": 2,
+        "weight": 1.5,
+        "quantity": 1
+      },
+      "img": "systems/dustperados/icons/items/brandy-bottle.svg",
+      "effects": [],
+      "folder": null,
+      "sort": 400000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.368",
+        "systemId": "dustperados",
+        "systemVersion": "0.2.0",
+        "compendiumSource": "Compendium.dustperados.equipment.Item.i9ymq2UzQp1v6CuE"
+      }
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.2.0"
+  }
+}

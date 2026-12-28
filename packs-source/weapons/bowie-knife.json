@@ -1,0 +1,33 @@
+{
+  "_id": "nF1892eVUcLqisK9",
+  "_key": "!items!nF1892eVUcLqisK9",
+  "name": "Bowie Knife",
+  "type": "weapon",
+  "system": {
+    "description": "<p>Stab with it or throw it.</p>",
+    "value": 2,
+    "damage": "1d4 + Brawn",
+    "range": "20",
+    "hands": "one",
+    "ammo": {
+      "value": 0,
+      "max": 0
+    },
+    "reload": 1,
+    "melee": true,
+    "ranged": true
+  },
+  "img": "systems/dustperados/icons/items/bowie-knife.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 800000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.2.0"
+  }
+}

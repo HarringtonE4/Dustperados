@@ -1,0 +1,25 @@
+{
+  "_id": "e2kJZFSe7OMIgc0C",
+  "_key": "!items!e2kJZFSe7OMIgc0C",
+  "name": "Doctor's Bag",
+  "type": "equipment",
+  "system": {
+    "description": "<p>Tools and medicine for treating the wounded.</p>",
+    "value": 20,
+    "weight": 5,
+    "quantity": 1
+  },
+  "img": "systems/dustperados/icons/items/medical-pack.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 200000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.2.0"
+  }
+}

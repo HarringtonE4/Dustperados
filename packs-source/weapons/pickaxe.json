@@ -1,0 +1,33 @@
+{
+  "_id": "oInvY3X3zHA1Jesn",
+  "_key": "!items!oInvY3X3zHA1Jesn",
+  "name": "Pickaxe",
+  "type": "weapon",
+  "system": {
+    "description": "<p>A miner's tool that makes a mean weapon.</p>",
+    "value": 4,
+    "damage": "1d10 + Brawn",
+    "range": "5",
+    "hands": "two",
+    "ammo": {
+      "value": 0,
+      "max": 0
+    },
+    "reload": 1,
+    "melee": true,
+    "ranged": false
+  },
+  "img": "systems/dustperados/icons/items/war-pick.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 1100000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.2.0"
+  }
+}

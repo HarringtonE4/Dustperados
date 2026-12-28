@@ -1,0 +1,25 @@
+{
+  "_id": "EDneqYil8TYUnDhn",
+  "_key": "!items!EDneqYil8TYUnDhn",
+  "name": "Lantern",
+  "type": "equipment",
+  "system": {
+    "description": "<p>Lights up a dark mine or a night camp.</p>",
+    "value": 3,
+    "weight": 2,
+    "quantity": 1
+  },
+  "img": "systems/dustperados/icons/items/old-lantern.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 900000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.2.0"
+  }
+}

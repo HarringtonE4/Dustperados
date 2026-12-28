@@ -21,16 +21,37 @@ export async function updateLuckJinxIcon(actor) {
         do {
             inProgress.set(actor.uuid, false);
             const value = actor.system.condition.luckjinx;
-            await setIcon(actor, "luck", value > 0);
-            await setIcon(actor, "jinx", value < 0);
+            await setIcon(actor, "luck", Math.max(value, 0));
+            await setIcon(actor, "jinx", Math.max(-value, 0));
         } while (inProgress.get(actor.uuid));
     } finally {
         inProgress.delete(actor.uuid);
     }
 }
 
-/** Turns one status icon on or off, if it isn't already right. */
-async function setIcon(actor, statusId, active) {
-    if (actor.statuses.has(statusId) === active) return;
-    await actor.toggleStatusEffect(statusId, { active });
+/**
+ * Shows, changes or removes one icon. Each number from 1 to 5 has its own
+ * picture in the icons folder, such as icons/luck-3.svg.
+ * @param {string} statusId   "luck" or "jinx"
+ * @param {number} amount     the number to show, or 0 for no icon
+ */
+async function setIcon(actor, statusId, amount) {
+    const existing = actor.effects.filter(effect => effect.statuses.has(statusId));
+
+    if (amount === 0) {
+        const ids = existing.map(effect => effect.id);
+        if (ids.length > 0) await actor.deleteEmbeddedDocuments("ActiveEffect", ids);
+        return;
+    }
+
+    const look = {
+        name: `${statusId === "luck" ? "Luck" : "Jinx"} ${amount}`,
+        img: `systems/dustperados/icons/${statusId}-${amount}.svg`
+    };
+    if (existing.length === 0) {
+        // showIcon 2 = always show it on the token (needed in Foundry 14)
+        await actor.createEmbeddedDocuments("ActiveEffect", [{ ...look, statuses: [statusId], showIcon: 2 }]);
+    } else if (existing[0].img !== look.img) {
+        await existing[0].update(look);
+    }
 }

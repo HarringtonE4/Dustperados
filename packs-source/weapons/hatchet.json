@@ -1,0 +1,33 @@
+{
+  "_id": "5DIh5BJfBtovL6XL",
+  "_key": "!items!5DIh5BJfBtovL6XL",
+  "name": "Hatchet",
+  "type": "weapon",
+  "system": {
+    "description": "<p>Swing it or throw it.</p>",
+    "value": 3,
+    "damage": "1d6 + Brawn",
+    "range": "20",
+    "hands": "one",
+    "ammo": {
+      "value": 0,
+      "max": 0
+    },
+    "reload": 1,
+    "melee": true,
+    "ranged": true
+  },
+  "img": "systems/dustperados/icons/items/hatchet.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 900000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.2.0"
+  }
+}

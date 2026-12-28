@@ -1,0 +1,152 @@
+{
+  "_id": "49cqYIC7Pp4OcskP",
+  "_key": "!actors!49cqYIC7Pp4OcskP",
+  "name": "Civilian",
+  "type": "character",
+  "img": "systems/dustperados/icons/characters/farmer.svg",
+  "system": {
+    "description": "<p>An ordinary townsperson. Unarmed, so attacks with fists.</p>",
+    "abilities": {
+      "brawn": {
+        "value": 1
+      },
+      "quickness": {
+        "value": 1
+      },
+      "resolve": {
+        "value": 1
+      },
+      "charm": {
+        "value": 2
+      },
+      "wits": {
+        "value": 2
+      }
+    },
+    "hitLocations": {
+      "head": {
+        "value": 2,
+        "max": 2
+      },
+      "body": {
+        "value": 4,
+        "max": 4
+      },
+      "leftArm": {
+        "value": 3,
+        "max": 3
+      },
+      "rightArm": {
+        "value": 3,
+        "max": 3
+      },
+      "leftLeg": {
+        "value": 3,
+        "max": 3
+      },
+      "rightLeg": {
+        "value": 3,
+        "max": 3
+      }
+    },
+    "damageStatus": {
+      "graze": {
+        "value": 9
+      },
+      "hit": {
+        "value": 16
+      },
+      "crit": {
+        "value": 20
+      }
+    },
+    "condition": {
+      "luckjinx": 0
+    },
+    "equipped": {
+      "leftHand": "",
+      "rightHand": ""
+    },
+    "dominantHand": "right"
+  },
+  "prototypeToken": {
+    "name": "Civilian",
+    "actorLink": false,
+    "disposition": 0,
+    "displayName": 20,
+    "texture": {
+      "src": "systems/dustperados/icons/characters/farmer.svg"
+    },
+    "width": 1,
+    "height": 1,
+    "sight": {
+      "enabled": false
+    }
+  },
+  "items": [
+    {
+      "_id": "4LctAeCnbvHXVcqY",
+      "_key": "!actors.items!49cqYIC7Pp4OcskP.4LctAeCnbvHXVcqY",
+      "name": "Matches",
+      "type": "equipment",
+      "system": {
+        "description": "<p>A small box of matches.</p>",
+        "value": 1,
+        "weight": 0.1,
+        "quantity": 10
+      },
+      "img": "systems/dustperados/icons/items/matchbox.svg",
+      "effects": [],
+      "folder": null,
+      "sort": 100000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.368",
+        "systemId": "dustperados",
+        "systemVersion": "0.2.0",
+        "compendiumSource": "Compendium.dustperados.equipment.Item.E4QsesCv6bjYBZ4R"
+      }
+    },
+    {
+      "_id": "i45FMqqlDdLTg6lr",
+      "_key": "!actors.items!49cqYIC7Pp4OcskP.i45FMqqlDdLTg6lr",
+      "name": "Western Hat",
+      "type": "equipment",
+      "system": {
+        "description": "<p>Keeps the sun off.</p>",
+        "value": 5,
+        "weight": 0.5,
+        "quantity": 1
+      },
+      "img": "systems/dustperados/icons/items/western-hat.svg",
+      "effects": [],
+      "folder": null,
+      "sort": 200000,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.368",
+        "systemId": "dustperados",
+        "systemVersion": "0.2.0",
+        "compendiumSource": "Compendium.dustperados.equipment.Item.eFqSA7zyxOb1Ru41"
+      }
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 200000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.2.0"
+  }
+}

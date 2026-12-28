@@ -1,0 +1,33 @@
+{
+  "_id": "urY939sz1yyVmvsc",
+  "_key": "!items!urY939sz1yyVmvsc",
+  "name": "Club",
+  "type": "weapon",
+  "system": {
+    "description": "<p>Anything heavy enough to swing.</p>",
+    "value": 1,
+    "damage": "1d6 + Brawn",
+    "range": "5",
+    "hands": "one",
+    "ammo": {
+      "value": 0,
+      "max": 0
+    },
+    "reload": 1,
+    "melee": true,
+    "ranged": false
+  },
+  "img": "systems/dustperados/icons/items/wood-club.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 1000000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.2.0"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "_id": "SxHF3ynP73wITxmg",
+  "_key": "!items!SxHF3ynP73wITxmg",
+  "name": "Revolver",
+  "type": "weapon",
+  "system": {
+    "description": "<p>A six-shooter. The most common gun in the West.</p>",
+    "value": 15,
+    "damage": "1d8",
+    "range": "50",
+    "hands": "one",
+    "ammo": {
+      "value": 6,
+      "max": 6
+    },
+    "reload": 6,
+    "melee": false,
+    "ranged": true
+  },
+  "img": "systems/dustperados/icons/items/revolver.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.2.0"
+  }
+}

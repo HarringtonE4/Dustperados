@@ -1,0 +1,25 @@
+{
+  "_id": "vfMVw2Otk5wHNMwt",
+  "_key": "!items!vfMVw2Otk5wHNMwt",
+  "name": "Bandages",
+  "type": "equipment",
+  "system": {
+    "description": "<p>Clean cloth for patching up wounds.</p>",
+    "value": 1,
+    "weight": 0.5,
+    "quantity": 3
+  },
+  "img": "systems/dustperados/icons/items/bandage-roll.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.2.0"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "_id": "ecKZlHlOFoMRlFPB",
+  "_key": "!items!ecKZlHlOFoMRlFPB",
+  "name": "Shotgun",
+  "type": "weapon",
+  "system": {
+    "description": "<p>A double-barreled shotgun.</p>",
+    "value": 20,
+    "damage": "2d6",
+    "range": "30",
+    "hands": "two",
+    "ammo": {
+      "value": 2,
+      "max": 2
+    },
+    "reload": 2,
+    "melee": false,
+    "ranged": true
+  },
+  "img": "systems/dustperados/icons/items/sawed-off-shotgun.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 400000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.2.0"
+  }
+}

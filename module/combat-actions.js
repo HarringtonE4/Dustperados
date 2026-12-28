@@ -5,20 +5,34 @@
 // the character sheet) makes them easy to find and easy to change later.
 
 import { getHitLocationDie } from "./chat-damage.js";
+import { tidyDamage } from "./damage-text.js";
 
 /* ------------------------------------------------------------------ */
 /*  One action at a time                                               */
 /* ------------------------------------------------------------------ */
 
+/** Extra clicks within this many milliseconds of the last click are ignored. */
+const CLICK_PAUSE = 1000;
+
 /** Characters whose attack or reload is still being worked out. */
 const busyActors = new Set();
 
+/** When each character's button was last clicked. */
+const lastClicks = new Map();
+
 /**
- * Runs one action for a character and ignores any extra clicks until it is
- * finished. Without this, a double-click fires twice but uses only one bullet.
+ * Runs one action for a character and ignores quick extra clicks. A click only
+ * counts if a full second has passed since the click before it, so tapping a
+ * button many times in a row makes one attack.
+ * @param {string} name   "attack" or "reload", so one doesn't hold up the other
  */
-async function oneAtATime(actor, action) {
-    if (busyActors.has(actor.uuid)) return false;
+async function oneAtATime(actor, name, action) {
+    const key = `${actor.uuid} ${name}`;
+    const now = Date.now();
+    const tooSoon = now - (lastClicks.get(key) ?? 0) < CLICK_PAUSE;
+    lastClicks.set(key, now);
+
+    if (tooSoon || busyActors.has(actor.uuid)) return false;
     busyActors.add(actor.uuid);
     try {
         return await action();
@@ -72,6 +86,49 @@ function isOutOfAmmo(item) {
 }
 
 /* ------------------------------------------------------------------ */
+/*  Melee or ranged                                                    */
+/* ------------------------------------------------------------------ */
+
+/**
+ * The ways a weapon can attack: ["melee"], ["ranged"] or both.
+ * Weapons made before the Melee and Ranged boxes existed have neither set, so
+ * those with Max Shots above 0 count as ranged and the rest as melee.
+ */
+export function getAttackModes(item) {
+    const modes = [];
+    if (item.system.melee) modes.push("melee");
+    if (item.system.ranged) modes.push("ranged");
+    if (modes.length === 0) modes.push(item.system.ammo?.max > 0 ? "ranged" : "melee");
+    return modes;
+}
+
+/** The range shown on the sheet: "50", "Melee", or "Melee (20)" if it can be thrown. */
+export function getRangeText(item) {
+    const modes = getAttackModes(item);
+    if (!modes.includes("melee")) return item.system.range;
+    return modes.includes("ranged") ? `Melee (${item.system.range})` : "Melee";
+}
+
+/**
+ * Decides how this attack is made. Asks only if the weapon can do both.
+ * Returns "melee", "ranged", or null if the player closed the question.
+ */
+async function chooseMode(item) {
+    const modes = getAttackModes(item);
+    if (modes.length === 1) return modes[0];
+
+    return foundry.applications.api.DialogV2.wait({
+        window: { title: item.name },
+        content: "<p>How are you attacking?</p>",
+        buttons: [
+            { action: "melee", label: "Up close (melee)", default: true, callback: () => "melee" },
+            { action: "ranged", label: `From range (${foundry.utils.escapeHTML(String(item.system.range))})`, callback: () => "ranged" }
+        ],
+        rejectClose: false
+    });
+}
+
+/* ------------------------------------------------------------------ */
 /*  Dual-Wield                                                         */
 /* ------------------------------------------------------------------ */
 
@@ -99,7 +156,7 @@ export function canDualWield(actor) {
  * normal +1 off-hand jinx (so +2 in total).
  */
 export function dualWield(actor) {
-    return oneAtATime(actor, () => doDualWield(actor));
+    return oneAtATime(actor, "attack", () => doDualWield(actor));
 }
 
 async function doDualWield(actor) {
@@ -111,15 +168,43 @@ async function doDualWield(actor) {
     const mainItem = actor.items.get(actor.system.equipped[main]);
     const offItem  = actor.items.get(actor.system.equipped[off]);
 
+    const mainMode = await chooseMode(mainItem);
+    if (!mainMode) return;
+    const offMode = await chooseMode(offItem);
+    if (!offMode) return;
+
     // If either weapon is empty, don't fire at all
-    for (const weapon of [mainItem, offItem]) {
-        if (isOutOfAmmo(weapon)) {
+    for (const [weapon, mode] of [[mainItem, mainMode], [offItem, offMode]]) {
+        if (mode === "ranged" && isOutOfAmmo(weapon)) {
             return ui.notifications.warn(`${weapon.name} is out of ammo! Reload first.`);
         }
     }
 
-    await doAttack(actor, mainItem, { extraJinx: 1, heading: "Dual-Wield (Main Hand)" });
-    await doAttack(actor, offItem,  { extraJinx: 1, heading: "Dual-Wield (Off Hand)" });
+    // Two separate attack rolls, shown together on one chat card
+    const attacks = [
+        await rollAttack(actor, mainItem, mainMode, { extraJinx: 1, heading: "Main Hand" }),
+        await rollAttack(actor, offItem, offMode, { extraJinx: 1, heading: "Off Hand" })
+    ];
+
+    const halves = [];
+    for (const { roll, html } of attacks) {
+        halves.push(`<div class="dual-wield-half">${html}${await roll.render()}</div>`);
+    }
+    const content = `
+        <div class="dustperados-dual-wield">
+            <h2>Dual-Wield Shot</h2>
+            ${halves.join("")}
+        </div>
+    `;
+
+    // Let Foundry prepare the message for the first roll (this respects the
+    // public/private setting in chat), then add the second roll to it.
+    const messageData = await attacks[0].roll.toMessage(
+        { speaker: ChatMessage.getSpeaker({ actor }), content },
+        { create: false }
+    );
+    messageData.rolls = attacks.map(({ roll }) => JSON.stringify(roll));
+    await ChatMessage.create(messageData);
 }
 
 /* ------------------------------------------------------------------ */
@@ -131,7 +216,7 @@ async function doDualWield(actor) {
  * the weapon's maximum) and tells the chat the player used an action.
  */
 export function reload(actor, item) {
-    return oneAtATime(actor, () => doReload(actor, item));
+    return oneAtATime(actor, "reload", () => doReload(actor, item));
 }
 
 async function doReload(actor, item) {
@@ -164,39 +249,68 @@ async function doReload(actor, item) {
 /*  Attack                                                             */
 /* ------------------------------------------------------------------ */
 
+/** What a character with empty hands attacks with. Change the damage here. */
+const FIST = { name: "Fist", damage: "1 + Brawn" };
+
+/** Attack with a weapon and post the result to chat. */
+export function attack(actor, item) {
+    return oneAtATime(actor, "attack", async () => {
+        if (!item || item.type !== "weapon") return false;
+
+        const mode = await chooseMode(item);
+        if (!mode) return false;
+
+        if (mode === "ranged" && isOutOfAmmo(item)) {
+            ui.notifications.warn(`${item.name} is out of ammo! Reload first.`);
+            return false;
+        }
+
+        await postAttack(actor, await rollAttack(actor, item, mode));
+        return true;
+    });
+}
+
+/** Attack with bare fists (used when no weapon is equipped). */
+export function fistAttack(actor) {
+    return oneAtATime(actor, "attack", async () => {
+        await postAttack(actor, await rollAttack(actor, null, "melee"));
+        return true;
+    });
+}
+
+/** Post a single attack to chat. */
+async function postAttack(actor, { roll, html }) {
+    await roll.toMessage({
+        speaker: ChatMessage.getSpeaker({ actor }),
+        flavor: html
+    });
+}
+
 /**
- * Make an attack roll with a weapon.
+ * Make one attack roll and build its part of the chat card.
  *
- * - Blocks the attack if the weapon uses ammo and is empty.
- * - Uses one shot of ammo.
+ * - A ranged attack uses one shot, if the weapon uses ammo. Melee never does.
  * - Luck adds dice (keep highest), Jinx adds dice (keep lowest).
  * - An off-hand attack gets +1 jinx.
  * - "extraJinx" adds more jinx on top (used by Dual-Wield).
  *
  * @param {Actor} actor
- * @param {Item} item     the weapon
+ * @param {Item|null} item   the weapon, or null for a fist
+ * @param {string} mode      "melee" or "ranged"
  * @param {object} [options]
  * @param {number} [options.extraJinx=0]  extra jinx to add to this attack
  * @param {string} [options.heading=""]   extra text for the chat title
+ * @returns {Promise<{roll: Roll, html: string}>}
  */
-export function attack(actor, item, options = {}) {
-    return oneAtATime(actor, () => doAttack(actor, item, options));
-}
-
-async function doAttack(actor, item, { extraJinx = 0, heading = "" } = {}) {
-    if (!item || item.type !== "weapon") return false;
-
-    // Out of ammo? Block the attack.
-    if (isOutOfAmmo(item)) {
-        ui.notifications.warn(`${item.name} is out of ammo! Reload first.`);
-        return false;
-    }
+async function rollAttack(actor, item, mode, { extraJinx = 0, heading = "" } = {}) {
+    const escape = text => foundry.utils.escapeHTML(String(text));
+    const name = item ? item.name : FIST.name;
 
     // --- Work out Luck / Jinx -------------------------------------
     // Luck is a positive number, Jinx is negative. Each jinx point
     // we add moves the number down by one.
     const baseLuckJinx = parseInt(actor.system.condition.luckjinx) || 0;
-    const offHandJinx = isInOffHand(actor, item) ? 1 : 0;
+    const offHandJinx = item && isInOffHand(actor, item) ? 1 : 0;
     const luckJinx = baseLuckJinx - offHandJinx - extraJinx;
 
     const numDice = 1 + Math.abs(luckJinx);
@@ -216,7 +330,7 @@ async function doAttack(actor, item, { extraJinx = 0, heading = "" } = {}) {
     // Notes explaining where the extra jinx came from
     const jinxNotes = [];
     if (offHandJinx) jinxNotes.push("Off-hand: +1 Jinx");
-    if (extraJinx)   jinxNotes.push(`${heading.startsWith("Dual-Wield") ? "Dual-Wield" : "Extra"}: +${extraJinx} Jinx`);
+    if (extraJinx)   jinxNotes.push(`Dual-Wield: +${extraJinx} Jinx`);
     const jinxNotesHtml = jinxNotes.length
         ? `<div class="jinx-notes"><small>${jinxNotes.join(" | ")}</small></div>`
         : "";
@@ -254,7 +368,7 @@ async function doAttack(actor, item, { extraJinx = 0, heading = "" } = {}) {
     // --- Roll Damage button (handled in chat-damage.js) ------------
     let damageButton = "";
     if (damageType !== "miss") {
-        const weaponDamage = item.system.damage || "1d6";
+        const weaponDamage = escape(tidyDamage(item ? item.system.damage || "1d6" : FIST.damage));
         const hitLocDie = getHitLocationDie(damageType);
 
         let damageModText = "";
@@ -263,8 +377,10 @@ async function doAttack(actor, item, { extraJinx = 0, heading = "" } = {}) {
         else if (damageType === "crit") damageModText = " (doubled)";
 
         damageButton = `
-            <button class="roll-damage-btn"
-                    data-item-uuid="${item.uuid}"
+            <button type="button" class="roll-damage-btn"
+                    ${item ? `data-item-uuid="${item.uuid}"` : `data-actor-uuid="${actor.uuid}"`}
+                    data-weapon-name="${escape(name)}"
+                    data-attack-mode="${mode}"
                     data-damage-type="${damageType}"
                     data-weapon-damage="${weaponDamage}">
                 🎲 Roll Damage: ${weaponDamage}${damageModText} + 📍 Hit Location: d${hitLocDie}
@@ -274,16 +390,18 @@ async function doAttack(actor, item, { extraJinx = 0, heading = "" } = {}) {
 
     // --- Use one shot of ammo --------------------------------------
     let ammoHtml = "";
-    if (weaponUsesAmmo(item)) {
+    if (mode === "ranged" && weaponUsesAmmo(item)) {
         const shotsLeft = item.system.ammo.value - 1;
         await item.update({ "system.ammo.value": shotsLeft });
         ammoHtml = `<div class="threshold-info"><small>Ammo: ${shotsLeft}/${item.system.ammo.max}</small></div>`;
     }
 
+    // Say how it was used if the weapon can do both
+    const modeText = item && getAttackModes(item).length > 1 ? (mode === "melee" ? " (up close)" : " (thrown)") : "";
     const titleExtra = heading ? ` — ${heading}` : "";
-    const flavorText = `
+    const html = `
         <div class="dustperados-attack-roll">
-            <h3>${item.name} - Attack Roll${titleExtra}${luckJinxText}</h3>
+            <h3>${escape(name)}${modeText} - Attack Roll${titleExtra}${luckJinxText}</h3>
             ${jinxNotesHtml}
             <div class="${resultClass}">${resultText}</div>
             <div class="threshold-info">
@@ -294,10 +412,5 @@ async function doAttack(actor, item, { extraJinx = 0, heading = "" } = {}) {
         </div>
     `;
 
-    await roll.toMessage({
-        speaker: ChatMessage.getSpeaker({ actor }),
-        flavor: flavorText
-    });
-
-    return true;
-}
+    return { roll, html };
+}

@@ -1117,3 +1117,51 @@
 .dustperados.sheet .attack-btn:hover {
     background: linear-gradient(to bottom, #7a4e33, #5c3a26);
 }
+
+/* ============================= */
+/* === Melee / Ranged boxes  === */
+/* ============================= */
+
+.dustperados.sheet.item .attack-type-boxes {
+    display: flex;
+    gap: 10px;
+}
+
+.dustperados.sheet.item .stat-item .attack-type-boxes label {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    font-size: 0.85em;
+    text-transform: none;
+    cursor: pointer;
+}
+
+.dustperados.sheet.item .stat-item .attack-type-boxes input {
+    width: auto;
+    margin: 0;
+}
+
+/* ============================= */
+/* === Dual-Wield chat card  === */
+/* ============================= */
+
+.dustperados-dual-wield h2 {
+    margin: 0 0 6px 0;
+    text-align: center;
+    font-size: 1.25em;
+    color: #5c3a26;
+    border-bottom: none;
+}
+
+.dustperados-dual-wield .dual-wield-half {
+    border: 1px solid #c9b99b;
+    border-radius: 5px;
+    padding: 4px;
+    margin-bottom: 8px;
+}
+
+/* Room for longer damage, such as "1d10 + Brawn" */
+.dustperados.sheet.item .stat-item input[name="system.damage"] {
+    width: 120px;
+}

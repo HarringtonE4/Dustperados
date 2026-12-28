@@ -179,6 +179,11 @@
 
                     {{!-- One attack button per hand that is holding a weapon --}}
                     <div class="attack-buttons">
+                        {{#if unarmed}}
+                        <button type="button" class="attack-btn" data-role="fist">
+                            <i class="fas fa-hand-fist"></i> {{localize "DUSTPERADOS.Equipped.FistAttack"}}
+                        </button>
+                        {{/if}}
                         {{#each equippedSlots as |slot|}}
                             {{#if slot.item}}
                             <button type="button" class="attack-btn" data-role="{{slot.role}}">

@@ -10,6 +10,11 @@ export default class DustperadosWeapon extends foundry.abstract.TypeDataModel {
       range: new fields.StringField({required: true, initial: "30", blank: false}),
       hands: new fields.StringField({required: true, initial: "one", choices: ["one", "two"]}),
 
+      // How the weapon is used. A knife or axe can be both (stab it or throw it).
+      // Empty (null) means nobody has chosen yet: see getAttackModes in combat-actions.js.
+      melee: new fields.BooleanField({required: true, nullable: true, initial: null}),
+      ranged: new fields.BooleanField({required: true, nullable: true, initial: null}),
+
       // Ammo: "value" = shots loaded right now, "max" = how many it holds.
       // A max of 0 means the weapon doesn't use ammo (melee weapons).
       ammo: new fields.SchemaField({
@@ -21,6 +26,15 @@ export default class DustperadosWeapon extends foundry.abstract.TypeDataModel {
       // (Feats or weapon types can change this later.)
       reload: new fields.NumberField({required: true, nullable: false, initial: 6, integer: true, min: 1})
     };
+  }
+
+  /** Brand new weapons start out as ranged. */
+  async _preCreate(data, options, user) {
+    const allowed = await super._preCreate(data, options, user);
+    if (allowed === false) return false;
+    if (data.system?.melee === undefined && data.system?.ranged === undefined) {
+      this.parent.updateSource({ "system.melee": false, "system.ranged": true });
+    }
   }
 
   /**

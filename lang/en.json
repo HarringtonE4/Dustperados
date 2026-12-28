@@ -69,7 +69,10 @@
         "TwoHanded": "Two-handed",
         "AmmoLoaded": "Shots Loaded",
         "AmmoMax": "Max Shots (0 = none)",
-        "ReloadAmount": "Reload Amount"
+        "ReloadAmount": "Reload Amount",
+        "AttackType": "Attack Type",
+        "Melee": "Melee",
+        "Ranged": "Ranged"
       },
       "Equipment": {
         "Weight": "Weight",
@@ -99,7 +102,8 @@
       "LeftHanded": "Left-handed",
       "DualWield": "Dual-Wield Shot",
       "MainAttack": "Main Hand Attack",
-      "OffAttack": "Off Hand Attack"
+      "OffAttack": "Off Hand Attack",
+      "FistAttack": "Fist Attack"
     }
   }
 }

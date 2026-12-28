@@ -1,0 +1,25 @@
+{
+  "_id": "E4QsesCv6bjYBZ4R",
+  "_key": "!items!E4QsesCv6bjYBZ4R",
+  "name": "Matches",
+  "type": "equipment",
+  "system": {
+    "description": "<p>A small box of matches.</p>",
+    "value": 1,
+    "weight": 0.1,
+    "quantity": 20
+  },
+  "img": "systems/dustperados/icons/items/matchbox.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 1000000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.2.0"
+  }
+}

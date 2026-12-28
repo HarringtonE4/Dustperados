@@ -1,9 +1,12 @@
 // Dustperados/module/chat-damage.js
 //
-// NEW FILE. This handles the "Roll Damage" button that appears in the chat
+// This handles the "Roll Damage" button that appears in the chat
 // after an attack roll. It lives here (instead of inside the character sheet)
 // so the button keeps working for every player, even after a page refresh
 // and even when the character sheet is closed.
+
+import { getAttackModes } from "./combat-actions.js";
+import { damageToFormula, describeDamage } from "./damage-text.js";
 
 /**
  * Cover rules. Each cover lists the hit location die results it blocks.
@@ -58,24 +61,32 @@ export function registerChatListeners() {
 async function onDamageButtonClick(event) {
     event.preventDefault();
     const button = event.currentTarget;
-    const { itemUuid, damageType, weaponDamage } = button.dataset;
+    const { itemUuid, actorUuid, weaponName, attackMode, damageType, weaponDamage } = button.dataset;
 
-    if (!itemUuid) {
+    if (!itemUuid && !actorUuid) {
         return ui.notifications.warn("This damage button is from an older version and can't be used.");
     }
 
-    // Find the weapon, wherever it lives (even on an NPC token)
-    const item = await fromUuid(itemUuid);
-    if (!item) {
+    // Find the weapon, wherever it lives (even on an NPC token).
+    // A fist isn't an item, so its button points at the character instead.
+    const source = await fromUuid(itemUuid ?? actorUuid);
+    if (!source) {
         return ui.notifications.warn("Could not find that weapon. It may have been deleted.");
     }
 
     // Only the character's owner (or the GM) may roll its damage
-    if (!item.isOwner) {
+    if (!source.isOwner) {
         return ui.notifications.warn("Only the owner of this weapon (or the GM) can roll its damage.");
     }
 
-    await rollDamage(item, damageType, weaponDamage);
+    await rollDamage({
+        name: weaponName ?? source.name,
+        actor: itemUuid ? source.actor : source,
+        // Buttons from before 0.2.0 don't say how the attack was made
+        mode: attackMode ?? getAttackModes(source)[0],
+        damageType,
+        weaponDamage
+    });
 }
 
 /**
@@ -101,8 +112,16 @@ async function chooseTarget(targets) {
  * damage (graze = half, hit = normal, crit = double) and posts it to chat.
  * If the target has a cover that blocks the hit location, the shot hits
  * the cover instead and no damage is dealt.
+ *
+ * @param {object} attack
+ * @param {string} attack.name          the weapon's name, or "Fist"
+ * @param {Actor} attack.actor          who is attacking
+ * @param {string} attack.mode          "melee" or "ranged"
+ * @param {string} attack.damageType    "graze", "hit" or "crit"
+ * @param {string} attack.weaponDamage  for example "1d6 + Brawn"
  */
-async function rollDamage(item, damageType, weaponDamage) {
+async function rollDamage({ name, actor, mode, damageType, weaponDamage }) {
+    const escape = text => foundry.utils.escapeHTML(String(text));
     const locationDie = `1d${getHitLocationDie(damageType)}`;
 
     // Work out who is being shot at.
@@ -118,12 +137,11 @@ async function rollDamage(item, damageType, weaponDamage) {
 
     // Roll the weapon damage and the hit location die as ONE roll so
     // Dice So Nice shows all the dice together.
-    // "rollData" lets a Damage box use the character's numbers, for example
-    // 1d6 + @abilities.brawn.value
-    const rollData = item.actor?.getRollData() ?? {};
+    // "rollData" lets a Damage box use the character's numbers (1d6 + Brawn).
+    const rollData = actor?.getRollData() ?? {};
     let combinedRoll;
     try {
-        combinedRoll = await new Roll(`${weaponDamage} + ${locationDie}`, rollData).evaluate();
+        combinedRoll = await new Roll(`${damageToFormula(weaponDamage)} + ${locationDie}`, rollData).evaluate();
     } catch (err) {
         console.error("Dustperados | Bad damage formula:", weaponDamage, err);
         return ui.notifications.error(`"${weaponDamage}" is not a valid damage roll. Check the weapon's Damage field.`);
@@ -135,22 +153,21 @@ async function rollDamage(item, damageType, weaponDamage) {
     const hitLocation = getHitLocation(hitLocResult);
 
     // Check whether the target has a cover that blocks this location roll.
-    // Cover only stops guns. A weapon with Max Shots 0 (knives, fists) ignores it.
-    const isGun = item.system.ammo?.max > 0;
+    // Cover only stops ranged attacks (guns, bows, thrown knives), not melee.
     let blockingCovers = [];
-    if (isGun && target?.actor) {
+    if (mode === "ranged" && target?.actor) {
         blockingCovers = Object.entries(COVER_RULES)
             .filter(([statusId, rule]) =>
                 target.actor.statuses.has(statusId) && rule.blocks.includes(hitLocResult))
             .map(([statusId, rule]) => rule.label);
     }
-    const targetText = target ? ` → ${target.name}` : "";
+    const targetText = target ? ` → ${escape(target.name)}` : "";
 
     // If cover blocks the shot, show a "hit the cover" message and stop here
     if (blockingCovers.length > 0) {
         const coverContent = `
             <div class="dustperados-damage-roll">
-                <h3>${item.name} - Hit Location${targetText}</h3>
+                <h3>${escape(name)} - Hit Location${targetText}</h3>
                 <div class="hit-location-result">
                     <div class="hit-location-die-info">
                         <small>Hit Location: ${locationDie} → rolled ${hitLocResult} (${hitLocation})</small>
@@ -170,7 +187,7 @@ async function rollDamage(item, damageType, weaponDamage) {
         // The message goes in "content" (not "flavor") so Foundry doesn't add its own
         // big total underneath, which would mix the damage and body part dice together.
         await combinedRoll.toMessage({
-            speaker: ChatMessage.getSpeaker({ actor: item.actor }),
+            speaker: ChatMessage.getSpeaker({ actor }),
             content: coverContent
         });
         return;
@@ -207,10 +224,10 @@ async function rollDamage(item, damageType, weaponDamage) {
 
     const content = `
         <div class="dustperados-damage-roll">
-            <h3>${item.name} - Damage &amp; Hit Location${targetText}</h3>
+            <h3>${escape(name)} - Damage &amp; Hit Location${targetText}</h3>
 
             <div class="damage-calculation">
-                <div><strong>Base Roll:</strong> ${weaponDamage} = ${baseDamage}${diceText}</div>
+                <div><strong>Base Roll:</strong> ${escape(describeDamage(weaponDamage, actor))} = ${baseDamage}${diceText}</div>
                 <div><strong>Modifier:</strong> ${modifierText}</div>
                 <div class="calculation">${calculationText}</div>
             </div>
@@ -231,7 +248,7 @@ async function rollDamage(item, damageType, weaponDamage) {
 
     // As above: "content" keeps Foundry from adding a misleading total.
     await combinedRoll.toMessage({
-        speaker: ChatMessage.getSpeaker({ actor: item.actor }),
+        speaker: ChatMessage.getSpeaker({ actor }),
         content
     });
 }

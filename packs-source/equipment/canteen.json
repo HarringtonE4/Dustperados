@@ -1,0 +1,25 @@
+{
+  "_id": "s4NoDkRvGyNVyVsr",
+  "_key": "!items!s4NoDkRvGyNVyVsr",
+  "name": "Canteen",
+  "type": "equipment",
+  "system": {
+    "description": "<p>Holds a day's water.</p>",
+    "value": 1,
+    "weight": 2,
+    "quantity": 1
+  },
+  "img": "systems/dustperados/icons/items/water-flask.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 500000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.2.0"
+  }
+}

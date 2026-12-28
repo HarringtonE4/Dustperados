@@ -2,7 +2,7 @@
     "id": "dustperados",
     "title": "Dustperados",
     "description": "A simple system for Foundry VTT.",
-    "version": "0.1.1",
+    "version": "0.2.0",
     "compatibility": {
         "minimum": "13",
         "verified": "14",
@@ -49,9 +49,55 @@
             }
         }
     },
-    "packs": [],
+    "packs": [
+        {
+            "name": "weapons",
+            "label": "Weapons",
+            "path": "packs/weapons",
+            "type": "Item",
+            "system": "dustperados",
+            "ownership": {
+                "PLAYER": "OBSERVER",
+                "ASSISTANT": "OWNER"
+            }
+        },
+        {
+            "name": "equipment",
+            "label": "Equipment",
+            "path": "packs/equipment",
+            "type": "Item",
+            "system": "dustperados",
+            "ownership": {
+                "PLAYER": "OBSERVER",
+                "ASSISTANT": "OWNER"
+            }
+        },
+        {
+            "name": "characters",
+            "label": "Sample Characters",
+            "path": "packs/characters",
+            "type": "Actor",
+            "system": "dustperados",
+            "ownership": {
+                "PLAYER": "OBSERVER",
+                "ASSISTANT": "OWNER"
+            }
+        }
+    ],
     "url": "https://github.com/HarringtonE4/Dustperados",
     "manifest": "https://raw.githubusercontent.com/HarringtonE4/Dustperados/main/system.json",
     "download": "https://github.com/HarringtonE4/Dustperados/archive/refs/heads/main.zip",
-    "license": "license.txt"
+    "license": "license.txt",
+    "packFolders": [
+        {
+            "name": "Dustperados",
+            "sorting": "m",
+            "color": "#5c3a26",
+            "packs": [
+                "weapons",
+                "equipment",
+                "characters"
+            ]
+        }
+    ]
 }

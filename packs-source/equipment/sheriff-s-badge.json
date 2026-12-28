@@ -1,0 +1,25 @@
+{
+  "_id": "kzo3Bn8APlgjtYVA",
+  "_key": "!items!kzo3Bn8APlgjtYVA",
+  "name": "Sheriff's Badge",
+  "type": "equipment",
+  "system": {
+    "description": "<p>The mark of the law.</p>",
+    "value": 0,
+    "weight": 0.1,
+    "quantity": 1
+  },
+  "img": "systems/dustperados/icons/items/police-badge.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 1600000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.2.0"
+  }
+}
