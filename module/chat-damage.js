@@ -134,9 +134,11 @@ async function rollDamage(item, damageType, weaponDamage) {
     const hitLocResult = terms[terms.length - 1].total;
     const hitLocation = getHitLocation(hitLocResult);
 
-    // Check whether the target has a cover that blocks this location roll
+    // Check whether the target has a cover that blocks this location roll.
+    // Cover only stops guns. A weapon with Max Shots 0 (knives, fists) ignores it.
+    const isGun = item.system.ammo?.max > 0;
     let blockingCovers = [];
-    if (target?.actor) {
+    if (isGun && target?.actor) {
         blockingCovers = Object.entries(COVER_RULES)
             .filter(([statusId, rule]) =>
                 target.actor.statuses.has(statusId) && rule.blocks.includes(hitLocResult))

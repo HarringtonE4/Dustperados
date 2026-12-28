@@ -27,6 +27,7 @@ A Western-themed game system for Foundry VTT. Rolls use a **d20** with
 - **Cover:** target an enemy before clicking **Roll Damage**. If the body part roll lands on a
   number their cover blocks, the shot hits the cover and does no damage. Left Cover blocks 1, 2, 5.
   Right Cover blocks 3, 4, 6. Low Cover blocks 1 to 4. Several covers add together.
+  Cover only stops guns: weapons with Max Shots 0 (knives, fists) ignore it.
 - **Dual-Wield shot:** with a one-handed weapon in each hand, one action fires both.
   The main hand shot gets +1 Jinx, the off hand shot gets +2 Jinx.
 
