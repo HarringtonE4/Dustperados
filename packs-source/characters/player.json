@@ -119,7 +119,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.3.0",
+        "systemVersion": "0.3.1",
         "compendiumSource": "Compendium.dustperados.weapons.Item.KmCjfD6xWIOcoOU6"
       }
     },
@@ -158,7 +158,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.3.0",
+        "systemVersion": "0.3.1",
         "compendiumSource": "Compendium.dustperados.weapons.Item.kW0qkuUWo78S6EES"
       }
     },
@@ -197,7 +197,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.3.0",
+        "systemVersion": "0.3.1",
         "compendiumSource": "Compendium.dustperados.weapons.Item.dOmN45ZOZsZsW1Fu"
       }
     },
@@ -223,7 +223,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.3.0",
+        "systemVersion": "0.3.1",
         "compendiumSource": "Compendium.dustperados.equipment.Item.vfMVw2Otk5wHNMwt"
       }
     },
@@ -249,7 +249,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.3.0",
+        "systemVersion": "0.3.1",
         "compendiumSource": "Compendium.dustperados.equipment.Item.s4NoDkRvGyNVyVsr"
       }
     },
@@ -275,7 +275,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.3.0",
+        "systemVersion": "0.3.1",
         "compendiumSource": "Compendium.dustperados.equipment.Item.UTZMJd1QmLe5Y6qR"
       }
     },
@@ -301,7 +301,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.3.0",
+        "systemVersion": "0.3.1",
         "compendiumSource": "Compendium.dustperados.equipment.Item.eFqSA7zyxOb1Ru41"
       }
     }
@@ -316,6 +316,6 @@
   "_stats": {
     "coreVersion": "14.368",
     "systemId": "dustperados",
-    "systemVersion": "0.3.0"
+    "systemVersion": "0.3.1"
   }
 }

@@ -27,7 +27,8 @@ A Western-themed game system for Foundry VTT. Rolls use a **d20** with
 - **Fists:** with no weapon in either hand, a Fist Attack button appears (1 + Brawn damage, melee).
 - **Damage box:** can use ability names, such as `1d6 + Brawn`.
 - **Special Rules:** a note on each weapon shows in chat as a reminder. The boxes under it are applied
-  by the game: +1 Jinx when thrown, +1 Jinx or no attack if the target is in melee, a longest range,
+  by the game: +1 Jinx when thrown, +1 Jinx or no attack if the target is in melee
+  (within 5 feet on the map; with no target, it is assumed not to be), a longest range,
   and the shotgun rule (one damage die fewer for each range band past the first, and damage split
   between the part that was hit and the body, which takes the extra point).
 - **No damage:** leave the Damage box empty (a lasso) to roll only where it hits.

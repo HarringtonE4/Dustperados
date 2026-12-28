@@ -29,6 +29,27 @@ async function ask(title, question, choices) {
     });
 }
 
+/** A target this close on the map counts as being in melee (in feet). */
+const MELEE_DISTANCE = 5;
+
+/**
+ * The middle of every grid square a token covers. Big tokens cover several,
+ * so that someone standing right beside a large creature counts as next to it.
+ */
+function getTokenSpots(token) {
+    const { x, y, width, height } = token.document;
+    if (!(width > 1 || height > 1)) return [token.center];
+
+    const size = canvas.grid.size;
+    const spots = [];
+    for (let column = 0; column < width; column++) {
+        for (let row = 0; row < height; row++) {
+            spots.push({ x: x + (column + 0.5) * size, y: y + (row + 0.5) * size });
+        }
+    }
+    return spots;
+}
+
 /**
  * How far the attacker is from the target, using the tokens on the map.
  * Returns null if either of them isn't on the map being viewed.
@@ -37,13 +58,16 @@ function measureDistance(actor, target) {
     const tokens = actor.getActiveTokens();
     const attacker = tokens.find(token => token.controlled) ?? tokens[0];
     if (!attacker || !target) return null;
-    return canvas.grid.measurePath([attacker.center, target.center]).distance;
+
+    const distances = getTokenSpots(attacker).flatMap(from =>
+        getTokenSpots(target).map(to => canvas.grid.measurePath([from, to]).distance));
+    // Rounded, so a distance like 10.0001 still counts as 10
+    return Math.round(Math.min(...distances) * 100) / 100;
 }
 
 /** 0 = within the weapon's range, 1 = up to twice as far, 2 = up to three times, and so on. */
 function countRangeBands(distance, bandSize) {
-    // Rounded first, so a distance like 10.0001 still counts as 10
-    return Math.max(0, Math.ceil(Math.round(distance * 100) / 100 / bandSize) - 1);
+    return Math.max(0, Math.ceil(distance / bandSize) - 1);
 }
 
 /**
@@ -76,18 +100,21 @@ export async function prepareShot(actor, item, mode) {
     const distance = measureDistance(actor, target);
 
     // --- Too far away? (Whip, Lasso) ---
-    if (maxRange) {
-        const inReach = distance !== null
-            ? distance <= maxRange
-            : await ask(item.name, "How far away is the target?", [
-                { label: `Up to ${maxRange}`, value: true },
-                { label: `More than ${maxRange}`, value: false }
-            ]);
-        if (inReach === null || inReach === undefined) return null;
-        if (!inReach) {
-            ui.notifications.warn(`${item.name} can't reach that far. Its longest range is ${maxRange}.`);
+    // With no target on the map there is nothing to measure, so roll normally
+    if (maxRange && distance !== null && distance > maxRange) {
+        ui.notifications.warn(`${item.name} can't reach that far. Its longest range is ${maxRange}.`);
+        return null;
+    }
+
+    // --- Target in melee? (Rifle, Bow, Whip, Lasso) ---
+    // Assume not, unless the map shows the target is close
+    if (meleeTarget !== "none" && distance !== null && distance <= MELEE_DISTANCE) {
+        if (meleeTarget === "refuse") {
+            ui.notifications.warn(`${item.name} can't be used against a target in melee (within ${MELEE_DISTANCE} feet).`);
             return null;
         }
+        shot.jinxNotes.push("Target in melee");
+        ui.notifications.info(`${item.name}: +1 Jinx, because the target is in melee (within ${MELEE_DISTANCE} feet).`);
     }
 
     // --- Damage drops with distance (Shotgun) ---
@@ -106,20 +133,6 @@ export async function prepareShot(actor, item, mode) {
             return null;
         }
         shot.rangeBands = bands;
-    }
-
-    // --- Target in melee? (Rifle, Bow, Whip, Lasso) ---
-    if (meleeTarget !== "none") {
-        const inMelee = await ask(item.name, "Is the target in melee?", [
-            { label: "No", value: false },
-            { label: "Yes", value: true }
-        ]);
-        if (inMelee === null || inMelee === undefined) return null;
-        if (inMelee && meleeTarget === "refuse") {
-            ui.notifications.warn(`${item.name} can't be used against a target in melee.`);
-            return null;
-        }
-        if (inMelee) shot.jinxNotes.push("Target in melee");
     }
 
     return shot;

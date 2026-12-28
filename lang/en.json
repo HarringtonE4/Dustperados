@@ -77,7 +77,7 @@
         "NotesHint": "Reminder shown in chat with every attack",
         "ThrownJinx": "+1 Jinx when thrown",
         "Spread": "Shotgun: damage drops with distance and splits with the body",
-        "MeleeTarget": "If the target is in melee:",
+        "MeleeTarget": "If the target is within 5 feet (in melee):",
         "MeleeTargetNone": "No change",
         "MeleeTargetJinx": "+1 Jinx",
         "MeleeTargetRefuse": "Can't attack",
