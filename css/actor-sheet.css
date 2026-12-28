@@ -308,23 +308,6 @@
     transform: rotate(180deg);
 }
 
-.leather-sheet .ability-card--joker input {
-    width: 72px;
-    margin-top: 40px;
-    height: 60px;
-    line-height: 60px;
-    font-size: 64px;
-}
-
-.leather-sheet .joker-hat {
-    position: absolute;
-    left: 33px;
-    top: 9px;
-    width: 58px;
-    height: 58px;
-    pointer-events: none;
-}
-
 .leather-sheet .joker-word {
     position: absolute;
     left: 11px;
