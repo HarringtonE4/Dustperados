@@ -4,6 +4,7 @@ import { registerSystemSettings } from "./settings.js";
 import { registerChatListeners } from "./chat-damage.js";
 import { registerDamageQuery } from "./apply-damage.js";
 import { getSlotKeys } from "./combat-actions.js";
+import { updateHealthWithStats } from "./health.js";
 import { updateLuckJinxIcon } from "./luck-jinx.js";
 import { DustperadosActorSheet } from "./sheets/actor-sheet.js";
 import { DustperadosItemSheet } from "./sheets/item-sheet.js";
@@ -118,7 +119,7 @@ Hooks.once("init", function() {
     // the icon of any effect that has no time limit.
     CONFIG.statusEffects = DUSTPERADOS_STATUS_EFFECTS.map(effect => ({ ...effect, showIcon: 2 }));
 
-    // Set initiative formula: d20 + Quickness
+    // Set initiative formula: d20 + Quicks
     CONFIG.Combat.initiative = {
         formula: "1d20 + @abilities.quickness.value",
         decimals: 2
@@ -131,6 +132,9 @@ Hooks.once("init", function() {
 Hooks.on("preCreateActiveEffect", effect => {
     if (effect.statuses.has("dying")) effect.updateSource({ "flags.core.overlay": true });
 });
+
+/** When Brawn or Resolve changes, the health that comes from it changes too. */
+Hooks.on("preUpdateActor", updateHealthWithStats);
 
 /**
  * When an actor's Luck/Jinx value changes, update the Luck/Jinx icon.

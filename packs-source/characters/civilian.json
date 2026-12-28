@@ -25,28 +25,28 @@
     },
     "hitLocations": {
       "head": {
-        "value": 2,
-        "max": 2
-      },
-      "body": {
         "value": 4,
         "max": 4
       },
+      "body": {
+        "value": 8,
+        "max": 8
+      },
       "leftArm": {
-        "value": 3,
-        "max": 3
+        "value": 6,
+        "max": 6
       },
       "rightArm": {
-        "value": 3,
-        "max": 3
+        "value": 6,
+        "max": 6
       },
       "leftLeg": {
-        "value": 3,
-        "max": 3
+        "value": 6,
+        "max": 6
       },
       "rightLeg": {
-        "value": 3,
-        "max": 3
+        "value": 6,
+        "max": 6
       }
     },
     "damageStatus": {
@@ -106,7 +106,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.15.0",
+        "systemVersion": "0.17.0",
         "compendiumSource": "Compendium.dustperados.equipment.Item.E4QsesCv6bjYBZ4R"
       }
     },
@@ -132,7 +132,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.15.0",
+        "systemVersion": "0.17.0",
         "compendiumSource": "Compendium.dustperados.equipment.Item.eFqSA7zyxOb1Ru41"
       }
     }
@@ -147,6 +147,6 @@
   "_stats": {
     "coreVersion": "14.368",
     "systemId": "dustperados",
-    "systemVersion": "0.15.0"
+    "systemVersion": "0.17.0"
   }
 }

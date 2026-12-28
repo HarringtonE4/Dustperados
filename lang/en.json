@@ -16,7 +16,7 @@
       },
       "Abilities": {
         "Brawn": "Brawn",
-        "Quickness": "Quickness",
+        "Quickness": "Quicks",
         "Resolve": "Resolve",
         "Charm": "Charm",
         "Wits": "Wits"
@@ -29,6 +29,8 @@
         "RightArm": "Right Arm",
         "LeftLeg": "Left Leg",
         "RightLeg": "Right Leg",
+        "SetHealth": "Set From Stats",
+        "SetHealthHint": "Set the health from Brawn and Resolve. You are asked first.",
         "Defense": "Defense"
       },
       "DamageStatus": {

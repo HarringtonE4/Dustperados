@@ -425,6 +425,25 @@
     flex-direction: column;
 }
 
+.leather-sheet .hit-heading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+}
+
+.leather-sheet .hit-heading .set-health {
+    flex: 0 0 auto;
+    width: auto;
+    min-width: 0;
+    height: 28px;
+    min-height: 0;
+    margin: 0;
+    padding: 0 10px;
+    font-size: 14px;
+    line-height: 1;
+}
+
 .leather-sheet .rider {
     position: relative;
     width: 340px;

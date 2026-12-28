@@ -25,28 +25,28 @@
     },
     "hitLocations": {
       "head": {
-        "value": 4,
-        "max": 4
+        "value": 5,
+        "max": 5
       },
       "body": {
-        "value": 8,
-        "max": 8
+        "value": 10,
+        "max": 10
       },
       "leftArm": {
-        "value": 5,
-        "max": 5
+        "value": 7,
+        "max": 7
       },
       "rightArm": {
-        "value": 5,
-        "max": 5
+        "value": 7,
+        "max": 7
       },
       "leftLeg": {
-        "value": 5,
-        "max": 5
+        "value": 7,
+        "max": 7
       },
       "rightLeg": {
-        "value": 5,
-        "max": 5
+        "value": 7,
+        "max": 7
       }
     },
     "damageStatus": {
@@ -120,7 +120,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.15.0",
+        "systemVersion": "0.17.0",
         "compendiumSource": "Compendium.dustperados.weapons.Item.KmCjfD6xWIOcoOU6"
       }
     },
@@ -160,7 +160,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.15.0",
+        "systemVersion": "0.17.0",
         "compendiumSource": "Compendium.dustperados.weapons.Item.kW0qkuUWo78S6EES"
       }
     },
@@ -200,7 +200,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.15.0",
+        "systemVersion": "0.17.0",
         "compendiumSource": "Compendium.dustperados.weapons.Item.dOmN45ZOZsZsW1Fu"
       }
     },
@@ -226,7 +226,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.15.0",
+        "systemVersion": "0.17.0",
         "compendiumSource": "Compendium.dustperados.equipment.Item.vfMVw2Otk5wHNMwt"
       }
     },
@@ -252,7 +252,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.15.0",
+        "systemVersion": "0.17.0",
         "compendiumSource": "Compendium.dustperados.equipment.Item.s4NoDkRvGyNVyVsr"
       }
     },
@@ -278,7 +278,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.15.0",
+        "systemVersion": "0.17.0",
         "compendiumSource": "Compendium.dustperados.equipment.Item.8Pi6SDFj6lZfRBr8"
       }
     },
@@ -304,7 +304,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.15.0",
+        "systemVersion": "0.17.0",
         "compendiumSource": "Compendium.dustperados.equipment.Item.eFqSA7zyxOb1Ru41"
       }
     }
@@ -319,6 +319,6 @@
   "_stats": {
     "coreVersion": "14.368",
     "systemId": "dustperados",
-    "systemVersion": "0.15.0"
+    "systemVersion": "0.17.0"
   }
 }

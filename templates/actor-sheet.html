@@ -42,7 +42,12 @@
 
         {{!-- Hit locations: a plate beside each part of the figure --}}
         <section class="panel hit-panel">
-            <h2>{{localize "DUSTPERADOS.Actor.HitLocations.Title"}}</h2>
+            <div class="hit-heading">
+                <h2>{{localize "DUSTPERADOS.Actor.HitLocations.Title"}}</h2>
+                {{#if canSetHealth}}
+                <button type="button" class="sheet-btn set-health" title="{{localize 'DUSTPERADOS.Actor.HitLocations.SetHealthHint'}}">{{localize "DUSTPERADOS.Actor.HitLocations.SetHealth"}}</button>
+                {{/if}}
+            </div>
             <div class="rider">
                 <img class="rider-figure" src="systems/dustperados/icons/sheet/rider.svg" alt="" />
                 {{#each bodyParts as |part|}}

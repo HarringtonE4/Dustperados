@@ -73,7 +73,7 @@ export default class DustperadosCharacter extends foundry.abstract.TypeDataModel
 
   /**
    * Numbers worked out from other numbers (never typed in by hand).
-   * Movement = half of Quickness, rounded up.
+   * Movement = half of Quicks, rounded up.
    */
   prepareDerivedData() {
     this.movement = Math.max(0, Math.ceil(this.abilities.quickness.value / 2));

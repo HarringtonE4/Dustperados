@@ -1,6 +1,9 @@
 // Dustperados/module/roll-abilities.js
 //
-// The die on a new character's sheet: rolls 3d6 for each ability.
+// The die on a new character's sheet: rolls 3d6 for each ability, and fills in
+// the health that comes from them.
+
+import { getHealthChanges, getHealthFromStats, isHealthEmpty, toHealthUpdates } from "./health.js";
 
 /** What is rolled for each ability. Change the dice here. */
 const ABILITY_DICE = "3d6";
@@ -36,6 +39,17 @@ export async function rollAbilities(actor) {
             rows.push(`<tr><td>${name}</td><td>${dice}</td><td><strong>${roll.total}</strong></td></tr>`);
         }
 
+        const brawn = updates["system.abilities.brawn.value"];
+        const resolve = updates["system.abilities.resolve.value"];
+
+        // Health that someone already typed in is left alone
+        let healthLine = "";
+        if (isHealthEmpty(actor.system.hitLocations)) {
+            Object.assign(updates, toHealthUpdates(getHealthChanges(actor, brawn, resolve)));
+            const health = getHealthFromStats(brawn, resolve);
+            healthLine = `<p>Health: Head ${health.head}, Body ${health.body}, each arm and leg ${health.leftArm}</p>`;
+        }
+
         await actor.update(updates);
         await ChatMessage.create({
             speaker: ChatMessage.getSpeaker({ actor }),
@@ -44,6 +58,7 @@ export async function rollAbilities(actor) {
                 <div class="dustperados-ability-rolls">
                     <h3>${game.i18n.localize("DUSTPERADOS.Actor.NewAbilities")}</h3>
                     <table>${rows.join("")}</table>
+                    ${healthLine}
                 </div>
             `
         });
