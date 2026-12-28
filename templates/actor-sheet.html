@@ -118,6 +118,8 @@
 
             <div class="description">
                 <h2>{{localize "DUSTPERADOS.Common.Description"}}</h2>
+                {{!-- Only shown while writing --}}
+                <button type="button" class="sheet-btn save-description"><i class="fas fa-floppy-disk"></i> {{localize "DUSTPERADOS.Common.Save"}}</button>
                 {{editor actor.system.description target="system.description" button=true editable=editable engine="prosemirror"}}
             </div>
         </section>
