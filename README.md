@@ -15,6 +15,8 @@ A Western-themed game system for Foundry VTT. Rolls use a **d20** with
 - **Damage:** after a Graze, Hit or Crit, click **Roll Damage** in chat. Graze = half damage
   (rounded up), Hit = normal, Crit = double. A hit location die rolls at the same time
   (Graze d6, Hit d8, Crit d10).
+- **Apply Damage:** a button on the damage card takes the damage off the body part that was hit (no lower
+  than 0). Undo Damage puts it back. A GM must be online for players to use it on characters they don't own.
 - **Initiative:** 1d20 + Quickness.
 - **Distances:** everything is in yards, and one square on the map is 1 yard. New scenes start out that way.
 - **Movement:** half of Quickness, rounded up (shown on the sheet).
@@ -48,6 +50,7 @@ A Western-themed game system for Foundry VTT. Rolls use a **d20** with
 - `system.json` – the system's "ID card" that Foundry reads first
 - `module/dustperados.js` – startup code
 - `module/chat-damage.js` – the Roll Damage chat button and hit locations
+- `module/apply-damage.js` – the Apply Damage and Undo buttons
 - `module/combat-actions.js` – attack, reload and Dual-Wield rules
 - `module/luck-jinx.js` – keeps the Luck/Jinx icon matching the number
 - `module/weapon-rules.js` – the special rules checked before a ranged attack

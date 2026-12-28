@@ -2,6 +2,7 @@
 
 import { registerSystemSettings } from "./settings.js";
 import { registerChatListeners } from "./chat-damage.js";
+import { registerDamageQuery } from "./apply-damage.js";
 import { getSlotKeys } from "./combat-actions.js";
 import { updateLuckJinxIcon } from "./luck-jinx.js";
 import { DustperadosActorSheet } from "./sheets/actor-sheet.js";
@@ -21,6 +22,9 @@ Hooks.once("init", function() {
 
     // Make the "Roll Damage" chat buttons work for everyone
     registerChatListeners();
+
+    // Let players apply damage to characters that belong to the GM
+    registerDamageQuery();
 
     foundry.documents.collections.Actors.registerSheet("dustperados", DustperadosActorSheet, {
         types: ["character"],

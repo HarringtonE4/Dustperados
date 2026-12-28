@@ -5,6 +5,7 @@
 // so the button keeps working for every player, even after a page refresh
 // and even when the character sheet is closed.
 
+import { addDamageButtons, prepareDamageFlags } from "./apply-damage.js";
 import { getAttackModes } from "./combat-actions.js";
 import { damageToFormula, describeDamage } from "./damage-text.js";
 import { chooseTarget } from "./weapon-rules.js";
@@ -47,7 +48,8 @@ export function getHitLocationDie(damageType) {
 
 /**
  * Tell Foundry: "every time a chat message is drawn on screen,
- * look for Roll Damage buttons inside it and make them clickable."
+ * look for Roll Damage buttons inside it and make them clickable, and
+ * add an Apply Damage button to damage cards."
  * Called once from dustperados.js when the game starts.
  */
 export function registerChatListeners() {
@@ -55,6 +57,7 @@ export function registerChatListeners() {
         for (const button of html.querySelectorAll(".roll-damage-btn")) {
             button.addEventListener("click", onDamageButtonClick);
         }
+        addDamageButtons(message, html);
     });
 }
 
@@ -218,9 +221,11 @@ async function rollDamage({ name, actor, mode, damageType, weaponDamage, knownTa
     // Shotgun pellets: half to the limb (or head) that was hit, and half to the
     // body, which takes the extra point. If the body was hit, it takes it all.
     let splitHtml = "";
+    let damageByPart = { [hitLocation]: finalDamage };
     if (spread && hasDamage && hitLocation !== "Body") {
         const toBody = Math.ceil(finalDamage / 2);
         splitHtml = `<div class="damage-split">Body: ${toBody} | ${hitLocation}: ${finalDamage - toBody}</div>`;
+        damageByPart = { Body: toBody, [hitLocation]: finalDamage - toBody };
     }
 
     const damageHtml = hasDamage ? `
@@ -253,6 +258,8 @@ async function rollDamage({ name, actor, mode, damageType, weaponDamage, knownTa
     // As above: "content" keeps Foundry from adding a misleading total.
     await combinedRoll.toMessage({
         speaker: ChatMessage.getSpeaker({ actor }),
-        content
+        content,
+        // Remember the damage, so the Apply Damage button knows what to do
+        flags: hasDamage ? prepareDamageFlags(target, damageByPart) : {}
     });
 }
