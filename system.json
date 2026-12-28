@@ -2,7 +2,7 @@
     "id": "dustperados",
     "title": "Dustperados",
     "description": "A simple system for Foundry VTT.",
-    "version": "0.5.0",
+    "version": "0.6.0",
     "compatibility": {
         "minimum": "13",
         "verified": "14",
@@ -57,6 +57,17 @@
     },
     "packs": [
         {
+            "name": "rules",
+            "label": "Rules",
+            "path": "packs/rules",
+            "type": "JournalEntry",
+            "system": "dustperados",
+            "ownership": {
+                "PLAYER": "OBSERVER",
+                "ASSISTANT": "OWNER"
+            }
+        },
+        {
             "name": "weapons",
             "label": "Weapons",
             "path": "packs/weapons",
@@ -100,6 +111,7 @@
             "sorting": "m",
             "color": "#5c3a26",
             "packs": [
+                "rules",
                 "weapons",
                 "equipment",
                 "characters"

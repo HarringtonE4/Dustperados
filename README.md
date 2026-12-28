@@ -46,6 +46,8 @@ A Western-themed game system for Foundry VTT. Rolls use a **d20** with
 - **Dual-Wield shot:** with a one-handed weapon in each hand, one action fires both.
   The main hand shot gets +1 Jinx, the off hand shot gets +2 Jinx.
 
+The same rules, in simple terms and with links, are in the game: open the **Rules** compendium.
+
 ## Folder map
 - `system.json` – the system's "ID card" that Foundry reads first
 - `module/dustperados.js` – startup code
@@ -60,7 +62,7 @@ A Western-themed game system for Foundry VTT. Rolls use a **d20** with
 - `templates/` – the layout (HTML) of the sheets
 - `css/dustperados.css` – colors and styling
 - `icons/` – pictures for items, characters and status effects (see `icons/CREDITS.md`)
-- `packs/` – the ready-made weapons, equipment and sample characters
+- `packs/` – the linked rules journal, and the ready-made weapons, equipment and sample characters
 - `packs-source/` – the same things as readable text, used to build `packs/`
 - `lang/en.json` – English text
 
