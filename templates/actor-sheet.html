@@ -1,13 +1,18 @@
 <form class="{{cssClass}} leather-sheet" autocomplete="off">
 
     {{!-- Name and portrait --}}
-    <header class="name-row">
+    <header class="name-row {{#if canSwapAbilities}}name-row--new{{/if}}">
         <img class="name-flower" src="systems/dustperados/icons/sheet/flower.svg" alt="" />
         <div class="name-plate">
             <span class="portrait"><img src="{{actor.img}}" data-edit="img" title="{{actor.name}}" alt="" /></span>
             <input class="name-input" name="name" type="text" value="{{actor.name}}" placeholder="{{localize 'DUSTPERADOS.Actor.NamePlaceholder'}}" />
         </div>
         <img class="name-flower name-flower--right" src="systems/dustperados/icons/sheet/flower.svg" alt="" />
+        <select class="sex-select {{#unless actor.system.sex}}not-chosen{{/unless}}" name="system.sex" data-dtype="String">
+            <option value="" {{#unless actor.system.sex}}selected{{/unless}}>{{localize "DUSTPERADOS.Actor.ChooseSex"}}</option>
+            <option value="male" {{#if (eq actor.system.sex "male")}}selected{{/if}}>{{localize "DUSTPERADOS.Actor.Male"}}</option>
+            <option value="female" {{#if (eq actor.system.sex "female")}}selected{{/if}}>{{localize "DUSTPERADOS.Actor.Female"}}</option>
+        </select>
     </header>
 
     {{!-- Abilities as playing cards, one of each suit and a joker. Movement is the boot. --}}
@@ -19,8 +24,15 @@
             {{localize "DUSTPERADOS.Actor.RollAbilities"}}
         </button>
         {{/if}}
+        {{!-- After rolling, the cards can be swapped until this is clicked --}}
+        {{#if canSwapAbilities}}
+        <div class="new-character">
+            <span>{{localize "DUSTPERADOS.Actor.SwapHint"}}</span>
+            <button type="button" class="sheet-btn finish-character">{{localize "DUSTPERADOS.Actor.FinishCharacter"}}</button>
+        </div>
+        {{/if}}
         {{#each abilityCards as |card|}}
-        <label class="ability-card ability-card--{{card.suit}}">
+        <label class="ability-card ability-card--{{card.suit}} {{#if ../canSwapAbilities}}ability-card--movable{{/if}}" data-ability="{{card.key}}">
             {{#if card.joker}}
             <span class="joker-word" aria-hidden="true">J<br>O<br>K<br>E<br>R</span>
             <span class="joker-word joker-word--bottom" aria-hidden="true">J<br>O<br>K<br>E<br>R</span>
@@ -67,7 +79,8 @@
         <section class="panel weapons-panel">
             <div class="panel-heading">
                 <h2>{{localize "DUSTPERADOS.Equipped.Weapons"}}</h2>
-                <select name="system.dominantHand" data-dtype="String" title="{{localize 'DUSTPERADOS.Equipped.Handedness'}}">
+                <select class="{{#unless actor.system.dominantHand}}not-chosen{{/unless}} {{#if canSwapAbilities}}is-new{{/if}}" name="system.dominantHand" data-dtype="String" title="{{localize 'DUSTPERADOS.Equipped.Handedness'}}">
+                    {{#unless actor.system.dominantHand}}<option value="" selected>{{localize "DUSTPERADOS.Equipped.ChooseHand"}}</option>{{/unless}}
                     <option value="right" {{#if (eq actor.system.dominantHand "right")}}selected{{/if}}>{{localize "DUSTPERADOS.Equipped.RightHanded"}}</option>
                     <option value="left" {{#if (eq actor.system.dominantHand "left")}}selected{{/if}}>{{localize "DUSTPERADOS.Equipped.LeftHanded"}}</option>
                 </select>

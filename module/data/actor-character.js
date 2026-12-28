@@ -66,8 +66,14 @@ export default class DustperadosCharacter extends foundry.abstract.TypeDataModel
         leftHand:  new fields.StringField({required: false, initial: "", blank: true}),
         rightHand: new fields.StringField({required: false, initial: "", blank: true})
       }),
+      // True from rolling the stats until Finish Character is clicked. While it
+      // is true, the stat cards can be swapped. Older characters count as finished.
+      creating: new fields.BooleanField({initial: false}),
       // Which hand is the player's "main" hand
-      dominantHand: new fields.StringField({required: true, initial: "right", choices: ["right", "left"]})
+      // (empty = not chosen yet, which only a brand new character has. It counts as right.)
+      dominantHand: new fields.StringField({required: true, blank: true, initial: "right", choices: ["", "right", "left"]}),
+      // Male or female (empty = not chosen). It changes nothing in the rules.
+      sex: new fields.StringField({required: true, blank: true, initial: "", choices: ["", "male", "female"]})
     };
   }
 
@@ -78,4 +84,4 @@ export default class DustperadosCharacter extends foundry.abstract.TypeDataModel
   prepareDerivedData() {
     this.movement = Math.max(0, Math.ceil(this.abilities.quickness.value / 2));
   }
-}
+}

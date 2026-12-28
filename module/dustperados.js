@@ -5,6 +5,7 @@ import { registerChatListeners } from "./chat-damage.js";
 import { registerDamageQuery } from "./apply-damage.js";
 import { getSlotKeys } from "./combat-actions.js";
 import { updateHealthWithStats } from "./health.js";
+import { clearHandChoice } from "./roll-abilities.js";
 import { updateLuckJinxIcon } from "./luck-jinx.js";
 import { DustperadosActorSheet } from "./sheets/actor-sheet.js";
 import { DustperadosItemSheet } from "./sheets/item-sheet.js";
@@ -132,6 +133,9 @@ Hooks.once("init", function() {
 Hooks.on("preCreateActiveEffect", effect => {
     if (effect.statuses.has("dying")) effect.updateSource({ "flags.core.overlay": true });
 });
+
+/** A new character starts with no main hand chosen, so the player has to pick. */
+Hooks.on("preCreateActor", clearHandChoice);
 
 /** When Brawn or Resolve changes, the health that comes from it changes too. */
 Hooks.on("preUpdateActor", updateHealthWithStats);

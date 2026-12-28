@@ -173,6 +173,28 @@
     padding: 0 4px;
 }
 
+/* Male / Female, centered under the name */
+.leather-sheet .name-row {
+    position: relative;
+}
+
+.leather-sheet select.sex-select {
+    position: absolute;
+    left: 50%;
+    bottom: -16px;
+    z-index: 2;
+    height: 23px;
+    line-height: 23px;
+    transform: translateX(-50%);
+}
+
+/* Glow until chosen, while the character is being made */
+.leather-sheet .name-row--new .sex-select.not-chosen,
+.leather-sheet select.is-new.not-chosen {
+    outline: 2px solid #f2cd7d;
+    box-shadow: 0 0 10px 3px rgba(242, 205, 125, 0.7);
+}
+
 .leather-sheet .name-flower {
     width: 136px;
     height: 76px;
@@ -357,6 +379,49 @@
     transform: rotate(8deg) scale(1.06);
 }
 
+/* After rolling: the hint and the Finish Character button */
+.leather-sheet .new-character {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    width: 116px;
+    height: 164px;
+    margin-right: 4px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.2;
+    text-align: center;
+}
+
+.leather-sheet .sheet-btn.finish-character {
+    height: 56px;
+    line-height: 1.1;
+    white-space: normal;
+}
+
+/* Cards that can be dragged onto each other */
+.leather-sheet .ability-card--movable {
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+    transition: scale 0.12s ease-out;
+}
+
+.leather-sheet .ability-card--dragging {
+    z-index: 10;
+    scale: 1.06;
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.6);
+    cursor: grabbing;
+    pointer-events: none;
+}
+
+.leather-sheet .ability-card--target {
+    scale: 1.08;
+    outline: 4px solid #f2cd7d;
+    outline-offset: 2px;
+}
+
 .leather-sheet .movement-boot {
     width: 157px;
     margin-left: 14px;
@@ -536,7 +601,8 @@
     height: 26px;
 }
 
-.leather-sheet .panel-heading select {
+.leather-sheet .panel-heading select,
+.leather-sheet .sex-select {
     width: auto;
     height: 28px;
     padding: 0 6px;
@@ -549,7 +615,8 @@
     cursor: pointer;
 }
 
-.leather-sheet .panel-heading select option {
+.leather-sheet .panel-heading select option,
+.leather-sheet .sex-select option {
     background: #3a170b;
     color: var(--cream);
 }

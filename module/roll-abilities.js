@@ -1,7 +1,11 @@
 // Dustperados/module/roll-abilities.js
 //
-// The die on a new character's sheet: rolls 3d6 for each ability, and fills in
-// the health that comes from them.
+// Making a new character:
+//   1. The die on the sheet rolls 3d6 for each ability, and fills in the health
+//      that comes from them.
+//   2. The player can swap the numbers by dragging one card onto another.
+//   3. Finish Character ends that, and the cards stay where they are. It needs a
+//      name, Male or Female, and Right- or Left-handed first.
 
 import { getHealthChanges, getHealthFromStats, isHealthEmpty, toHealthUpdates } from "./health.js";
 
@@ -26,7 +30,7 @@ export async function rollAbilities(actor) {
     rolling.add(actor.uuid);
 
     try {
-        const updates = {};
+        const updates = { "system.creating": true };
         const rolls = [];
         const rows = [];
         for (const key of Object.keys(actor.system.abilities)) {
@@ -47,7 +51,7 @@ export async function rollAbilities(actor) {
         if (isHealthEmpty(actor.system.hitLocations)) {
             Object.assign(updates, toHealthUpdates(getHealthChanges(actor, brawn, resolve)));
             const health = getHealthFromStats(brawn, resolve);
-            healthLine = `<p>Health: Head ${health.head}, Body ${health.body}, each arm and leg ${health.leftArm}</p>`;
+            healthLine = `<p>Health with these stats: Head ${health.head}, Body ${health.body}, each arm and leg ${health.leftArm}</p>`;
         }
 
         await actor.update(updates);
@@ -65,4 +69,64 @@ export async function rollAbilities(actor) {
     } finally {
         rolling.delete(actor.uuid);
     }
+}
+
+/** Can the cards still be swapped? Only between rolling and Finish Character. */
+export function canSwapAbilities(actor) {
+    return actor.system.creating === true;
+}
+
+/**
+ * Swaps the numbers of two abilities, such as "brawn" and "wits".
+ * Both change in one update, so the health that comes from them is right.
+ */
+export async function swapAbilities(actor, first, second) {
+    const { [first]: a, [second]: b } = actor.system.abilities;
+    if (!canSwapAbilities(actor) || !a || !b || first === second) return;
+    await actor.update({
+        [`system.abilities.${first}.value`]: b.value,
+        [`system.abilities.${second}.value`]: a.value
+    });
+}
+
+/**
+ * Runs just before a new character is made. Everyone used to start out
+ * right-handed. Now a new one starts with no choice, so the player has to pick.
+ * Copies and compendium characters bring their own choice along.
+ */
+export function clearHandChoice(actor, data) {
+    if (actor.type !== "character" || data.system?.dominantHand !== undefined) return;
+    actor.updateSource({ "system.dominantHand": "" });
+}
+
+/** True while the character still has the name Foundry made up, such as "Character (2)". */
+function hasMadeUpName(actor) {
+    const madeUp = ["Actor", "New Actor", "Character", "New Character", game.i18n.localize("TYPES.Actor.character")];
+    const name = actor.name.trim().replace(/\s*\(\d+\)$/, "").toLowerCase();
+    return name === "" || madeUp.some(word => word.toLowerCase() === name);
+}
+
+/** What still has to be chosen before the character can be finished. */
+export function getMissingChoices(actor) {
+    const missing = [];
+    if (hasMadeUpName(actor)) missing.push("pick a name");
+    if (!actor.system.sex) missing.push("choose Male or Female");
+    if (!actor.system.dominantHand) missing.push("choose Right-handed or Left-handed");
+    return missing;
+}
+
+/** Checks that everything is chosen, asks first, then ends character creation. */
+export async function finishCharacter(actor) {
+    const missing = getMissingChoices(actor);
+    if (missing.length > 0) {
+        return ui.notifications.warn(`Before you finish this character: ${missing.join(", ")}.`);
+    }
+
+    const confirmed = await foundry.applications.api.DialogV2.confirm({
+        window: { title: "Finish Character" },
+        content: "<p>Are the stats where you want them? You can't swap the cards after this.</p>",
+        rejectClose: false,
+        modal: true
+    });
+    if (confirmed) await actor.update({ "system.creating": false });
 }

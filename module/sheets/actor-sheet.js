@@ -2,7 +2,7 @@
 
 import { getSlotKeys, canDualWield, getRangeText, attack, fistAttack, stockStrike, reload, recover, dualWield } from "../combat-actions.js";
 import { getHealthChanges, setHealthFromStats } from "../health.js";
-import { needsAbilities, rollAbilities } from "../roll-abilities.js";
+import { canSwapAbilities, finishCharacter, needsAbilities, rollAbilities, swapAbilities } from "../roll-abilities.js";
 import { tidyDamage } from "../damage-text.js";
 
 /** The sheet's design size. It is made bigger or smaller to fit the window. */
@@ -73,6 +73,9 @@ export class DustperadosActorSheet extends foundry.appv1.sheets.ActorSheet {
 
         // The die that rolls the abilities is only for new characters
         context.canRollAbilities = this.options.editable && needsAbilities(this.actor);
+
+        // After rolling, the cards can be swapped until Finish Character is clicked
+        context.canSwapAbilities = this.options.editable && !context.canRollAbilities && canSwapAbilities(this.actor);
 
         // Offered when the health doesn't match Brawn and Resolve
         context.canSetHealth = this.options.editable && getHealthChanges(this.actor).length > 0;
@@ -210,6 +213,9 @@ export class DustperadosActorSheet extends foundry.appv1.sheets.ActorSheet {
         html.find('.luck-slider').on('change', this._onLuckSliderChange.bind(this));
         html.find('.set-health').on('click', () => setHealthFromStats(this.actor));
         html.find('.roll-abilities').on('click', () => rollAbilities(this.actor));
+        html.find('.finish-character').on('click', () => finishCharacter(this.actor));
+        html.find('.ability-card--movable').on('pointerdown', this._onCardPress.bind(this));
+        html.find('.ability-card--movable').on('dragstart', event => event.preventDefault());
         html.find('.name-input').on('input', this._fitName.bind(this));
         document.fonts.load('74px "Dustperados Title"').then(() => this._fitName());
 
@@ -470,6 +476,59 @@ export class DustperadosActorSheet extends foundry.appv1.sheets.ActorSheet {
     async _onSaveDescription(event) {
         event.preventDefault();
         if (this.editors["system.description"]?.active) await this.saveEditor("system.description");
+    }
+
+    /**
+     * The mouse (or a finger) went down on a stat card of a new character.
+     * If it moves, the card follows it. Letting go over another card swaps
+     * their numbers. If it doesn't move, it's a normal click to type a number.
+     */
+    _onCardPress(event) {
+        const start = event.originalEvent;
+        if (start.button !== 0) return;
+        const card = event.currentTarget;
+        const scale = Number(this.form.style.zoom) || 1;
+        let dragging = false;
+        let target = null;
+
+        const setTarget = newTarget => {
+            target?.classList.remove("ability-card--target");
+            target = newTarget;
+            target?.classList.add("ability-card--target");
+        };
+
+        const move = ev => {
+            if (ev.pointerId !== start.pointerId) return;
+            const x = ev.clientX - start.clientX;
+            const y = ev.clientY - start.clientY;
+            if (!dragging) {
+                if (Math.hypot(x, y) < 6) return; // still just a click
+                dragging = true;
+                document.activeElement?.blur();
+                card.classList.add("ability-card--dragging");
+            }
+            card.style.translate = `${x / scale}px ${y / scale}px`;
+            const under = document.elementFromPoint(ev.clientX, ev.clientY)?.closest(".ability-card--movable");
+            setTarget(under && under !== card && this.form.contains(under) ? under : null);
+        };
+
+        const stop = async ev => {
+            if (ev.pointerId !== start.pointerId) return;
+            window.removeEventListener("pointermove", move);
+            window.removeEventListener("pointerup", stop);
+            window.removeEventListener("pointercancel", stop);
+            if (!dragging) return;
+
+            const other = ev.type === "pointerup" ? target : null;
+            setTarget(null);
+            card.classList.remove("ability-card--dragging");
+            card.style.translate = "";
+            if (other) await swapAbilities(this.actor, card.dataset.ability, other.dataset.ability);
+        };
+
+        window.addEventListener("pointermove", move);
+        window.addEventListener("pointerup", stop);
+        window.addEventListener("pointercancel", stop);
     }
 
     /**

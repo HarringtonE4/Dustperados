@@ -42,6 +42,11 @@
       "Movement": "Movement",
       "RollAbilities": "Roll Stats",
       "RollAbilitiesHint": "Roll 3d6 for each stat",
+      "ChooseSex": "Male / Female",
+      "Male": "Male",
+      "Female": "Female",
+      "SwapHint": "Drag one card onto another to swap them",
+      "FinishCharacter": "Finish Character",
       "NewAbilities": "New character stats"
     },
     "Condition": {
@@ -117,6 +122,7 @@
       "MainHand": "Main Hand",
       "OffHand": "Off Hand",
       "Handedness": "Handedness",
+      "ChooseHand": "Choose hand",
       "RightHanded": "Right-handed",
       "LeftHanded": "Left-handed",
       "DualWield": "Dual-Wield Shot",

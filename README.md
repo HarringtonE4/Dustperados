@@ -30,6 +30,8 @@ A Western-themed game system for Foundry VTT. Rolls use a **d20** with
 - **Health:** each arm and leg has half of Brawn, the body has Resolve, and the head has half of Resolve (rounded
   up). It changes along with those stats, unless someone typed in a different number. A Set From Stats button
   appears when the numbers don't match. A maximum of 0 means the creature doesn't have that part.
+- **Rearranging stats:** after rolling, drag one card onto another to swap them. Finish Character ends that.
+  It first needs a name, Male or Female, and Right- or Left-handed.
 - **Movement:** half of Quicks, rounded up (shown on the sheet).
 - **Hands:** each character is right- or left-handed. The dominant hand is the **Main hand**.
   Attacking with the **Off hand** adds +1 Jinx. Two-handed weapons use both hands.
