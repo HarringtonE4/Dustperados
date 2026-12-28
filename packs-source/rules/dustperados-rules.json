@@ -24,7 +24,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.16.0"
+        "systemVersion": "0.18.0"
       }
     },
     {
@@ -38,7 +38,7 @@
       },
       "text": {
         "format": 1,
-        "content": "<h2>Your turn</h2><p>You have 3 @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53]{actions} each round. One of them can be a @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.NuegHWGdFVI3Ed3T]{reaction}.</p><table><thead><tr><th>Action</th><th>In short</th></tr></thead><tbody><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#move]{Move}</td><td>Go up to your Movement in yards</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#attack]{Attack}</td><td>Make one attack</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#dead-eye]{Dead-Eye}</td><td>Choose the body part you hit, with extra Jinx</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#aim]{Aim}</td><td>Luck on your next attack</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#charge]{Charge}</td><td>Run in a straight line and make a melee attack</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#slide]{Slide}</td><td>Move and end up Prone or Kneeling</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#draw]{Draw}</td><td>Take out a weapon</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#reload]{Reload}</td><td>Load up to 3 bullets or 1 shell</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#overwatch]{Overwatch}</td><td>Watch an area, ready to shoot</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#delay]{Delay}</td><td>Save actions for later in the round</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#change-cover]{Change Cover}</td><td>Get into or out of cover</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#change-stance]{Change Stance}</td><td>Stand, kneel or lie down</td></tr></tbody></table><table><thead><tr><th>Reaction</th><th>In short</th></tr></thead><tbody><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.NuegHWGdFVI3Ed3T#deflect]{Deflect}</td><td>Stop the damage from 1 melee attack</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.NuegHWGdFVI3Ed3T#take-cover]{Take Cover}</td><td>Half Cover becomes Full Cover</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.NuegHWGdFVI3Ed3T#dive]{Dive}</td><td>Move 1 yard and end up Prone</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.NuegHWGdFVI3Ed3T#reaction-shot]{Reaction Shot}</td><td>Shoot, if you used Overwatch</td></tr></tbody></table><h2>Attack roll</h2><p>Roll a d20 and compare it with the @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.Glyw8p15Q4IL9tII#your-three-numbers]{three numbers} on your own sheet. The usual ones are shown here.</p><table><thead><tr><th>Roll</th><th>Result</th><th>Damage</th><th>Body part die</th></tr></thead><tbody><tr><td>1 to 6</td><td>Miss</td><td>None</td><td>None</td></tr><tr><td>7 to 13</td><td>Graze</td><td>Half, rounded up</td><td>d6</td></tr><tr><td>14 to 19</td><td>Hit</td><td>Normal</td><td>d8</td></tr><tr><td>20</td><td>Crit</td><td>Double</td><td>d10</td></tr></tbody></table><h2>Body parts and cover</h2><table><thead><tr><th>Die shows</th><th>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.9FKJMuS7h2M2lXHS#body-part-table]{Body part}</th><th>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.kxZg2MRxir6qgIXU]{Blocked by}</th></tr></thead><tbody><tr><td>1 or 2</td><td>Left Leg</td><td>Left Cover, Low Cover</td></tr><tr><td>3 or 4</td><td>Right Leg</td><td>Right Cover, Low Cover</td></tr><tr><td>5</td><td>Left Arm</td><td>Left Cover</td></tr><tr><td>6</td><td>Right Arm</td><td>Right Cover</td></tr><tr><td>7 to 9</td><td>Body</td><td>Nothing</td></tr><tr><td>10</td><td>Head</td><td>Nothing</td></tr></tbody></table><h2>Extra Jinx</h2><p>Each @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.IpMObODsECdsZh0x]{Jinx} is one more d20, and you keep the lowest.</p><table><thead><tr><th>When</th><th>Jinx</th></tr></thead><tbody><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.2PeXImK2351OB2RF#off-hand]{Attacking with your off hand}</td><td>1</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.2PeXImK2351OB2RF#dual-wield-shot]{Dual-Wield Shot}, main hand</td><td>1</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.2PeXImK2351OB2RF#dual-wield-shot]{Dual-Wield Shot}, off hand</td><td>2 in total</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.vwKhMsn4fhJoqMFi#throwing]{Throwing} a Knife or Tomahawk</td><td>1</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.vwKhMsn4fhJoqMFi#too-close-to-aim]{Rifle or Bow} at a target within 1 yard</td><td>1</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#dead-eye]{Dead-Eye} at the body</td><td>1</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#dead-eye]{Dead-Eye} at an arm or leg</td><td>2</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#dead-eye]{Dead-Eye} at the head</td><td>3</td></tr><tr><td>Ranged attack on a @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.H59Z9GYD2wvsvb3r#prone]{Prone} target</td><td>1</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.vwKhMsn4fhJoqMFi#long-shots]{Shooting past your weapon’s range}</td><td>1 for each extra length of its range (not the Shotgun)</td></tr></tbody></table><h2>Handy numbers</h2><table><thead><tr><th>What</th><th>Rule</th></tr></thead><tbody><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.dkia2DneGxtB7pTp#turn-order]{Turn order}</td><td>d20 + Quickness</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.dkia2DneGxtB7pTp#movement]{Movement}</td><td>Half of Quickness, rounded up</td></tr><tr><td>Distance</td><td>1 square is 1 yard</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.Glyw8p15Q4IL9tII#melee-and-ranged]{Melee}</td><td>Within 1 yard, the squares next to you</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.Glyw8p15Q4IL9tII#fists]{Fists}</td><td>1d4 damage, no ammo</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.vwKhMsn4fhJoqMFi#gun-stock]{Gun stock}</td><td>1d4 damage, no ammo</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.GARkAfb6xUEEYfui#reloading]{Reload}</td><td>3 bullets or 1 shell for each action</td></tr></tbody></table><p>Weapon damage and range are on the @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.vwKhMsn4fhJoqMFi#weapon-table]{weapon table}.</p>"
+        "content": "<h2>Your turn</h2><p>You have 3 @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53]{actions} each round. One of them can be a @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.NuegHWGdFVI3Ed3T]{reaction}.</p><table><thead><tr><th>Action</th><th>In short</th></tr></thead><tbody><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#move]{Move}</td><td>Go up to your Movement in yards</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#attack]{Attack}</td><td>Make one attack</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#dead-eye]{Dead-Eye}</td><td>Choose the body part you hit, with extra Jinx</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#aim]{Aim}</td><td>Luck on your next attack</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#charge]{Charge}</td><td>Run in a straight line and make a melee attack</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#slide]{Slide}</td><td>Move and end up Prone or Kneeling</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#draw]{Draw}</td><td>Take out a weapon</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#reload]{Reload}</td><td>Load up to 3 bullets or 1 shell</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#overwatch]{Overwatch}</td><td>Watch an area, ready to shoot</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#delay]{Delay}</td><td>Save actions for later in the round</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#change-cover]{Change Cover}</td><td>Get into or out of cover</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#change-stance]{Change Stance}</td><td>Stand, kneel or lie down</td></tr></tbody></table><table><thead><tr><th>Reaction</th><th>In short</th></tr></thead><tbody><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.NuegHWGdFVI3Ed3T#deflect]{Deflect}</td><td>Stop the damage from 1 melee attack</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.NuegHWGdFVI3Ed3T#take-cover]{Take Cover}</td><td>Half Cover becomes Full Cover</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.NuegHWGdFVI3Ed3T#dive]{Dive}</td><td>Move 1 yard and end up Prone</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.NuegHWGdFVI3Ed3T#reaction-shot]{Reaction Shot}</td><td>Shoot, if you used Overwatch</td></tr></tbody></table><h2>Attack roll</h2><p>Roll a d20 and compare it with the @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.Glyw8p15Q4IL9tII#your-three-numbers]{three numbers} on your own sheet. The usual ones are shown here.</p><table><thead><tr><th>Roll</th><th>Result</th><th>Damage</th><th>Body part die</th></tr></thead><tbody><tr><td>1 to 6</td><td>Miss</td><td>None</td><td>None</td></tr><tr><td>7 to 13</td><td>Graze</td><td>Half, rounded up</td><td>d6</td></tr><tr><td>14 to 19</td><td>Hit</td><td>Normal</td><td>d8</td></tr><tr><td>20</td><td>Crit</td><td>Double</td><td>d10</td></tr></tbody></table><h2>Body parts and cover</h2><table><thead><tr><th>Die shows</th><th>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.9FKJMuS7h2M2lXHS#body-part-table]{Body part}</th><th>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.kxZg2MRxir6qgIXU]{Blocked by}</th></tr></thead><tbody><tr><td>1 or 2</td><td>Left Leg</td><td>Left Cover, Low Cover</td></tr><tr><td>3 or 4</td><td>Right Leg</td><td>Right Cover, Low Cover</td></tr><tr><td>5</td><td>Left Arm</td><td>Left Cover</td></tr><tr><td>6</td><td>Right Arm</td><td>Right Cover</td></tr><tr><td>7 to 9</td><td>Body</td><td>Nothing</td></tr><tr><td>10</td><td>Head</td><td>Nothing</td></tr></tbody></table><h2>Extra Jinx</h2><p>Each @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.IpMObODsECdsZh0x]{Jinx} is one more d20, and you keep the lowest.</p><table><thead><tr><th>When</th><th>Jinx</th></tr></thead><tbody><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.2PeXImK2351OB2RF#off-hand]{Attacking with your off hand}</td><td>1</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.2PeXImK2351OB2RF#dual-wield-shot]{Dual-Wield Shot}, main hand</td><td>1</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.2PeXImK2351OB2RF#dual-wield-shot]{Dual-Wield Shot}, off hand</td><td>2 in total</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.vwKhMsn4fhJoqMFi#throwing]{Throwing} a Knife or Tomahawk</td><td>1</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.vwKhMsn4fhJoqMFi#too-close-to-aim]{Rifle or Bow} at a target within 1 yard</td><td>1</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#dead-eye]{Dead-Eye} at the body</td><td>1</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#dead-eye]{Dead-Eye} at an arm or leg</td><td>2</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#dead-eye]{Dead-Eye} at the head</td><td>3</td></tr><tr><td>Ranged attack on a @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.H59Z9GYD2wvsvb3r#prone]{Prone} target</td><td>1</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.vwKhMsn4fhJoqMFi#long-shots]{Shooting past your weapon’s range}</td><td>1 for each extra length of its range (not the Shotgun)</td></tr></tbody></table><h2>Handy numbers</h2><table><thead><tr><th>What</th><th>Rule</th></tr></thead><tbody><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.dkia2DneGxtB7pTp#turn-order]{Turn order}</td><td>d20 + Quicks</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.dkia2DneGxtB7pTp#movement]{Movement}</td><td>Half of Quicks, rounded up</td></tr><tr><td>Distance</td><td>1 square is 1 yard</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.Glyw8p15Q4IL9tII#melee-and-ranged]{Melee}</td><td>Within 1 yard, the squares next to you</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.Glyw8p15Q4IL9tII#fists]{Fists}</td><td>1d4 damage, no ammo</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.vwKhMsn4fhJoqMFi#gun-stock]{Gun stock}</td><td>1d4 damage, no ammo</td></tr><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.GARkAfb6xUEEYfui#reloading]{Reload}</td><td>3 bullets or 1 shell for each action</td></tr></tbody></table><p>Weapon damage and range are on the @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.vwKhMsn4fhJoqMFi#weapon-table]{weapon table}.</p>"
       },
       "sort": 200000,
       "ownership": {
@@ -48,7 +48,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.16.0"
+        "systemVersion": "0.18.0"
       }
     },
     {
@@ -72,7 +72,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.16.0"
+        "systemVersion": "0.18.0"
       }
     },
     {
@@ -96,7 +96,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.16.0"
+        "systemVersion": "0.18.0"
       }
     },
     {
@@ -110,7 +110,7 @@
       },
       "text": {
         "format": 1,
-        "content": "<h2>Abilities</h2><p>Your character has five abilities. A higher number is better.</p><p>For a new character, roll 3d6 for each ability. That means roll three 6-sided dice and add them up, so each one starts between 3 and 18. The die to the left of the cards on the sheet does it for you. It’s only there while all five are 0.</p><table><thead><tr><th>Ability</th><th>What it does in the rules now</th></tr></thead><tbody><tr><td>Brawn</td><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.dB79Hq9pndxNZY0p#ability-and-skill-rolls]{Nothing yet}</td></tr><tr><td>Quickness</td><td>Sets your @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.dkia2DneGxtB7pTp#turn-order]{turn order} and @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.dkia2DneGxtB7pTp#movement]{Movement}</td></tr><tr><td>Resolve</td><td>Adds Body health to @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.IXhTBSCwcx9bXRwH#enemy-health]{enemies}</td></tr><tr><td>Charm</td><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.dB79Hq9pndxNZY0p#ability-and-skill-rolls]{Nothing yet}</td></tr><tr><td>Wits</td><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.dB79Hq9pndxNZY0p#ability-and-skill-rolls]{Nothing yet}</td></tr></tbody></table><h2>Turn order</h2><p>Roll a d20 and add your Quickness. The highest number goes first.</p><h2>Movement</h2><p>Your Movement is half of your Quickness, rounded up. The sheet works it out for you. With 11 Quickness you have 6 Movement.</p><p>It’s how many yards you can go with one @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#move]{Move}, @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#charge]{Charge} or @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#slide]{Slide} action. One square on the map is 1 yard. The game doesn’t stop you from going farther.</p><h2>Health</h2><p>You don’t have one health number. Your head, body, arms and legs each have their own. The first number is what’s left and the second is the most it can be. When one reaches 0, it’s @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.9FKJMuS7h2M2lXHS#destroyed-body-parts]{destroyed}.</p><h2>Graze, Hit and Crit</h2><p>These three numbers decide how good your attack rolls need to be. See @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.Glyw8p15Q4IL9tII#your-three-numbers]{how they work}.</p><h2>Right or left handed</h2><p>Choose which hand is your main hand. The other one is your off hand, and it’s @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.2PeXImK2351OB2RF#off-hand]{worse at attacking}.</p>"
+        "content": "<h2>Abilities</h2><p>Your character has five abilities. A higher number is better.</p><p>For a new character, roll 3d6 for each ability. That means roll three 6-sided dice and add them up, so each one starts between 3 and 18. The die to the left of the cards on the sheet does it for you. It’s only there while all five are 0.</p><p>After rolling, you may swap the numbers around, so your best roll goes where you want it. Once your character is finished, they stay where they are.</p><h2>Brawn</h2><p>How strong you are.</p><ul><li><p>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.dkia2DneGxtB7pTp#health]{Arm and leg health}: half of your Brawn, rounded up, for each one</p></li><li><p>Feats of strength, such as climbing, lifting and pulling</p></li><li><p>How much you can carry</p></li></ul><p>It doesn’t add to @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.Glyw8p15Q4IL9tII#fists]{melee damage}.</p><h2>Quicks</h2><p>How fast and nimble you are.</p><ul><li><p>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.dkia2DneGxtB7pTp#turn-order]{Turn order}: d20 + Quicks</p></li><li><p>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.dkia2DneGxtB7pTp#movement]{Movement}: half of your Quicks, rounded up, in yards for each action</p></li><li><p>Nimble tricks, such as balancing and sleight of hand</p></li></ul><h2>Resolve</h2><p>How tough and stubborn you are.</p><ul><li><p>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.dkia2DneGxtB7pTp#health]{Body health}: the same as your Resolve</p></li><li><p>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.dkia2DneGxtB7pTp#health]{Head health}: half of your Resolve, rounded up</p></li><li><p>Resisting poison and venom</p></li></ul><h2>Charm</h2><p>How well you deal with people.</p><ul><li><p>How strangers react to you at first, and whether people keep their nerve (morale)</p></li><li><p>Better or worse prices</p></li><li><p>How many people can be in your posse</p></li></ul><h2>Wits</h2><p>How sharp your mind is.</p><ul><li><p>Noticing things</p></li><li><p>How many languages you know, and whether you can read and write</p></li><li><p>Resisting other people’s Charm</p></li><li><p>Tinkering, such as sabotaging, disarming and crafting</p></li></ul><p>Some of these still need numbers or a way to roll. See @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.dB79Hq9pndxNZY0p#ability-and-skill-rolls]{Ability and skill rolls} and @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.dB79Hq9pndxNZY0p#ability-numbers]{Ability numbers}.</p><h2>Turn order</h2><p>Roll a d20 and add your Quicks. The highest number goes first.</p><h2>Movement</h2><p>Your Movement is half of your Quicks, rounded up. The sheet works it out for you. With 11 Quicks you have 6 Movement.</p><p>It’s how many yards you can go with one @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#move]{Move}, @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#charge]{Charge} or @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#slide]{Slide} action. One square on the map is 1 yard. The game doesn’t stop you from going farther.</p><h2>Health</h2><p>You don’t have one health number. Your head, body, arms and legs each have their own:</p><table><thead><tr><th>Body part</th><th>Highest health</th><th>Example</th></tr></thead><tbody><tr><td>Head</td><td>Half of Resolve, rounded up</td><td>Resolve 11 gives 6</td></tr><tr><td>Body</td><td>The same as Resolve</td><td>Resolve 11 gives 11</td></tr><tr><td>Each arm and leg</td><td>Half of Brawn, rounded up</td><td>Brawn 13 gives 7</td></tr></tbody></table><p>Rolling a new character’s abilities fills these in for you, and they change by themselves if your Brawn or Resolve changes later. If the numbers don’t match your abilities, a Set From Stats button appears beside Hit Locations. It asks before changing anything.</p><p>On your sheet, the first number is what’s left and the second is the most it can be. When one reaches 0, it’s @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.9FKJMuS7h2M2lXHS#destroyed-body-parts]{destroyed}.</p><h2>Graze, Hit and Crit</h2><p>These three numbers decide how good your attack rolls need to be. See @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.Glyw8p15Q4IL9tII#your-three-numbers]{how they work}.</p><h2>Right or left handed</h2><p>Choose which hand is your main hand. The other one is your off hand, and it’s @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.2PeXImK2351OB2RF#off-hand]{worse at attacking}.</p>"
       },
       "sort": 500000,
       "ownership": {
@@ -120,7 +120,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.16.0"
+        "systemVersion": "0.18.0"
       }
     },
     {
@@ -144,7 +144,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.16.0"
+        "systemVersion": "0.18.0"
       }
     },
     {
@@ -168,7 +168,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.16.0"
+        "systemVersion": "0.18.0"
       }
     },
     {
@@ -192,7 +192,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.16.0"
+        "systemVersion": "0.18.0"
       }
     },
     {
@@ -216,7 +216,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.16.0"
+        "systemVersion": "0.18.0"
       }
     },
     {
@@ -240,7 +240,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.16.0"
+        "systemVersion": "0.18.0"
       }
     },
     {
@@ -264,7 +264,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.16.0"
+        "systemVersion": "0.18.0"
       }
     },
     {
@@ -288,7 +288,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.16.0"
+        "systemVersion": "0.18.0"
       }
     },
     {
@@ -312,7 +312,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.16.0"
+        "systemVersion": "0.18.0"
       }
     },
     {
@@ -336,7 +336,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.16.0"
+        "systemVersion": "0.18.0"
       }
     },
     {
@@ -360,7 +360,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.16.0"
+        "systemVersion": "0.18.0"
       }
     },
     {
@@ -374,7 +374,7 @@
       },
       "text": {
         "format": 1,
-        "content": "<p>This page is for the game master. Enemies use the same sheet and the same rules as players.</p><h2>Enemy health</h2><p>Enemies get extra Body health equal to their Resolve. The game doesn’t add it for you, so type it in yourself. An enemy with 6 Body health and 9 Resolve has 15.</p><h2>Ready made characters</h2><p>Drag these from the compendium onto the map:</p><ul><li><p>@UUID[Compendium.dustperados.characters.Actor.96FA63MOjSL8MQVF]{Bandit}: an outlaw with a Pistol and a Knife. The Resolve bonus is already added.</p></li><li><p>@UUID[Compendium.dustperados.characters.Actor.49cqYIC7Pp4OcskP]{Civilian}: an unarmed townsperson.</p></li><li><p>@UUID[Compendium.dustperados.characters.Actor.9pz02YYzvucMZbS9]{Player}: a hero to copy and change.</p></li></ul>"
+        "content": "<p>This page is for the game master. Enemies use the same sheet and the same rules as players.</p><h2>Enemy health</h2><p>Enemies get their health from Brawn and Resolve, the same way as @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.dkia2DneGxtB7pTp#health]{players}. You can type over the numbers to make one tougher or weaker.</p><p>If a creature doesn’t have a body part, set that part’s highest health to 0. Hits there go to the @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.9FKJMuS7h2M2lXHS#four-legged-creatures]{Body} instead.</p><h2>Ready made characters</h2><p>Drag these from the compendium onto the map:</p><ul><li><p>@UUID[Compendium.dustperados.characters.Actor.96FA63MOjSL8MQVF]{Bandit}: an outlaw with a Pistol and a Knife.</p></li><li><p>@UUID[Compendium.dustperados.characters.Actor.49cqYIC7Pp4OcskP]{Civilian}: an unarmed townsperson.</p></li><li><p>@UUID[Compendium.dustperados.characters.Actor.9pz02YYzvucMZbS9]{Player}: a hero to copy and change.</p></li></ul>"
       },
       "sort": 1600000,
       "ownership": {
@@ -384,7 +384,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.16.0"
+        "systemVersion": "0.18.0"
       }
     },
     {
@@ -398,7 +398,7 @@
       },
       "text": {
         "format": 1,
-        "content": "<p>The rules don’t answer these yet. Until they do, the game master decides.</p><h2>Repeating an action</h2><p>Whether you can use the same action more than once in a round, such as attacking 3 times.</p><h2>Picking up a thrown weapon</h2><p>Whether it uses an action, and whether you must be next to it. The game does neither for now.</p><h2>Leftover damage to the head</h2><p>Whether it goes to the Body, as it does for arms and legs. For now it’s lost.</p><h2>Dying</h2><p>How a death save works, and how someone is saved or dies.</p><h2>Healing</h2><p>How you get health back, and whether things like @UUID[Compendium.dustperados.equipment.Item.vfMVw2Otk5wHNMwt]{Bandages}, @UUID[Compendium.dustperados.equipment.Item.oEUa3yBn9hs4t38F]{Laudanum} or a @UUID[Compendium.dustperados.equipment.Item.e2kJZFSe7OMIgc0C]{Doctor's Bag} help.</p><h2>Half and Full Cover</h2><p>Whether Left, Right and Low Cover all count as Half Cover, and what Full Cover blocks.</p><h2>Dead-Eye and cover</h2><p>Whether @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.kxZg2MRxir6qgIXU]{cover} can block a @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#dead-eye]{Dead-Eye} shot at a body part it hides.</p><h2>Ability and skill rolls</h2><p>How to roll for things outside a fight, such as a Survival check or using Charm to talk your way past a guard, and which skills there are.</p><h2>Gaining Luck and Jinx</h2><p>How you earn or lose the @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.IpMObODsECdsZh0x#your-luck-and-jinx-number]{number on your sheet}, apart from in a fight.</p><h2>Other icons</h2><p>What Kneeling, Riding and Unconscious change.</p><h2>Making a character</h2><p>How much health each body part starts with. Your @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.dkia2DneGxtB7pTp#abilities]{abilities} are rolled.</p><h2>Feats</h2><p>Special talents such as @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.2PeXImK2351OB2RF#dual-wield-shot]{Dual-Wield}. They’re planned for later.</p>"
+        "content": "<p>The rules don’t answer these yet. Until they do, the game master decides.</p><h2>Repeating an action</h2><p>Whether you can use the same action more than once in a round, such as attacking 3 times.</p><h2>Picking up a thrown weapon</h2><p>Whether it uses an action, and whether you must be next to it. The game does neither for now.</p><h2>Leftover damage to the head</h2><p>Whether it goes to the Body, as it does for arms and legs. For now it’s lost.</p><h2>Dying</h2><p>How a death save works, and how someone is saved or dies.</p><h2>Healing</h2><p>How you get health back, and whether things like @UUID[Compendium.dustperados.equipment.Item.vfMVw2Otk5wHNMwt]{Bandages}, @UUID[Compendium.dustperados.equipment.Item.oEUa3yBn9hs4t38F]{Laudanum} or a @UUID[Compendium.dustperados.equipment.Item.e2kJZFSe7OMIgc0C]{Doctor's Bag} help.</p><h2>Half and Full Cover</h2><p>Whether Left, Right and Low Cover all count as Half Cover, and what Full Cover blocks.</p><h2>Dead-Eye and cover</h2><p>Whether @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.kxZg2MRxir6qgIXU]{cover} can block a @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#dead-eye]{Dead-Eye} shot at a body part it hides.</p><h2>Ability and skill rolls</h2><p>What to roll when you use an ability, such as Brawn to climb or Wits to notice something. Also which skills there are, such as Survival, and how to make a check with them.</p><h2>Gaining Luck and Jinx</h2><p>How you earn or lose the @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.IpMObODsECdsZh0x#your-luck-and-jinx-number]{number on your sheet}, apart from in a fight.</p><h2>Other icons</h2><p>What Kneeling, Riding and Unconscious change.</p><h2>Ability numbers</h2><p>The numbers for these uses of your @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.dkia2DneGxtB7pTp#abilities]{abilities}:</p><ul><li><p>Brawn: how much you can carry</p></li><li><p>Resolve: how you resist poison and venom</p></li><li><p>Charm: how first reactions and morale work, how much prices change, and how big your posse can be</p></li><li><p>Wits: how many languages you know, and what it takes to read and write</p></li></ul><h2>Feats</h2><p>Special talents such as @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.2PeXImK2351OB2RF#dual-wield-shot]{Dual-Wield}. They’re planned for later.</p>"
       },
       "sort": 1700000,
       "ownership": {
@@ -408,7 +408,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.16.0"
+        "systemVersion": "0.18.0"
       }
     }
   ],
@@ -421,6 +421,6 @@
   "_stats": {
     "coreVersion": "14.368",
     "systemId": "dustperados",
-    "systemVersion": "0.16.0"
+    "systemVersion": "0.18.0"
   }
 }
