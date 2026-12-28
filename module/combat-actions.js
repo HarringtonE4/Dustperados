@@ -277,7 +277,7 @@ async function doReload(actor, item) {
 /* ------------------------------------------------------------------ */
 
 /** What a character with empty hands attacks with. Change the damage here. */
-const FIST = { name: "Fist", damage: "1 + Brawn" };
+const FIST = { name: "Fist", damage: "1d4" };
 
 /** Attack with a weapon and post the result to chat. */
 export function attack(actor, item) {

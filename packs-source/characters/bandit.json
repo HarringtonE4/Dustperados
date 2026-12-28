@@ -5,22 +5,22 @@
   "type": "character",
   "img": "systems/dustperados/icons/characters/bandit.svg",
   "system": {
-    "description": "<p>A masked outlaw. Body health is 6 plus 2 for Resolve.</p>",
+    "description": "<p>A masked outlaw. Body health is 6 plus 9 for Resolve.</p>",
     "abilities": {
       "brawn": {
-        "value": 2
+        "value": 15
       },
       "quickness": {
-        "value": 2
+        "value": 8
       },
       "resolve": {
-        "value": 2
+        "value": 9
       },
       "charm": {
-        "value": 0
+        "value": 3
       },
       "wits": {
-        "value": 1
+        "value": 7
       }
     },
     "hitLocations": {
@@ -29,8 +29,8 @@
         "max": 3
       },
       "body": {
-        "value": 8,
-        "max": 8
+        "value": 15,
+        "max": 15
       },
       "leftArm": {
         "value": 4,
@@ -120,7 +120,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.12.0",
+        "systemVersion": "0.15.0",
         "compendiumSource": "Compendium.dustperados.weapons.Item.KmCjfD6xWIOcoOU6"
       }
     },
@@ -160,7 +160,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.12.0",
+        "systemVersion": "0.15.0",
         "compendiumSource": "Compendium.dustperados.weapons.Item.dOmN45ZOZsZsW1Fu"
       }
     },
@@ -186,7 +186,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.12.0",
+        "systemVersion": "0.15.0",
         "compendiumSource": "Compendium.dustperados.equipment.Item.hkcyxwschcWZi6uB"
       }
     },
@@ -212,7 +212,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.12.0",
+        "systemVersion": "0.15.0",
         "compendiumSource": "Compendium.dustperados.equipment.Item.i9ymq2UzQp1v6CuE"
       }
     }
@@ -227,6 +227,6 @@
   "_stats": {
     "coreVersion": "14.368",
     "systemId": "dustperados",
-    "systemVersion": "0.12.0"
+    "systemVersion": "0.15.0"
   }
 }

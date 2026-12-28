@@ -36,8 +36,9 @@ A Western-themed game system for Foundry VTT. Rolls use a **d20** with
   how you are attacking. Melee never uses ammo.
 - **Gun Stock:** a weapon with gun stock damage (Rifle, Shotgun) gets a Gun Stock button. It is a melee
   attack that uses no ammo.
-- **Fists:** with no weapon in either hand, a Fist Attack button appears (1 + Brawn damage, melee).
-- **Damage box:** can use ability names, such as `1d6 + Brawn`.
+- **Fists:** with no weapon in either hand, a Fist Attack button appears (1d4 damage, melee).
+- **Damage box:** plain dice, such as `1d6`. No ready-made weapon adds an ability to its damage, but a
+  homemade one can, such as `1d6 + Brawn`.
 - **Special Rules:** a note on each weapon shows in chat as a reminder. The boxes under it are applied
   by the game: +1 Jinx when thrown, +1 Jinx or no attack if the target is in melee
   (within 1 yard on the map; with no target, it is assumed not to be), a longest range,
