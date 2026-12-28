@@ -24,7 +24,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.15.0"
+        "systemVersion": "0.16.0"
       }
     },
     {
@@ -48,7 +48,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.15.0"
+        "systemVersion": "0.16.0"
       }
     },
     {
@@ -72,7 +72,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.15.0"
+        "systemVersion": "0.16.0"
       }
     },
     {
@@ -96,7 +96,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.15.0"
+        "systemVersion": "0.16.0"
       }
     },
     {
@@ -120,7 +120,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.15.0"
+        "systemVersion": "0.16.0"
       }
     },
     {
@@ -144,7 +144,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.15.0"
+        "systemVersion": "0.16.0"
       }
     },
     {
@@ -168,7 +168,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.15.0"
+        "systemVersion": "0.16.0"
       }
     },
     {
@@ -192,7 +192,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.15.0"
+        "systemVersion": "0.16.0"
       }
     },
     {
@@ -216,7 +216,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.15.0"
+        "systemVersion": "0.16.0"
       }
     },
     {
@@ -240,7 +240,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.15.0"
+        "systemVersion": "0.16.0"
       }
     },
     {
@@ -264,7 +264,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.15.0"
+        "systemVersion": "0.16.0"
       }
     },
     {
@@ -288,7 +288,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.15.0"
+        "systemVersion": "0.16.0"
       }
     },
     {
@@ -312,7 +312,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.15.0"
+        "systemVersion": "0.16.0"
       }
     },
     {
@@ -336,7 +336,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.15.0"
+        "systemVersion": "0.16.0"
       }
     },
     {
@@ -360,7 +360,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.15.0"
+        "systemVersion": "0.16.0"
       }
     },
     {
@@ -374,7 +374,7 @@
       },
       "text": {
         "format": 1,
-        "content": "<p>This page is for the game master. Enemies use the same sheet and the same rules as players.</p><h2>Enemy health</h2><p>Enemies get extra Body health equal to their Resolve. The game doesn’t add it for you, so type it in yourself. An enemy with 6 Body health and 10 Resolve has 16.</p><h2>Ready made characters</h2><p>Drag these from the compendium onto the map:</p><ul><li><p>@UUID[Compendium.dustperados.characters.Actor.96FA63MOjSL8MQVF]{Bandit}: an outlaw with a Pistol and a Knife. The Resolve bonus is already added.</p></li><li><p>@UUID[Compendium.dustperados.characters.Actor.49cqYIC7Pp4OcskP]{Civilian}: an unarmed townsperson.</p></li><li><p>@UUID[Compendium.dustperados.characters.Actor.9pz02YYzvucMZbS9]{Player}: a hero to copy and change.</p></li></ul>"
+        "content": "<p>This page is for the game master. Enemies use the same sheet and the same rules as players.</p><h2>Enemy health</h2><p>Enemies get extra Body health equal to their Resolve. The game doesn’t add it for you, so type it in yourself. An enemy with 6 Body health and 9 Resolve has 15.</p><h2>Ready made characters</h2><p>Drag these from the compendium onto the map:</p><ul><li><p>@UUID[Compendium.dustperados.characters.Actor.96FA63MOjSL8MQVF]{Bandit}: an outlaw with a Pistol and a Knife. The Resolve bonus is already added.</p></li><li><p>@UUID[Compendium.dustperados.characters.Actor.49cqYIC7Pp4OcskP]{Civilian}: an unarmed townsperson.</p></li><li><p>@UUID[Compendium.dustperados.characters.Actor.9pz02YYzvucMZbS9]{Player}: a hero to copy and change.</p></li></ul>"
       },
       "sort": 1600000,
       "ownership": {
@@ -384,7 +384,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.15.0"
+        "systemVersion": "0.16.0"
       }
     },
     {
@@ -408,7 +408,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.15.0"
+        "systemVersion": "0.16.0"
       }
     }
   ],
@@ -421,6 +421,6 @@
   "_stats": {
     "coreVersion": "14.368",
     "systemId": "dustperados",
-    "systemVersion": "0.15.0"
+    "systemVersion": "0.16.0"
   }
 }
