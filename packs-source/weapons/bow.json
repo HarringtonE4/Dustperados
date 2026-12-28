@@ -19,6 +19,7 @@
     "meleeTarget": "jinx",
     "maxRange": 0,
     "spread": false,
+    "stockDamage": "",
     "melee": false,
     "ranged": true
   },
@@ -33,6 +34,6 @@
   "_stats": {
     "coreVersion": "14.368",
     "systemId": "dustperados",
-    "systemVersion": "0.3.1"
+    "systemVersion": "0.4.0"
   }
 }

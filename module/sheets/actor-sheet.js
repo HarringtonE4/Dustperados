@@ -1,6 +1,6 @@
 // Dustperados/module/sheets/actor-sheet.js
 
-import { getSlotKeys, canDualWield, getRangeText, attack, fistAttack, reload, dualWield } from "../combat-actions.js";
+import { getSlotKeys, canDualWield, getRangeText, attack, fistAttack, stockStrike, reload, dualWield } from "../combat-actions.js";
 import { tidyDamage } from "../damage-text.js";
 
 export class DustperadosActorSheet extends foundry.appv1.sheets.ActorSheet {
@@ -64,6 +64,7 @@ export class DustperadosActorSheet extends foundry.appv1.sheets.ActorSheet {
                 damage: tidyDamage(item.system.damage) || "No damage",
                 notes: item.system.notes,
                 range: getRangeText(item),
+                stockDamage: tidyDamage(item.system.stockDamage),
                 usesAmmo: item.system.ammo?.max > 0,
                 ammoValue: item.system.ammo?.value,
                 ammoMax: item.system.ammo?.max
@@ -275,6 +276,9 @@ export class DustperadosActorSheet extends foundry.appv1.sheets.ActorSheet {
         const itemId = this.actor.system.equipped[role === "main" ? main : off];
         const item = itemId ? this.actor.items.get(itemId) : null;
         if (!item) return ui.notifications.warn("There is no weapon in that hand.");
+
+        // The Gun Stock button uses the same weapon as a club
+        if (event.currentTarget.dataset.stock) return stockStrike(this.actor, item);
 
         await attack(this.actor, item);
     }

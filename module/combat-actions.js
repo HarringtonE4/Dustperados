@@ -103,11 +103,17 @@ export function getAttackModes(item) {
     return modes;
 }
 
-/** The range shown on the sheet: "50", "Melee", or "Melee (20)" if it can be thrown. */
+/** The weapon's range with its unit: "50 yd". Text that isn't just a number is left as typed. */
+function getRangeInYards(item) {
+    const range = String(item.system.range).trim();
+    return /^\d+(\.\d+)?$/.test(range) ? `${range} yd` : range;
+}
+
+/** The range shown on the sheet: "50 yd", "Melee", or "Melee (20 yd)" if it can be thrown. */
 export function getRangeText(item) {
     const modes = getAttackModes(item);
-    if (!modes.includes("melee")) return item.system.range;
-    return modes.includes("ranged") ? `Melee (${item.system.range})` : "Melee";
+    if (!modes.includes("melee")) return getRangeInYards(item);
+    return modes.includes("ranged") ? `Melee (${getRangeInYards(item)})` : "Melee";
 }
 
 /**
@@ -123,7 +129,7 @@ async function chooseMode(item) {
         content: "<p>How are you attacking?</p>",
         buttons: [
             { action: "melee", label: "Up close (melee)", default: true, callback: () => "melee" },
-            { action: "ranged", label: `From range (${foundry.utils.escapeHTML(String(item.system.range))})`, callback: () => "ranged" }
+            { action: "ranged", label: `From range (${foundry.utils.escapeHTML(getRangeInYards(item))})`, callback: () => "ranged" }
         ],
         rejectClose: false
     });
@@ -281,6 +287,18 @@ export function attack(actor, item) {
     });
 }
 
+/**
+ * Hit someone with the stock of a gun, using it as a club. This is a melee
+ * attack: it uses no ammo, works with an empty gun, and cover doesn't stop it.
+ */
+export function stockStrike(actor, item) {
+    return oneAtATime(actor, "attack", async () => {
+        if (!item?.system.stockDamage) return false;
+        await postAttack(actor, await rollAttack(actor, item, "melee", { withStock: true }));
+        return true;
+    });
+}
+
 /** Attack with bare fists (used when no weapon is equipped). */
 export function fistAttack(actor) {
     return oneAtATime(actor, "attack", async () => {
@@ -310,13 +328,14 @@ async function postAttack(actor, { roll, html }) {
  * @param {string} mode      "melee" or "ranged"
  * @param {object} [options]
  * @param {object} [options.shot]         the weapon's special rules, from prepareShot
+ * @param {boolean} [options.withStock]    true to club with the gun's stock
  * @param {number} [options.extraJinx=0]  extra jinx to add to this attack
  * @param {string} [options.heading=""]   extra text for the chat title
  * @returns {Promise<{roll: Roll, html: string}>}
  */
-async function rollAttack(actor, item, mode, { shot = {}, extraJinx = 0, heading = "" } = {}) {
+async function rollAttack(actor, item, mode, { shot = {}, withStock = false, extraJinx = 0, heading = "" } = {}) {
     const escape = text => foundry.utils.escapeHTML(String(text));
-    const name = item ? item.name : FIST.name;
+    const name = !item ? FIST.name : withStock ? `${item.name} (Gun Stock)` : item.name;
 
     // --- Work out Luck / Jinx -------------------------------------
     // Luck is a positive number, Jinx is negative. Each jinx point
@@ -382,7 +401,10 @@ async function rollAttack(actor, item, mode, { shot = {}, extraJinx = 0, heading
     // --- Roll Damage button (handled in chat-damage.js) ------------
     let damageButton = "";
     if (damageType !== "miss") {
-        const weaponDamage = escape(tidyDamage(item ? removeDamageDice(item.system.damage, rangeBands) : FIST.damage));
+        const weaponDamage = escape(tidyDamage(
+            !item ? FIST.damage
+            : withStock ? item.system.stockDamage
+            : removeDamageDice(item.system.damage, rangeBands)));
         const hitLocDie = getHitLocationDie(damageType);
 
         let damageModText = "";
@@ -418,8 +440,9 @@ async function rollAttack(actor, item, mode, { shot = {}, extraJinx = 0, heading
     }
 
     // Say how it was used if the weapon can do both
-    const modeText = item && getAttackModes(item).length > 1 ? (mode === "melee" ? " (up close)" : " (thrown)") : "";
-    const notesHtml = item?.system.notes
+    const modeText = item && !withStock && getAttackModes(item).length > 1 ? (mode === "melee" ? " (up close)" : " (thrown)") : "";
+    // The notes are about shooting, so leave them out when clubbing with the stock
+    const notesHtml = item?.system.notes && !withStock
         ? `<div class="weapon-notes"><small><strong>Note:</strong> ${escape(item.system.notes)}</small></div>`
         : "";
     const distanceHtml = rangeBands > 0

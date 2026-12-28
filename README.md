@@ -16,6 +16,7 @@ A Western-themed game system for Foundry VTT. Rolls use a **d20** with
   (rounded up), Hit = normal, Crit = double. A hit location die rolls at the same time
   (Graze d6, Hit d8, Crit d10).
 - **Initiative:** 1d20 + Quickness.
+- **Distances:** everything is in yards, and one square on the map is 1 yard. New scenes start out that way.
 - **Movement:** half of Quickness, rounded up (shown on the sheet).
 - **Hands:** each character is right- or left-handed. The dominant hand is the **Main hand**.
   Attacking with the **Off hand** adds +1 Jinx. Two-handed weapons use both hands.
@@ -24,11 +25,13 @@ A Western-themed game system for Foundry VTT. Rolls use a **d20** with
 - **Attacks:** a Main Hand Attack and an Off Hand Attack button appear for each hand holding a weapon.
 - **Melee and Ranged:** tick one or both on a weapon. With both (a knife you can throw), the game asks
   how you are attacking. Melee never uses ammo.
+- **Gun Stock:** a weapon with gun stock damage (Rifle, Shotgun) gets a Gun Stock button. It is a melee
+  attack that uses no ammo.
 - **Fists:** with no weapon in either hand, a Fist Attack button appears (1 + Brawn damage, melee).
 - **Damage box:** can use ability names, such as `1d6 + Brawn`.
 - **Special Rules:** a note on each weapon shows in chat as a reminder. The boxes under it are applied
   by the game: +1 Jinx when thrown, +1 Jinx or no attack if the target is in melee
-  (within 5 feet on the map; with no target, it is assumed not to be), a longest range,
+  (within 1 yard on the map; with no target, it is assumed not to be), a longest range,
   and the shotgun rule (one damage die fewer for each range band past the first, and damage split
   between the part that was hit and the body, which takes the extra point).
 - **No damage:** leave the Damage box empty (a lasso) to roll only where it hits.

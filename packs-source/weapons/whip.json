@@ -5,7 +5,7 @@
   "type": "weapon",
   "system": {
     "description": "<p>A long leather whip.</p>",
-    "notes": "Max range 10. Cannot be used against targets in melee.",
+    "notes": "Max range 10 yards. Cannot be used against targets in melee.",
     "value": 1.5,
     "damage": "1d4",
     "range": "10",
@@ -19,6 +19,7 @@
     "meleeTarget": "refuse",
     "maxRange": 10,
     "spread": false,
+    "stockDamage": "",
     "melee": false,
     "ranged": true
   },
@@ -33,6 +34,6 @@
   "_stats": {
     "coreVersion": "14.368",
     "systemId": "dustperados",
-    "systemVersion": "0.3.1"
+    "systemVersion": "0.4.0"
   }
 }

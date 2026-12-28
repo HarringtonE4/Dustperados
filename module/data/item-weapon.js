@@ -12,18 +12,22 @@ export default class DustperadosWeapon extends foundry.abstract.TypeDataModel {
       // --- Special rules the game applies by itself (see weapon-rules.js) ---
       // +1 jinx when a melee weapon is thrown
       thrownJinx: new fields.BooleanField({required: true, initial: false}),
-      // What happens if the target is within 5 feet: nothing, +1 jinx, or no attack
+      // What happens if the target is within 1 yard: nothing, +1 jinx, or no attack
       meleeTarget: new fields.StringField({required: true, initial: "none", choices: ["none", "jinx", "refuse"]}),
-      // The attack is refused beyond this distance (0 = no limit)
+      // The attack is refused beyond this distance in yards (0 = no limit)
       maxRange: new fields.NumberField({required: true, nullable: false, initial: 0, min: 0}),
       // Shotgun: loses a damage die per range band, and splits damage between limb and body
       spread: new fields.BooleanField({required: true, initial: false}),
+
+      // Damage when a gun's stock is used as a club, such as "1d4". Empty = it can't be.
+      stockDamage: new fields.StringField({required: true, initial: "", blank: true}),
 
       // Price in dollars. Cents are allowed (0.5 = 50 cents).
       value: new fields.NumberField({required: true, nullable: false, initial: 0, min: 0}),
 
       // Leave damage empty for a weapon that does none, such as a lasso
       damage: new fields.StringField({required: true, initial: "1d6", blank: true}),
+      // In yards
       range: new fields.StringField({required: true, initial: "30", blank: false}),
       hands: new fields.StringField({required: true, initial: "one", choices: ["one", "two"]}),
 

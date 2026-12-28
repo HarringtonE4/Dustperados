@@ -189,6 +189,11 @@
                             <button type="button" class="attack-btn" data-role="{{slot.role}}">
                                 <i class="fas fa-crosshairs"></i> {{slot.attackLabel}}
                             </button>
+                            {{#if slot.item.stockDamage}}
+                            <button type="button" class="attack-btn" data-role="{{slot.role}}" data-stock="yes" title="{{localize 'DUSTPERADOS.Equipped.StockAttackHint'}}">
+                                <i class="fas fa-hand-fist"></i> {{localize "DUSTPERADOS.Equipped.StockAttack"}} ({{slot.item.stockDamage}})
+                            </button>
+                            {{/if}}
                             {{/if}}
                         {{/each}}
                     </div>

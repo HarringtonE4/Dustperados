@@ -29,8 +29,11 @@ async function ask(title, question, choices) {
     });
 }
 
-/** A target this close on the map counts as being in melee (in feet). */
-const MELEE_DISTANCE = 5;
+/**
+ * A target this close on the map counts as being in melee.
+ * All distances are in yards, and one square on the map is 1 yard.
+ */
+const MELEE_DISTANCE = 1;
 
 /**
  * The middle of every grid square a token covers. Big tokens cover several,
@@ -51,7 +54,7 @@ function getTokenSpots(token) {
 }
 
 /**
- * How far the attacker is from the target, using the tokens on the map.
+ * How far the attacker is from the target in yards, using the tokens on the map.
  * Returns null if either of them isn't on the map being viewed.
  */
 function measureDistance(actor, target) {
@@ -61,8 +64,12 @@ function measureDistance(actor, target) {
 
     const distances = getTokenSpots(attacker).flatMap(from =>
         getTokenSpots(target).map(to => canvas.grid.measurePath([from, to]).distance));
-    // Rounded, so a distance like 10.0001 still counts as 10
-    return Math.round(Math.min(...distances) * 100) / 100;
+
+    // A map still set up in feet: count its squares instead, 1 yard each
+    const isInFeet = /^\s*(ft|feet|foot|')/i.test(canvas.grid.units ?? "");
+    const yardsPerUnit = isInFeet ? 1 / canvas.grid.distance : 1;
+
+    return Math.round(Math.min(...distances) * yardsPerUnit); // to the closest yard
 }
 
 /** 0 = within the weapon's range, 1 = up to twice as far, 2 = up to three times, and so on. */
@@ -102,7 +109,7 @@ export async function prepareShot(actor, item, mode) {
     // --- Too far away? (Whip, Lasso) ---
     // With no target on the map there is nothing to measure, so roll normally
     if (maxRange && distance !== null && distance > maxRange) {
-        ui.notifications.warn(`${item.name} can't reach that far. Its longest range is ${maxRange}.`);
+        ui.notifications.warn(`${item.name} can't reach that far. Its longest range is ${maxRange} yards.`);
         return null;
     }
 
@@ -110,11 +117,11 @@ export async function prepareShot(actor, item, mode) {
     // Assume not, unless the map shows the target is close
     if (meleeTarget !== "none" && distance !== null && distance <= MELEE_DISTANCE) {
         if (meleeTarget === "refuse") {
-            ui.notifications.warn(`${item.name} can't be used against a target in melee (within ${MELEE_DISTANCE} feet).`);
+            ui.notifications.warn(`${item.name} can't be used against a target in melee (within ${MELEE_DISTANCE} yard).`);
             return null;
         }
         shot.jinxNotes.push("Target in melee");
-        ui.notifications.info(`${item.name}: +1 Jinx, because the target is in melee (within ${MELEE_DISTANCE} feet).`);
+        ui.notifications.info(`${item.name}: +1 Jinx, because the target is in melee (within ${MELEE_DISTANCE} yard).`);
     }
 
     // --- Damage drops with distance (Shotgun) ---
@@ -123,7 +130,7 @@ export async function prepareShot(actor, item, mode) {
         const dice = countDamageDice(item.system.damage);
         const bands = distance !== null
             ? countRangeBands(distance, bandSize)
-            : await ask(item.name, "How far away is the target?", Array.from({ length: dice }, (_, band) => ({
+            : await ask(item.name, "How far away is the target, in yards?", Array.from({ length: dice }, (_, band) => ({
                 label: band === 0 ? `Up to ${bandSize}` : `${band * bandSize + 1} to ${(band + 1) * bandSize}`,
                 value: band
             })));

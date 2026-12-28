@@ -105,6 +105,7 @@
         "meleeTarget": "none",
         "maxRange": 0,
         "spread": false,
+        "stockDamage": "",
         "melee": false,
         "ranged": true
       },
@@ -119,7 +120,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.3.1",
+        "systemVersion": "0.4.0",
         "compendiumSource": "Compendium.dustperados.weapons.Item.KmCjfD6xWIOcoOU6"
       }
     },
@@ -144,6 +145,7 @@
         "meleeTarget": "jinx",
         "maxRange": 0,
         "spread": false,
+        "stockDamage": "1d4",
         "melee": false,
         "ranged": true
       },
@@ -158,7 +160,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.3.1",
+        "systemVersion": "0.4.0",
         "compendiumSource": "Compendium.dustperados.weapons.Item.kW0qkuUWo78S6EES"
       }
     },
@@ -183,6 +185,7 @@
         "meleeTarget": "none",
         "maxRange": 0,
         "spread": false,
+        "stockDamage": "",
         "melee": true,
         "ranged": true
       },
@@ -197,7 +200,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.3.1",
+        "systemVersion": "0.4.0",
         "compendiumSource": "Compendium.dustperados.weapons.Item.dOmN45ZOZsZsW1Fu"
       }
     },
@@ -223,7 +226,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.3.1",
+        "systemVersion": "0.4.0",
         "compendiumSource": "Compendium.dustperados.equipment.Item.vfMVw2Otk5wHNMwt"
       }
     },
@@ -249,14 +252,14 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.3.1",
+        "systemVersion": "0.4.0",
         "compendiumSource": "Compendium.dustperados.equipment.Item.s4NoDkRvGyNVyVsr"
       }
     },
     {
-      "_id": "k70kn4vbJZYNL5WG",
-      "_key": "!actors.items!9pz02YYzvucMZbS9.k70kn4vbJZYNL5WG",
-      "name": "Rope (50 feet)",
+      "_id": "EwnEA8hV1QWf4QHK",
+      "_key": "!actors.items!9pz02YYzvucMZbS9.EwnEA8hV1QWf4QHK",
+      "name": "Rope (17 yards)",
       "type": "equipment",
       "system": {
         "description": "<p>Strong hemp or leather rope for climbing, securing loads, or makeshift repairs.</p>",
@@ -275,8 +278,8 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.3.1",
-        "compendiumSource": "Compendium.dustperados.equipment.Item.UTZMJd1QmLe5Y6qR"
+        "systemVersion": "0.4.0",
+        "compendiumSource": "Compendium.dustperados.equipment.Item.8Pi6SDFj6lZfRBr8"
       }
     },
     {
@@ -301,7 +304,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.3.1",
+        "systemVersion": "0.4.0",
         "compendiumSource": "Compendium.dustperados.equipment.Item.eFqSA7zyxOb1Ru41"
       }
     }
@@ -316,6 +319,6 @@
   "_stats": {
     "coreVersion": "14.368",
     "systemId": "dustperados",
-    "systemVersion": "0.3.1"
+    "systemVersion": "0.4.0"
   }
 }

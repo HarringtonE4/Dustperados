@@ -2,7 +2,7 @@
     "id": "dustperados",
     "title": "Dustperados",
     "description": "A simple system for Foundry VTT.",
-    "version": "0.3.1",
+    "version": "0.4.0",
     "compatibility": {
         "minimum": "13",
         "verified": "14",
@@ -28,6 +28,12 @@
             "path": "lang/en.json"
         }
     ],
+    "grid": {
+        "type": 1,
+        "distance": 1,
+        "units": "yd",
+        "diagonals": 0
+    },
     "documentTypes": {
         "Actor": {
             "character": {

@@ -1199,7 +1199,8 @@
     flex: 0 0 auto;
 }
 
-.dustperados.sheet.item .special-rules input[type="number"] {
+.dustperados.sheet.item .special-rules input[type="number"],
+.dustperados.sheet.item .special-rules input[type="text"] {
     width: 70px;
 }
 

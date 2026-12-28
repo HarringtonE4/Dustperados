@@ -1,7 +1,7 @@
 {
-  "_id": "UTZMJd1QmLe5Y6qR",
-  "_key": "!items!UTZMJd1QmLe5Y6qR",
-  "name": "Rope (50 feet)",
+  "_id": "8Pi6SDFj6lZfRBr8",
+  "_key": "!items!8Pi6SDFj6lZfRBr8",
+  "name": "Rope (17 yards)",
   "type": "equipment",
   "system": {
     "description": "<p>Strong hemp or leather rope for climbing, securing loads, or makeshift repairs.</p>",
@@ -20,6 +20,6 @@
   "_stats": {
     "coreVersion": "14.368",
     "systemId": "dustperados",
-    "systemVersion": "0.3.1"
+    "systemVersion": "0.4.0"
   }
 }

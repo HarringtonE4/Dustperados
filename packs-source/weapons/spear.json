@@ -9,7 +9,7 @@
     "value": 2,
     "damage": "1d8",
     "range": "20",
-    "hands": "one",
+    "hands": "two",
     "ammo": {
       "value": 0,
       "max": 0
@@ -19,6 +19,7 @@
     "meleeTarget": "none",
     "maxRange": 0,
     "spread": false,
+    "stockDamage": "",
     "melee": true,
     "ranged": true
   },
@@ -33,6 +34,6 @@
   "_stats": {
     "coreVersion": "14.368",
     "systemId": "dustperados",
-    "systemVersion": "0.3.1"
+    "systemVersion": "0.4.0"
   }
 }

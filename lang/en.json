@@ -63,7 +63,7 @@
       "Roll": "Roll Item",
       "Weapon": {
         "Damage": "Damage",
-        "Range": "Range",
+        "Range": "Range (yards)",
         "Hands": "Hands",
         "OneHanded": "One-handed",
         "TwoHanded": "Two-handed",
@@ -77,11 +77,12 @@
         "NotesHint": "Reminder shown in chat with every attack",
         "ThrownJinx": "+1 Jinx when thrown",
         "Spread": "Shotgun: damage drops with distance and splits with the body",
-        "MeleeTarget": "If the target is within 5 feet (in melee):",
+        "MeleeTarget": "If the target is within 1 yard (in melee):",
         "MeleeTargetNone": "No change",
         "MeleeTargetJinx": "+1 Jinx",
         "MeleeTargetRefuse": "Can't attack",
-        "MaxRange": "Longest range (0 = no limit)"
+        "MaxRange": "Longest range in yards (0 = no limit)",
+        "StockDamage": "Gun stock damage (empty = can't be used as a club)"
       },
       "Equipment": {
         "Weight": "Weight",
@@ -112,7 +113,9 @@
       "DualWield": "Dual-Wield Shot",
       "MainAttack": "Main Hand Attack",
       "OffAttack": "Off Hand Attack",
-      "FistAttack": "Fist Attack"
+      "FistAttack": "Fist Attack",
+      "StockAttack": "Gun Stock",
+      "StockAttackHint": "Hit with the stock of the gun instead of shooting. Melee, uses no ammo."
     }
   }
 }
