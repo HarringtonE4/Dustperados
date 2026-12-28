@@ -1,0 +1,25 @@
+{
+  "_id": "E0yXAPGUKlPYxGxx",
+  "_key": "!items!E0yXAPGUKlPYxGxx",
+  "name": "Saddlebags",
+  "type": "equipment",
+  "system": {
+    "description": "<p>Paired leather pouches that hang over a horse's back for carrying supplies.</p>",
+    "value": 4,
+    "weight": 4,
+    "quantity": 1
+  },
+  "img": "systems/dustperados/icons/items/hand-bag.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 3800000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.3.0"
+  }
+}

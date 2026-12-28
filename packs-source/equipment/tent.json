@@ -1,0 +1,25 @@
+{
+  "_id": "3WX0kP7EsK0UZfJk",
+  "_key": "!items!3WX0kP7EsK0UZfJk",
+  "name": "Tent",
+  "type": "equipment",
+  "system": {
+    "description": "<p>Canvas or animal skins and poles to shelter a single occupant from the weather.</p>",
+    "value": 6,
+    "weight": 15,
+    "quantity": 1
+  },
+  "img": "systems/dustperados/icons/items/camping-tent.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 4200000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.3.0"
+  }
+}

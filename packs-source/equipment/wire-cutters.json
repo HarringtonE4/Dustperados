@@ -1,0 +1,25 @@
+{
+  "_id": "BJ9SHxKIafGcbWJY",
+  "_key": "!items!BJ9SHxKIafGcbWJY",
+  "name": "Wire Cutters",
+  "type": "equipment",
+  "system": {
+    "description": "<p>Metal pliers designed for cutting through barbed wire fences or telegraph lines.</p>",
+    "value": 0.75,
+    "weight": 1,
+    "quantity": 1
+  },
+  "img": "systems/dustperados/icons/items/bolt-cutter.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 4600000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.3.0"
+  }
+}

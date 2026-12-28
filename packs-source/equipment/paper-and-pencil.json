@@ -1,0 +1,25 @@
+{
+  "_id": "2CPYYrmnXvDDrmp4",
+  "_key": "!items!2CPYYrmnXvDDrmp4",
+  "name": "Paper (and Pencil)",
+  "type": "equipment",
+  "system": {
+    "description": "<p>A few sheets of paper and a utensil to write with.</p>",
+    "value": 0.1,
+    "weight": 0.2,
+    "quantity": 1
+  },
+  "img": "systems/dustperados/icons/items/notebook.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 3300000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.3.0"
+  }
+}

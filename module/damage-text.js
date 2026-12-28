@@ -33,3 +33,16 @@ export function describeDamage(text, actor) {
     }
     return result;
 }
+
+/** How many dice the damage starts with: "4d4" → 4, "d6 + 1" → 1, "5" → 0 */
+export function countDamageDice(text) {
+    const match = String(text ?? "").match(/^\s*(\d*)d\d+/i);
+    if (!match) return 0;
+    return match[1] === "" ? 1 : Number(match[1]);
+}
+
+/** Takes dice off the start of the damage: ("4d4", 1) → "3d4" */
+export function removeDamageDice(text, amount) {
+    const count = Math.max(0, countDamageDice(text) - amount);
+    return String(text ?? "").replace(/^(\s*)\d*(?=d\d+)/i, `$1${count}`);
+}

@@ -12,7 +12,7 @@
   "img": "systems/dustperados/icons/items/bullets.svg",
   "effects": [],
   "folder": null,
-  "sort": 300000,
+  "sort": 4900000,
   "ownership": {
     "default": 0
   },
@@ -20,6 +20,6 @@
   "_stats": {
     "coreVersion": "14.368",
     "systemId": "dustperados",
-    "systemVersion": "0.2.1"
+    "systemVersion": "0.3.0"
   }
 }

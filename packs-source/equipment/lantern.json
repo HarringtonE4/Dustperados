@@ -4,7 +4,7 @@
   "name": "Lantern",
   "type": "equipment",
   "system": {
-    "description": "<p>Lights up a dark mine or a night camp.</p>",
+    "description": "<p>An oil-burning light source enclosed in glass for safe illumination at night.</p>",
     "value": 0.75,
     "weight": 2,
     "quantity": 1
@@ -12,7 +12,7 @@
   "img": "systems/dustperados/icons/items/old-lantern.svg",
   "effects": [],
   "folder": null,
-  "sort": 800000,
+  "sort": 2400000,
   "ownership": {
     "default": 0
   },
@@ -20,6 +20,6 @@
   "_stats": {
     "coreVersion": "14.368",
     "systemId": "dustperados",
-    "systemVersion": "0.2.1"
+    "systemVersion": "0.3.0"
   }
 }

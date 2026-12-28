@@ -1,0 +1,25 @@
+{
+  "_id": "358r8aU3GfTCBGXd",
+  "_key": "!items!358r8aU3GfTCBGXd",
+  "name": "Gunpowder",
+  "type": "equipment",
+  "system": {
+    "description": "<p>Black powder used for blasting rock, clearing stumps, or other explosive needs.</p>",
+    "value": 0.5,
+    "weight": 1,
+    "quantity": 1
+  },
+  "img": "systems/dustperados/icons/items/powder.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 1700000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.3.0"
+  }
+}

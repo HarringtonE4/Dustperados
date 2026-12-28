@@ -1,0 +1,25 @@
+{
+  "_id": "BuyDSfgNy4pVYXKz",
+  "_key": "!items!BuyDSfgNy4pVYXKz",
+  "name": "Bag/Sack",
+  "type": "equipment",
+  "system": {
+    "description": "<p>Animal skin or canvas.</p>",
+    "value": 0.25,
+    "weight": 1,
+    "quantity": 1
+  },
+  "img": "systems/dustperados/icons/items/swap-bag.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 100000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.3.0"
+  }
+}

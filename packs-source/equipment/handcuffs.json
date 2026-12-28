@@ -1,0 +1,25 @@
+{
+  "_id": "OrUGSXgREPlynhPD",
+  "_key": "!items!OrUGSXgREPlynhPD",
+  "name": "Handcuffs",
+  "type": "equipment",
+  "system": {
+    "description": "<p>Metal restraints used by lawmen to secure prisoners during transport.</p>",
+    "value": 3,
+    "weight": 1,
+    "quantity": 1
+  },
+  "img": "systems/dustperados/icons/items/handcuffs.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 2000000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.3.0"
+  }
+}

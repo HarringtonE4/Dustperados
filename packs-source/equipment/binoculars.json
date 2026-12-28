@@ -1,0 +1,25 @@
+{
+  "_id": "56HERNlCPS8AmGlv",
+  "_key": "!items!56HERNlCPS8AmGlv",
+  "name": "Binoculars",
+  "type": "equipment",
+  "system": {
+    "description": "<p>Optical instruments for spotting distant objects, essential for scouting terrain or tracking.</p>",
+    "value": 8,
+    "weight": 2,
+    "quantity": 1
+  },
+  "img": "systems/dustperados/icons/items/binoculars.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 300000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.3.0"
+  }
+}

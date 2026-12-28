@@ -1,0 +1,25 @@
+{
+  "_id": "Z612OJ6Lf6NPZKAw",
+  "_key": "!items!Z612OJ6Lf6NPZKAw",
+  "name": "Cards (Deck)",
+  "type": "equipment",
+  "system": {
+    "description": "<p>A deck of playing cards used for the popular gambling game faro in saloons.</p>",
+    "value": 0.2,
+    "weight": 0.2,
+    "quantity": 1
+  },
+  "img": "systems/dustperados/icons/items/poker-hand.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 600000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.3.0"
+  }
+}

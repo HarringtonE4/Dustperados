@@ -69,6 +69,18 @@
     <div class="section-block">
       <h3>{{localize "DUSTPERADOS.Item.Weapon.Notes"}}</h3>
       <input type="text" name="system.notes" value="{{item.system.notes}}" placeholder="{{localize 'DUSTPERADOS.Item.Weapon.NotesHint'}}" />
+      <div class="special-rules">
+        <label><input type="checkbox" name="system.thrownJinx" {{#if item.system.thrownJinx}}checked{{/if}} /> {{localize "DUSTPERADOS.Item.Weapon.ThrownJinx"}}</label>
+        <label><input type="checkbox" name="system.spread" {{#if item.system.spread}}checked{{/if}} /> {{localize "DUSTPERADOS.Item.Weapon.Spread"}}</label>
+        <label>{{localize "DUSTPERADOS.Item.Weapon.MeleeTarget"}}
+          <select name="system.meleeTarget">
+            <option value="none" {{#if (eq item.system.meleeTarget "none")}}selected{{/if}}>{{localize "DUSTPERADOS.Item.Weapon.MeleeTargetNone"}}</option>
+            <option value="jinx" {{#if (eq item.system.meleeTarget "jinx")}}selected{{/if}}>{{localize "DUSTPERADOS.Item.Weapon.MeleeTargetJinx"}}</option>
+            <option value="refuse" {{#if (eq item.system.meleeTarget "refuse")}}selected{{/if}}>{{localize "DUSTPERADOS.Item.Weapon.MeleeTargetRefuse"}}</option>
+          </select>
+        </label>
+        <label>{{localize "DUSTPERADOS.Item.Weapon.MaxRange"}} <input type="number" name="system.maxRange" value="{{item.system.maxRange}}" min="0" step="any" data-dtype="Number" /></label>
+      </div>
     </div>
     {{/if}}
 

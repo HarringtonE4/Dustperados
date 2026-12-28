@@ -1,0 +1,25 @@
+{
+  "_id": "vJaf79UCckSfOT4z",
+  "_key": "!items!vJaf79UCckSfOT4z",
+  "name": "Crowbar",
+  "type": "equipment",
+  "system": {
+    "description": "<p>A heavy iron bar used for prying open crates, doors, or breaking through obstacles.</p>",
+    "value": 0.75,
+    "weight": 6,
+    "quantity": 1
+  },
+  "img": "systems/dustperados/icons/items/crowbar.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 800000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.3.0"
+  }
+}

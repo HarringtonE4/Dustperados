@@ -1,0 +1,25 @@
+{
+  "_id": "ytWzWvVUAXHgFTIZ",
+  "_key": "!items!ytWzWvVUAXHgFTIZ",
+  "name": "Lockpicks",
+  "type": "equipment",
+  "system": {
+    "description": "<p>Small metal tools used for opening locked doors, chests, or safes without keys.</p>",
+    "value": 2,
+    "weight": 0.25,
+    "quantity": 1
+  },
+  "img": "systems/dustperados/icons/items/lockpicks.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 2600000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.3.0"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "_id": "caMiDRxor7zB8VQb",
+  "_key": "!items!caMiDRxor7zB8VQb",
+  "name": "Hardtack",
+  "type": "equipment",
+  "system": {
+    "description": "<p>Long-lasting, rock-hard biscuits that serve as durable trail rations.</p>",
+    "value": 0.1,
+    "weight": 1,
+    "quantity": 1
+  },
+  "img": "systems/dustperados/icons/items/cookie.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 2100000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.3.0"
+  }
+}

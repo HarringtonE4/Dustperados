@@ -1,0 +1,25 @@
+{
+  "_id": "oEUa3yBn9hs4t38F",
+  "_key": "!items!oEUa3yBn9hs4t38F",
+  "name": "Laudanum",
+  "type": "equipment",
+  "system": {
+    "description": "<p>A medicinal tincture containing opium, used as a painkiller and sleep aid.</p>",
+    "value": 0.25,
+    "weight": 0.25,
+    "quantity": 1
+  },
+  "img": "systems/dustperados/icons/items/standing-potion.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 2500000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.3.0"
+  }
+}

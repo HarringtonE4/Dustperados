@@ -1,0 +1,25 @@
+{
+  "_id": "so2AY6UYHmzICYln",
+  "_key": "!items!so2AY6UYHmzICYln",
+  "name": "Branding Iron",
+  "type": "equipment",
+  "system": {
+    "description": "<p>A metal tool heated in fire to mark livestock with ownership symbols.</p>",
+    "value": 1,
+    "weight": 4,
+    "quantity": 1
+  },
+  "img": "systems/dustperados/icons/items/branding-iron.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 400000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.3.0"
+  }
+}

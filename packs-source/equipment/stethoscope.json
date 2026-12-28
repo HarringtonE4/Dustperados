@@ -1,0 +1,25 @@
+{
+  "_id": "NVvpn7kPWz6ZougK",
+  "_key": "!items!NVvpn7kPWz6ZougK",
+  "name": "Stethoscope",
+  "type": "equipment",
+  "system": {
+    "description": "<p>A medical instrument used by frontier doctors to listen to heartbeats and breathing.</p>",
+    "value": 2,
+    "weight": 0.5,
+    "quantity": 1
+  },
+  "img": "systems/dustperados/icons/items/stethoscope.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 4100000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.3.0"
+  }
+}

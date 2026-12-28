@@ -8,6 +8,7 @@ reuse as long as the makers are credited. Keep this file with the pictures.
 
 Changes made: a colored background was added and the picture color was changed.
 
-Pictures used: bandage-roll, bandana, bandit, bowie-knife, brandy-bottle, bullets, cowboy-holster, farmer, gun-stock, lasso, matchbox, medical-pack, old-lantern, pocket-bow, poker-hand, police-badge, revolver, rope-coil, saddle, sawed-off-shotgun, sparkling-sabre, spyglass, stone-spear, tomahawk, water-flask, western-hat, whip, winchester-rifle, wood-club.
+Pictures used: animal-hide, bandage-roll, bandana, bandit, binoculars, bolt-cutter, bowie-knife, brandy-bottle, bullets, camp-cooking-pot, camping-tent, compass, cookie, cowboy-holster, crowbar, farmer, fishing-hook, flint-spark, fork-knife-spoon, grapple, gun-stock, hammer-nails, hand-bag, hand-saw, handcuffs, horseshoe, lasso, lockpicks, magnifying-glass, matchbox, medical-pack, notebook, oil-can, old-lantern, pestle-mortar, pocket-bow, pocket-watch, poker-hand, police-badge, powder, revolver, rope-coil, saddle, sawed-off-shotgun, sleeping-bag, smoking-pipe, sparkling-sabre, spyglass, standing-potion, stethoscope, stone-spear, swap-bag, switchblade, tomahawk, treasure-map, trench-spade, wanted-reward, war-pick, water-flask, western-hat, whip, whistle, winchester-rifle, wood-club.
 
-The cover, Luck and Jinx pictures were made for Dustperados.
+The cover, Luck and Jinx pictures were made for Dustperados, and so were these
+item pictures: branding-iron, gold-pan, hip-flask, oil-lamp, spittoon.

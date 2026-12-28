@@ -9,6 +9,16 @@ export default class DustperadosWeapon extends foundry.abstract.TypeDataModel {
       // A short reminder of special rules, shown on the chat card of every attack
       notes: new fields.StringField({required: true, initial: "", blank: true}),
 
+      // --- Special rules the game applies by itself (see weapon-rules.js) ---
+      // +1 jinx when a melee weapon is thrown
+      thrownJinx: new fields.BooleanField({required: true, initial: false}),
+      // What happens if the target is in melee: nothing, +1 jinx, or no attack
+      meleeTarget: new fields.StringField({required: true, initial: "none", choices: ["none", "jinx", "refuse"]}),
+      // The attack is refused beyond this distance (0 = no limit)
+      maxRange: new fields.NumberField({required: true, nullable: false, initial: 0, min: 0}),
+      // Shotgun: loses a damage die per range band, and splits damage between limb and body
+      spread: new fields.BooleanField({required: true, initial: false}),
+
       // Price in dollars. Cents are allowed (0.5 = 50 cents).
       value: new fields.NumberField({required: true, nullable: false, initial: 0, min: 0}),
 

@@ -7,6 +7,7 @@
 
 import { getAttackModes } from "./combat-actions.js";
 import { damageToFormula, describeDamage } from "./damage-text.js";
+import { chooseTarget } from "./weapon-rules.js";
 
 /**
  * Cover rules. Each cover lists the hit location die results it blocks.
@@ -61,7 +62,7 @@ export function registerChatListeners() {
 async function onDamageButtonClick(event) {
     event.preventDefault();
     const button = event.currentTarget;
-    const { itemUuid, actorUuid, weaponName, attackMode, damageType, weaponDamage } = button.dataset;
+    const { itemUuid, actorUuid, weaponName, attackMode, damageType, weaponDamage, targetUuid, spread } = button.dataset;
 
     if (!itemUuid && !actorUuid) {
         return ui.notifications.warn("This damage button is from an older version and can't be used.");
@@ -85,25 +86,10 @@ async function onDamageButtonClick(event) {
         // Buttons from before 0.2.0 don't say how the attack was made
         mode: attackMode ?? getAttackModes(source)[0],
         damageType,
-        weaponDamage
-    });
-}
-
-/**
- * When the attacker has targeted more than one token, ask which one
- * this shot is aimed at. Returns the chosen token, or null if cancelled.
- */
-async function chooseTarget(targets) {
-    const buttons = targets.map(t => ({
-        action: t.id,
-        label: t.name,
-        callback: () => t
-    }));
-    return foundry.applications.api.DialogV2.wait({
-        window: { title: "Choose Target" },
-        content: "<p>Which target is this shot aimed at?</p>",
-        buttons: buttons,
-        rejectClose: false
+        weaponDamage,
+        // The target picked during the attack, if the weapon's rules needed one
+        knownTarget: targetUuid ? await fromUuid(targetUuid) : null,
+        spread: spread === "yes"
     });
 }
 
@@ -119,16 +105,21 @@ async function chooseTarget(targets) {
  * @param {string} attack.mode          "melee" or "ranged"
  * @param {string} attack.damageType    "graze", "hit" or "crit"
  * @param {string} attack.weaponDamage  for example "1d6 + Brawn"
+ * @param {TokenDocument} [attack.knownTarget]   the target, if already chosen
+ * @param {boolean} [attack.spread]     true if damage is split between limb and body
  */
-async function rollDamage({ name, actor, mode, damageType, weaponDamage }) {
+async function rollDamage({ name, actor, mode, damageType, weaponDamage, knownTarget = null, spread = false }) {
     const escape = text => foundry.utils.escapeHTML(String(text));
     const locationDie = `1d${getHitLocationDie(damageType)}`;
 
     // Work out who is being shot at.
+    // If the attack already picked a target, keep it. Otherwise:
     // 0 targets = no cover check, 1 target = use it, 2+ targets = ask.
-    let target = null;
+    let target = knownTarget;
     const targets = Array.from(game.user.targets);
-    if (targets.length === 1) {
+    if (target) {
+        // already known
+    } else if (targets.length === 1) {
         target = targets[0];
     } else if (targets.length > 1) {
         target = await chooseTarget(targets);
@@ -224,6 +215,14 @@ async function rollDamage({ name, actor, mode, damageType, weaponDamage }) {
         return ui.notifications.warn("Unknown damage type on this button.");
     }
 
+    // Shotgun pellets: half to the limb (or head) that was hit, and half to the
+    // body, which takes the extra point. If the body was hit, it takes it all.
+    let splitHtml = "";
+    if (spread && hasDamage && hitLocation !== "Body") {
+        const toBody = Math.ceil(finalDamage / 2);
+        splitHtml = `<div class="damage-split">Body: ${toBody} | ${hitLocation}: ${finalDamage - toBody}</div>`;
+    }
+
     const damageHtml = hasDamage ? `
             <div class="damage-calculation">
                 <div><strong>Base Roll:</strong> ${escape(describeDamage(weaponDamage, actor))} = ${baseDamage}${diceText}</div>
@@ -232,6 +231,7 @@ async function rollDamage({ name, actor, mode, damageType, weaponDamage }) {
             </div>
             <div class="final-damage">
                 <strong>💥 Final Damage: ${finalDamage}</strong>
+                ${splitHtml}
             </div>
     ` : "";
 

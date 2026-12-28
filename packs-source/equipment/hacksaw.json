@@ -1,0 +1,25 @@
+{
+  "_id": "hG04IBqyjHHcQXG5",
+  "_key": "!items!hG04IBqyjHHcQXG5",
+  "name": "Hacksaw",
+  "type": "equipment",
+  "system": {
+    "description": "<p>A small saw with a fine blade for cutting through metal bars or chains.</p>",
+    "value": 0.75,
+    "weight": 1.5,
+    "quantity": 1
+  },
+  "img": "systems/dustperados/icons/items/hand-saw.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 1800000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.3.0"
+  }
+}

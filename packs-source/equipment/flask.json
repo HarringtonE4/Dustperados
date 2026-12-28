@@ -1,0 +1,25 @@
+{
+  "_id": "6QF6ahrYwG1V1CpF",
+  "_key": "!items!6QF6ahrYwG1V1CpF",
+  "name": "Flask",
+  "type": "equipment",
+  "system": {
+    "description": "<p>A small metal container for carrying whiskey or other spirits for medicinal or social purposes.</p>",
+    "value": 0.5,
+    "weight": 0.5,
+    "quantity": 1
+  },
+  "img": "systems/dustperados/icons/items/hip-flask.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 1300000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.3.0"
+  }
+}

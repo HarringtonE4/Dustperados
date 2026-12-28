@@ -5,7 +5,8 @@
 // the character sheet) makes them easy to find and easy to change later.
 
 import { getHitLocationDie } from "./chat-damage.js";
-import { tidyDamage } from "./damage-text.js";
+import { removeDamageDice, tidyDamage } from "./damage-text.js";
+import { prepareShot } from "./weapon-rules.js";
 
 /* ------------------------------------------------------------------ */
 /*  One action at a time                                               */
@@ -180,10 +181,16 @@ async function doDualWield(actor) {
         }
     }
 
+    // Work out each weapon's special rules (this may ask a question)
+    const mainShot = await prepareShot(actor, mainItem, mainMode);
+    if (!mainShot) return;
+    const offShot = await prepareShot(actor, offItem, offMode);
+    if (!offShot) return;
+
     // Two separate attack rolls, shown together on one chat card
     const attacks = [
-        await rollAttack(actor, mainItem, mainMode, { extraJinx: 1, heading: "Main Hand" }),
-        await rollAttack(actor, offItem, offMode, { extraJinx: 1, heading: "Off Hand" })
+        await rollAttack(actor, mainItem, mainMode, { shot: mainShot, extraJinx: 1, heading: "Main Hand" }),
+        await rollAttack(actor, offItem, offMode, { shot: offShot, extraJinx: 1, heading: "Off Hand" })
     ];
 
     const halves = [];
@@ -265,7 +272,11 @@ export function attack(actor, item) {
             return false;
         }
 
-        await postAttack(actor, await rollAttack(actor, item, mode));
+        // Work out the weapon's special rules (this may ask a question)
+        const shot = await prepareShot(actor, item, mode);
+        if (!shot) return false;
+
+        await postAttack(actor, await rollAttack(actor, item, mode, { shot }));
         return true;
     });
 }
@@ -298,11 +309,12 @@ async function postAttack(actor, { roll, html }) {
  * @param {Item|null} item   the weapon, or null for a fist
  * @param {string} mode      "melee" or "ranged"
  * @param {object} [options]
+ * @param {object} [options.shot]         the weapon's special rules, from prepareShot
  * @param {number} [options.extraJinx=0]  extra jinx to add to this attack
  * @param {string} [options.heading=""]   extra text for the chat title
  * @returns {Promise<{roll: Roll, html: string}>}
  */
-async function rollAttack(actor, item, mode, { extraJinx = 0, heading = "" } = {}) {
+async function rollAttack(actor, item, mode, { shot = {}, extraJinx = 0, heading = "" } = {}) {
     const escape = text => foundry.utils.escapeHTML(String(text));
     const name = item ? item.name : FIST.name;
 
@@ -311,7 +323,8 @@ async function rollAttack(actor, item, mode, { extraJinx = 0, heading = "" } = {
     // we add moves the number down by one.
     const baseLuckJinx = parseInt(actor.system.condition.luckjinx) || 0;
     const offHandJinx = item && isInOffHand(actor, item) ? 1 : 0;
-    const luckJinx = baseLuckJinx - offHandJinx - extraJinx;
+    const { jinxNotes: weaponJinx = [], rangeBands = 0, targetUuid = "" } = shot;
+    const luckJinx = baseLuckJinx - offHandJinx - extraJinx - weaponJinx.length;
 
     const numDice = 1 + Math.abs(luckJinx);
 
@@ -331,6 +344,7 @@ async function rollAttack(actor, item, mode, { extraJinx = 0, heading = "" } = {
     const jinxNotes = [];
     if (offHandJinx) jinxNotes.push("Off-hand: +1 Jinx");
     if (extraJinx)   jinxNotes.push(`Dual-Wield: +${extraJinx} Jinx`);
+    for (const reason of weaponJinx) jinxNotes.push(`${reason}: +1 Jinx`);
     const jinxNotesHtml = jinxNotes.length
         ? `<div class="jinx-notes"><small>${jinxNotes.join(" | ")}</small></div>`
         : "";
@@ -368,7 +382,7 @@ async function rollAttack(actor, item, mode, { extraJinx = 0, heading = "" } = {
     // --- Roll Damage button (handled in chat-damage.js) ------------
     let damageButton = "";
     if (damageType !== "miss") {
-        const weaponDamage = escape(tidyDamage(item ? item.system.damage : FIST.damage));
+        const weaponDamage = escape(tidyDamage(item ? removeDamageDice(item.system.damage, rangeBands) : FIST.damage));
         const hitLocDie = getHitLocationDie(damageType);
 
         let damageModText = "";
@@ -386,6 +400,8 @@ async function rollAttack(actor, item, mode, { extraJinx = 0, heading = "" } = {
                     ${item ? `data-item-uuid="${item.uuid}"` : `data-actor-uuid="${actor.uuid}"`}
                     data-weapon-name="${escape(name)}"
                     data-attack-mode="${mode}"
+                    data-target-uuid="${targetUuid}"
+                    data-spread="${item?.system.spread && mode === "ranged" ? "yes" : ""}"
                     data-damage-type="${damageType}"
                     data-weapon-damage="${weaponDamage}">
                 ${buttonText}
@@ -406,6 +422,9 @@ async function rollAttack(actor, item, mode, { extraJinx = 0, heading = "" } = {
     const notesHtml = item?.system.notes
         ? `<div class="weapon-notes"><small><strong>Note:</strong> ${escape(item.system.notes)}</small></div>`
         : "";
+    const distanceHtml = rangeBands > 0
+        ? `<div class="threshold-info"><small>Distance: ${rangeBands} range band${rangeBands > 1 ? "s" : ""} away, so ${rangeBands} fewer damage ${rangeBands > 1 ? "dice" : "die"}</small></div>`
+        : "";
     const titleExtra = heading ? ` — ${heading}` : "";
     const html = `
         <div class="dustperados-attack-roll">
@@ -416,6 +435,7 @@ async function rollAttack(actor, item, mode, { extraJinx = 0, heading = "" } = {
                 <small>Graze: ${graze} | Hit: ${hit} | Crit: ${crit}</small>
             </div>
             ${ammoHtml}
+            ${distanceHtml}
             ${notesHtml}
             ${damageButton}
         </div>

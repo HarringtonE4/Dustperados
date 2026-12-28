@@ -1,0 +1,25 @@
+{
+  "_id": "nUW5dn3xFWGiqEbw",
+  "_key": "!items!nUW5dn3xFWGiqEbw",
+  "name": "Oil Lamp",
+  "type": "equipment",
+  "system": {
+    "description": "<p>A glass and metal device that burns oil to provide steady indoor lighting.</p>",
+    "value": 0.75,
+    "weight": 3,
+    "quantity": 1
+  },
+  "img": "systems/dustperados/icons/items/oil-lamp.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 3200000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.3.0"
+  }
+}

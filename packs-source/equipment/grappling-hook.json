@@ -1,0 +1,25 @@
+{
+  "_id": "9oUu4OXwgZAjIXyX",
+  "_key": "!items!9oUu4OXwgZAjIXyX",
+  "name": "Grappling Hook",
+  "type": "equipment",
+  "system": {
+    "description": "<p>A metal hook attached to rope for climbing or retrieving objects from difficult places.</p>",
+    "value": 1.5,
+    "weight": 6,
+    "quantity": 1
+  },
+  "img": "systems/dustperados/icons/items/grapple.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 1500000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.3.0"
+  }
+}

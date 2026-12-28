@@ -1,0 +1,25 @@
+{
+  "_id": "UUHjstk1GuxO4f5p",
+  "_key": "!items!UUHjstk1GuxO4f5p",
+  "name": "Wanted Poster",
+  "type": "equipment",
+  "system": {
+    "description": "<p>A printed notice offering reward money for the capture of criminals.</p>",
+    "value": 0,
+    "weight": 0.05,
+    "quantity": 1
+  },
+  "img": "systems/dustperados/icons/items/wanted-reward.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 4400000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.3.0"
+  }
+}

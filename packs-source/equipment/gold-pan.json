@@ -1,0 +1,25 @@
+{
+  "_id": "uyt3OnOIKyYdxTBt",
+  "_key": "!items!uyt3OnOIKyYdxTBt",
+  "name": "Gold Pan",
+  "type": "equipment",
+  "system": {
+    "description": "<p>A shallow metal dish used for separating gold from sand and gravel in streams.</p>",
+    "value": 0.5,
+    "weight": 1.5,
+    "quantity": 1
+  },
+  "img": "systems/dustperados/icons/items/gold-pan.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 1400000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.3.0"
+  }
+}

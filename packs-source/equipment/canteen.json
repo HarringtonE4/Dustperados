@@ -4,7 +4,7 @@
   "name": "Canteen",
   "type": "equipment",
   "system": {
-    "description": "<p>Holds a day's water.</p>",
+    "description": "<p>A metal or leather water container designed to keep liquid cool in desert heat.</p>",
     "value": 0.5,
     "weight": 2,
     "quantity": 1
@@ -20,6 +20,6 @@
   "_stats": {
     "coreVersion": "14.368",
     "systemId": "dustperados",
-    "systemVersion": "0.2.1"
+    "systemVersion": "0.3.0"
   }
 }

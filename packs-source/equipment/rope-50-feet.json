@@ -1,0 +1,25 @@
+{
+  "_id": "UTZMJd1QmLe5Y6qR",
+  "_key": "!items!UTZMJd1QmLe5Y6qR",
+  "name": "Rope (50 feet)",
+  "type": "equipment",
+  "system": {
+    "description": "<p>Strong hemp or leather rope for climbing, securing loads, or makeshift repairs.</p>",
+    "value": 0.75,
+    "weight": 5,
+    "quantity": 1
+  },
+  "img": "systems/dustperados/icons/items/rope-coil.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 3600000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.3.0"
+  }
+}

@@ -101,6 +101,10 @@
           "max": 6
         },
         "reload": 6,
+        "thrownJinx": false,
+        "meleeTarget": "none",
+        "maxRange": 0,
+        "spread": false,
         "melee": false,
         "ranged": true
       },
@@ -115,7 +119,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.2.1",
+        "systemVersion": "0.3.0",
         "compendiumSource": "Compendium.dustperados.weapons.Item.KmCjfD6xWIOcoOU6"
       }
     },
@@ -136,6 +140,10 @@
           "max": 8
         },
         "reload": 8,
+        "thrownJinx": false,
+        "meleeTarget": "jinx",
+        "maxRange": 0,
+        "spread": false,
         "melee": false,
         "ranged": true
       },
@@ -150,7 +158,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.2.1",
+        "systemVersion": "0.3.0",
         "compendiumSource": "Compendium.dustperados.weapons.Item.kW0qkuUWo78S6EES"
       }
     },
@@ -171,6 +179,10 @@
           "max": 0
         },
         "reload": 1,
+        "thrownJinx": true,
+        "meleeTarget": "none",
+        "maxRange": 0,
+        "spread": false,
         "melee": true,
         "ranged": true
       },
@@ -185,7 +197,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.2.1",
+        "systemVersion": "0.3.0",
         "compendiumSource": "Compendium.dustperados.weapons.Item.dOmN45ZOZsZsW1Fu"
       }
     },
@@ -211,7 +223,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.2.1",
+        "systemVersion": "0.3.0",
         "compendiumSource": "Compendium.dustperados.equipment.Item.vfMVw2Otk5wHNMwt"
       }
     },
@@ -221,7 +233,7 @@
       "name": "Canteen",
       "type": "equipment",
       "system": {
-        "description": "<p>Holds a day's water.</p>",
+        "description": "<p>A metal or leather water container designed to keep liquid cool in desert heat.</p>",
         "value": 0.5,
         "weight": 2,
         "quantity": 1
@@ -237,17 +249,17 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.2.1",
+        "systemVersion": "0.3.0",
         "compendiumSource": "Compendium.dustperados.equipment.Item.s4NoDkRvGyNVyVsr"
       }
     },
     {
-      "_id": "b8D5xEoAItp5aG8R",
-      "_key": "!actors.items!9pz02YYzvucMZbS9.b8D5xEoAItp5aG8R",
-      "name": "Rope",
+      "_id": "k70kn4vbJZYNL5WG",
+      "_key": "!actors.items!9pz02YYzvucMZbS9.k70kn4vbJZYNL5WG",
+      "name": "Rope (50 feet)",
       "type": "equipment",
       "system": {
-        "description": "<p>Fifty feet of strong rope.</p>",
+        "description": "<p>Strong hemp or leather rope for climbing, securing loads, or makeshift repairs.</p>",
         "value": 0.75,
         "weight": 5,
         "quantity": 1
@@ -263,8 +275,8 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.2.1",
-        "compendiumSource": "Compendium.dustperados.equipment.Item.PzbJmF8YP1kbhZdk"
+        "systemVersion": "0.3.0",
+        "compendiumSource": "Compendium.dustperados.equipment.Item.UTZMJd1QmLe5Y6qR"
       }
     },
     {
@@ -289,7 +301,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.2.1",
+        "systemVersion": "0.3.0",
         "compendiumSource": "Compendium.dustperados.equipment.Item.eFqSA7zyxOb1Ru41"
       }
     }
@@ -304,6 +316,6 @@
   "_stats": {
     "coreVersion": "14.368",
     "systemId": "dustperados",
-    "systemVersion": "0.2.1"
+    "systemVersion": "0.3.0"
   }
 }

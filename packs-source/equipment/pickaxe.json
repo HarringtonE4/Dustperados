@@ -1,0 +1,25 @@
+{
+  "_id": "Cs0p1lRWuESUam76",
+  "_key": "!items!Cs0p1lRWuESUam76",
+  "name": "Pickaxe",
+  "type": "equipment",
+  "system": {
+    "description": "<p>A heavy tool with a pointed end for breaking through hard soil or rock.</p>",
+    "value": 0.75,
+    "weight": 6,
+    "quantity": 1
+  },
+  "img": "systems/dustperados/icons/items/war-pick.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 3400000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.3.0"
+  }
+}

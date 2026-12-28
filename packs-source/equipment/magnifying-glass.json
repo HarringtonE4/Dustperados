@@ -1,0 +1,25 @@
+{
+  "_id": "wQP39ruNl1prxDT7",
+  "_key": "!items!wQP39ruNl1prxDT7",
+  "name": "Magnifying Glass",
+  "type": "equipment",
+  "system": {
+    "description": "<p>A lens for examining small details, reading fine print, or starting fires.</p>",
+    "value": 0.5,
+    "weight": 0.25,
+    "quantity": 1
+  },
+  "img": "systems/dustperados/icons/items/magnifying-glass.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 2700000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.3.0"
+  }
+}

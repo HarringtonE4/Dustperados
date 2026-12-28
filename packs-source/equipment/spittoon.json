@@ -1,0 +1,25 @@
+{
+  "_id": "gYZvl3lvJ1C8lsxp",
+  "_key": "!items!gYZvl3lvJ1C8lsxp",
+  "name": "Spittoon",
+  "type": "equipment",
+  "system": {
+    "description": "<p>A metal receptacle for tobacco juice, common in saloons and hotels.</p>",
+    "value": 0.5,
+    "weight": 3,
+    "quantity": 1
+  },
+  "img": "systems/dustperados/icons/items/spittoon.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 4000000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.3.0"
+  }
+}

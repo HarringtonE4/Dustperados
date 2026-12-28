@@ -1,0 +1,25 @@
+{
+  "_id": "7KdBcdluDrTUCQx2",
+  "_key": "!items!7KdBcdluDrTUCQx2",
+  "name": "Oil Skin",
+  "type": "equipment",
+  "system": {
+    "description": "<p>Used for lamps, or starting small fires.</p>",
+    "value": 0.25,
+    "weight": 1,
+    "quantity": 1
+  },
+  "img": "systems/dustperados/icons/items/animal-hide.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 3100000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.3.0"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "_id": "mjl3TYSxBvaMcWX2",
+  "_key": "!items!mjl3TYSxBvaMcWX2",
+  "name": "Compass",
+  "type": "equipment",
+  "system": {
+    "description": "<p>A navigation instrument essential for finding direction across vast, unmarked territories.</p>",
+    "value": 1,
+    "weight": 0.2,
+    "quantity": 1
+  },
+  "img": "systems/dustperados/icons/items/compass.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 700000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.3.0"
+  }
+}

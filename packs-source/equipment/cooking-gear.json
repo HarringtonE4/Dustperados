@@ -1,0 +1,25 @@
+{
+  "_id": "DhIt3RVAv7Pxhhmd",
+  "_key": "!items!DhIt3RVAv7Pxhhmd",
+  "name": "Cooking Gear",
+  "type": "equipment",
+  "system": {
+    "description": "<p>Iron pot, Iron pan, Wood spatula, Coffee Pot.</p>",
+    "value": 2.5,
+    "weight": 15,
+    "quantity": 1
+  },
+  "img": "systems/dustperados/icons/items/camp-cooking-pot.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 900000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.3.0"
+  }
+}

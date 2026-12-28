@@ -1,0 +1,25 @@
+{
+  "_id": "Q8b5AxWvTZYuXsVy",
+  "_key": "!items!Q8b5AxWvTZYuXsVy",
+  "name": "Bedroll",
+  "type": "equipment",
+  "system": {
+    "description": "<p>A portable sleeping arrangement consisting of blankets and canvas for camping under the stars.</p>",
+    "value": 4,
+    "weight": 10,
+    "quantity": 1
+  },
+  "img": "systems/dustperados/icons/items/sleeping-bag.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 200000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.3.0"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "_id": "z5NXODtcemTZ4dh3",
+  "_key": "!items!z5NXODtcemTZ4dh3",
+  "name": "Fishing Line and Hooks",
+  "type": "equipment",
+  "system": {
+    "description": "<p>Essential gear for catching fish from rivers and streams for food.</p>",
+    "value": 0.15,
+    "weight": 0.1,
+    "quantity": 1
+  },
+  "img": "systems/dustperados/icons/items/fishing-hook.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 1200000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.3.0"
+  }
+}

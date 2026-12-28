@@ -1,0 +1,25 @@
+{
+  "_id": "OfrBIid3GLkJn1OL",
+  "_key": "!items!OfrBIid3GLkJn1OL",
+  "name": "Horseshoes",
+  "type": "equipment",
+  "system": {
+    "description": "<p>Curved metal plates nailed to horse hooves to protect them on rocky terrain.</p>",
+    "value": 0.5,
+    "weight": 4,
+    "quantity": 1
+  },
+  "img": "systems/dustperados/icons/items/horseshoe.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 2200000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.3.0"
+  }
+}

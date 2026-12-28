@@ -26,7 +26,10 @@ A Western-themed game system for Foundry VTT. Rolls use a **d20** with
   how you are attacking. Melee never uses ammo.
 - **Fists:** with no weapon in either hand, a Fist Attack button appears (1 + Brawn damage, melee).
 - **Damage box:** can use ability names, such as `1d6 + Brawn`.
-- **Special Rules:** a short note on a weapon that shows in chat with every attack. It is a reminder only.
+- **Special Rules:** a note on each weapon shows in chat as a reminder. The boxes under it are applied
+  by the game: +1 Jinx when thrown, +1 Jinx or no attack if the target is in melee, a longest range,
+  and the shotgun rule (one damage die fewer for each range band past the first, and damage split
+  between the part that was hit and the body, which takes the extra point).
 - **No damage:** leave the Damage box empty (a lasso) to roll only where it hits.
 - **Reload:** the reload button next to a weapon restores shots and
   announces in chat that the player used an action.
@@ -43,6 +46,7 @@ A Western-themed game system for Foundry VTT. Rolls use a **d20** with
 - `module/chat-damage.js` – the Roll Damage chat button and hit locations
 - `module/combat-actions.js` – attack, reload and Dual-Wield rules
 - `module/luck-jinx.js` – keeps the Luck/Jinx icon matching the number
+- `module/weapon-rules.js` – the special rules checked before a ranged attack
 - `module/damage-text.js` – turns `1d6 + Brawn` into something Foundry can roll
 - `module/sheets/` – the character and item sheet code
 - `module/data/` – what information each character / item stores

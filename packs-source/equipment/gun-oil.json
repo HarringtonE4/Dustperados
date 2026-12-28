@@ -1,0 +1,25 @@
+{
+  "_id": "5RGktxCWwVWhb2pn",
+  "_key": "!items!5RGktxCWwVWhb2pn",
+  "name": "Gun Oil",
+  "type": "equipment",
+  "system": {
+    "description": "<p>Special lubricant used to maintain and clean mechanical equipment in dusty conditions.</p>",
+    "value": 0.15,
+    "weight": 0.5,
+    "quantity": 1
+  },
+  "img": "systems/dustperados/icons/items/oil-can.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 1600000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.3.0"
+  }
+}

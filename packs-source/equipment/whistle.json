@@ -1,0 +1,25 @@
+{
+  "_id": "OtLjhWrQSBEaJEYX",
+  "_key": "!items!OtLjhWrQSBEaJEYX",
+  "name": "Whistle",
+  "type": "equipment",
+  "system": {
+    "description": "<p>A small wind instrument for signaling over long distances or calling for help.</p>",
+    "value": 0.15,
+    "weight": 0.1,
+    "quantity": 1
+  },
+  "img": "systems/dustperados/icons/items/whistle.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 4500000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.3.0"
+  }
+}

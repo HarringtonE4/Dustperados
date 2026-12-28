@@ -1,0 +1,25 @@
+{
+  "_id": "LEJQngJj308GtEOB",
+  "_key": "!items!LEJQngJj308GtEOB",
+  "name": "Pocket Watch",
+  "type": "equipment",
+  "system": {
+    "description": "<p>A portable timepiece carried in a vest pocket, essential for coordinating activities.</p>",
+    "value": 5,
+    "weight": 0.25,
+    "quantity": 1
+  },
+  "img": "systems/dustperados/icons/items/pocket-watch.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 3500000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.3.0"
+  }
+}

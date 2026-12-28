@@ -15,6 +15,10 @@
       "max": 0
     },
     "reload": 1,
+    "thrownJinx": true,
+    "meleeTarget": "none",
+    "maxRange": 0,
+    "spread": false,
     "melee": true,
     "ranged": true
   },
@@ -29,6 +33,6 @@
   "_stats": {
     "coreVersion": "14.368",
     "systemId": "dustperados",
-    "systemVersion": "0.2.1"
+    "systemVersion": "0.3.0"
   }
 }

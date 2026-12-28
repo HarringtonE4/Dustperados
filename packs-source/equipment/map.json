@@ -1,0 +1,25 @@
+{
+  "_id": "O62GsYHtXZTsNo9q",
+  "_key": "!items!O62GsYHtXZTsNo9q",
+  "name": "Map",
+  "type": "equipment",
+  "system": {
+    "description": "<p>Normally parchment with a specific area drawn out. Style and detail can vary wildly.</p>",
+    "value": 0.5,
+    "weight": 0.1,
+    "quantity": 1
+  },
+  "img": "systems/dustperados/icons/items/treasure-map.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 2800000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.3.0"
+  }
+}

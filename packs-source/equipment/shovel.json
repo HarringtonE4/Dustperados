@@ -1,0 +1,25 @@
+{
+  "_id": "9DhHodUpHr3rZtO1",
+  "_key": "!items!9DhHodUpHr3rZtO1",
+  "name": "Shovel",
+  "type": "equipment",
+  "system": {
+    "description": "<p>A digging tool essential for everything from graves to latrines to treasure hunting.</p>",
+    "value": 0.75,
+    "weight": 5,
+    "quantity": 1
+  },
+  "img": "systems/dustperados/icons/items/trench-spade.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 3900000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.3.0"
+  }
+}

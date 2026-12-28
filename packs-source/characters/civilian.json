@@ -90,7 +90,7 @@
       "name": "Matches",
       "type": "equipment",
       "system": {
-        "description": "<p>A small box of matches.</p>",
+        "description": "<p>Wooden sticks with chemical tips for easily starting fires in windy conditions.</p>",
         "value": 0.05,
         "weight": 0.1,
         "quantity": 10
@@ -106,7 +106,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.2.1",
+        "systemVersion": "0.3.0",
         "compendiumSource": "Compendium.dustperados.equipment.Item.E4QsesCv6bjYBZ4R"
       }
     },
@@ -132,7 +132,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.2.1",
+        "systemVersion": "0.3.0",
         "compendiumSource": "Compendium.dustperados.equipment.Item.eFqSA7zyxOb1Ru41"
       }
     }
@@ -147,6 +147,6 @@
   "_stats": {
     "coreVersion": "14.368",
     "systemId": "dustperados",
-    "systemVersion": "0.2.1"
+    "systemVersion": "0.3.0"
   }
 }

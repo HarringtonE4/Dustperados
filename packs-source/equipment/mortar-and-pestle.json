@@ -1,0 +1,25 @@
+{
+  "_id": "4KcWMOupbklzEDvB",
+  "_key": "!items!4KcWMOupbklzEDvB",
+  "name": "Mortar and Pestle",
+  "type": "equipment",
+  "system": {
+    "description": "<p>Stone tools for grinding herbs, medicines, or spices into powder.</p>",
+    "value": 1,
+    "weight": 3,
+    "quantity": 1
+  },
+  "img": "systems/dustperados/icons/items/pestle-mortar.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 3000000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.3.0"
+  }
+}
