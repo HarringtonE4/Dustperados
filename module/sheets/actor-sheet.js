@@ -210,6 +210,9 @@ export class DustperadosActorSheet extends foundry.appv1.sheets.ActorSheet {
             html.find('.luck-slider').trigger('focus');
         }
 
+        html.find('.editor-edit').on('click', this._showWritingArea.bind(this));
+        html.find('.save-description').on('click', this._onSaveDescription.bind(this));
+
         // Item Management Listeners
         html.find('.item-edit').on('click', this._onItemEdit.bind(this));
         html.find('.item-delete').on('click', this._onItemDelete.bind(this));
@@ -440,6 +443,23 @@ export class DustperadosActorSheet extends foundry.appv1.sheets.ActorSheet {
     async _onDualWield(event) {
         event.preventDefault();
         await dualWield(this.actor);
+    }
+
+    /**
+     * In a short window, scroll so the writing area and its Save button show.
+     */
+    _showWritingArea() {
+        const content = this.form.closest(".window-content");
+        const area = this.form.querySelector(".panels");
+        content.scrollTop += area.getBoundingClientRect().top - content.getBoundingClientRect().top - 10;
+    }
+
+    /**
+     * Save the description and close the writing tools.
+     */
+    async _onSaveDescription(event) {
+        event.preventDefault();
+        if (this.editors["system.description"]?.active) await this.saveEditor("system.description");
     }
 
     /**
