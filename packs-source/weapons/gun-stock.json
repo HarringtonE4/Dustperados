@@ -1,0 +1,34 @@
+{
+  "_id": "hGNBaGlMowCVWU9Q",
+  "_key": "!items!hGNBaGlMowCVWU9Q",
+  "name": "Gun Stock",
+  "type": "weapon",
+  "system": {
+    "description": "<p>Hitting someone with the wooden end of a long gun.</p>",
+    "notes": "",
+    "value": 0,
+    "damage": "1d4",
+    "range": "5",
+    "hands": "two",
+    "ammo": {
+      "value": 0,
+      "max": 0
+    },
+    "reload": 1,
+    "melee": true,
+    "ranged": false
+  },
+  "img": "systems/dustperados/icons/items/gun-stock.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 1300000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.2.1"
+  }
+}

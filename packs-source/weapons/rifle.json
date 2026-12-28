@@ -5,22 +5,23 @@
   "type": "weapon",
   "system": {
     "description": "<p>A lever-action rifle for long shots.</p>",
-    "value": 30,
-    "damage": "1d10",
-    "range": "150",
+    "notes": "1x Jinx if the target is in melee.",
+    "value": 16,
+    "damage": "1d8",
+    "range": "50",
     "hands": "two",
     "ammo": {
-      "value": 10,
-      "max": 10
+      "value": 8,
+      "max": 8
     },
-    "reload": 5,
+    "reload": 8,
     "melee": false,
     "ranged": true
   },
   "img": "systems/dustperados/icons/items/winchester-rifle.svg",
   "effects": [],
   "folder": null,
-  "sort": 500000,
+  "sort": 200000,
   "ownership": {
     "default": 0
   },
@@ -28,6 +29,6 @@
   "_stats": {
     "coreVersion": "14.368",
     "systemId": "dustperados",
-    "systemVersion": "0.2.0"
+    "systemVersion": "0.2.1"
   }
 }

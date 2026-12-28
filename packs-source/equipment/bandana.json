@@ -5,14 +5,14 @@
   "type": "equipment",
   "system": {
     "description": "<p>Keeps out the dust, and hides a face.</p>",
-    "value": 1,
+    "value": 0.1,
     "weight": 0.1,
     "quantity": 1
   },
   "img": "systems/dustperados/icons/items/bandana.svg",
   "effects": [],
   "folder": null,
-  "sort": 1500000,
+  "sort": 1400000,
   "ownership": {
     "default": 0
   },
@@ -20,6 +20,6 @@
   "_stats": {
     "coreVersion": "14.368",
     "systemId": "dustperados",
-    "systemVersion": "0.2.0"
+    "systemVersion": "0.2.1"
   }
 }

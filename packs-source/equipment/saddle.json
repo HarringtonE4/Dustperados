@@ -5,14 +5,14 @@
   "type": "equipment",
   "system": {
     "description": "<p>A sturdy riding saddle.</p>",
-    "value": 30,
+    "value": 20,
     "weight": 20,
     "quantity": 1
   },
   "img": "systems/dustperados/icons/items/saddle.svg",
   "effects": [],
   "folder": null,
-  "sort": 1300000,
+  "sort": 1200000,
   "ownership": {
     "default": 0
   },
@@ -20,6 +20,6 @@
   "_stats": {
     "coreVersion": "14.368",
     "systemId": "dustperados",
-    "systemVersion": "0.2.0"
+    "systemVersion": "0.2.1"
   }
 }

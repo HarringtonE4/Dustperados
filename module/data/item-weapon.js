@@ -5,8 +5,15 @@ export default class DustperadosWeapon extends foundry.abstract.TypeDataModel {
     const fields = foundry.data.fields;
     return {
       description: new fields.HTMLField({required: false, blank: true}),
-      value: new fields.NumberField({required: true, nullable: false, initial: 0, integer: true, min: 0}),
-      damage: new fields.StringField({required: true, initial: "1d6", blank: false}),
+
+      // A short reminder of special rules, shown on the chat card of every attack
+      notes: new fields.StringField({required: true, initial: "", blank: true}),
+
+      // Price in dollars. Cents are allowed (0.5 = 50 cents).
+      value: new fields.NumberField({required: true, nullable: false, initial: 0, min: 0}),
+
+      // Leave damage empty for a weapon that does none, such as a lasso
+      damage: new fields.StringField({required: true, initial: "1d6", blank: true}),
       range: new fields.StringField({required: true, initial: "30", blank: false}),
       hands: new fields.StringField({required: true, initial: "one", choices: ["one", "two"]}),
 

@@ -4,10 +4,11 @@
   "name": "Shotgun",
   "type": "weapon",
   "system": {
-    "description": "<p>A double-barreled shotgun.</p>",
-    "value": 20,
-    "damage": "2d6",
-    "range": "30",
+    "description": "<p>A double-barreled shotgun. </p>",
+    "notes": "-1d4 damage for every range band of distance. Damage is always split in half between limb and body (body takes more) due to pellet spread.",
+    "value": 12,
+    "damage": "4d4",
+    "range": "10",
     "hands": "two",
     "ammo": {
       "value": 2,
@@ -28,6 +29,6 @@
   "_stats": {
     "coreVersion": "14.368",
     "systemId": "dustperados",
-    "systemVersion": "0.2.0"
+    "systemVersion": "0.2.1"
   }
 }

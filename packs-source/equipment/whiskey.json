@@ -5,7 +5,7 @@
   "type": "equipment",
   "system": {
     "description": "<p>For courage, or for cleaning a wound.</p>",
-    "value": 2,
+    "value": 1,
     "weight": 1.5,
     "quantity": 1
   },
@@ -20,6 +20,6 @@
   "_stats": {
     "coreVersion": "14.368",
     "systemId": "dustperados",
-    "systemVersion": "0.2.0"
+    "systemVersion": "0.2.1"
   }
 }

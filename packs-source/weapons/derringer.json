@@ -1,26 +1,27 @@
 {
-  "_id": "gITV1Epiojx04Fxz",
-  "_key": "!items!gITV1Epiojx04Fxz",
-  "name": "Pocket Pistol",
+  "_id": "TjVFFkIQfwCsbraH",
+  "_key": "!items!TjVFFkIQfwCsbraH",
+  "name": "Derringer",
   "type": "weapon",
   "system": {
-    "description": "<p>Small enough to hide in a boot or a sleeve.</p>",
-    "value": 8,
+    "description": "<p>A tiny one-shot pistol that hides in a boot or a sleeve.</p>",
+    "notes": "Concealable.",
+    "value": 5,
     "damage": "1d6",
-    "range": "20",
+    "range": "5",
     "hands": "one",
     "ammo": {
-      "value": 2,
-      "max": 2
+      "value": 1,
+      "max": 1
     },
-    "reload": 2,
+    "reload": 1,
     "melee": false,
     "ranged": true
   },
   "img": "systems/dustperados/icons/items/revolver.svg",
   "effects": [],
   "folder": null,
-  "sort": 200000,
+  "sort": 300000,
   "ownership": {
     "default": 0
   },
@@ -28,6 +29,6 @@
   "_stats": {
     "coreVersion": "14.368",
     "systemId": "dustperados",
-    "systemVersion": "0.2.0"
+    "systemVersion": "0.2.1"
   }
 }

@@ -5,14 +5,14 @@
   "type": "equipment",
   "system": {
     "description": "<p>The mark of the law.</p>",
-    "value": 0,
+    "value": 1,
     "weight": 0.1,
     "quantity": 1
   },
   "img": "systems/dustperados/icons/items/police-badge.svg",
   "effects": [],
   "folder": null,
-  "sort": 1600000,
+  "sort": 1500000,
   "ownership": {
     "default": 0
   },
@@ -20,6 +20,6 @@
   "_stats": {
     "coreVersion": "14.368",
     "systemId": "dustperados",
-    "systemVersion": "0.2.0"
+    "systemVersion": "0.2.1"
   }
 }

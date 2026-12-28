@@ -368,13 +368,18 @@ async function rollAttack(actor, item, mode, { extraJinx = 0, heading = "" } = {
     // --- Roll Damage button (handled in chat-damage.js) ------------
     let damageButton = "";
     if (damageType !== "miss") {
-        const weaponDamage = escape(tidyDamage(item ? item.system.damage || "1d6" : FIST.damage));
+        const weaponDamage = escape(tidyDamage(item ? item.system.damage : FIST.damage));
         const hitLocDie = getHitLocationDie(damageType);
 
         let damageModText = "";
         if (damageType === "graze") damageModText = " (halved, round up)";
         else if (damageType === "hit") damageModText = " (normal)";
         else if (damageType === "crit") damageModText = " (doubled)";
+
+        const locationText = `📍 Hit Location: d${hitLocDie}`;
+        const buttonText = weaponDamage.trim()
+            ? `🎲 Roll Damage: ${weaponDamage}${damageModText} + ${locationText}`
+            : `Roll ${locationText}`; // no damage, such as a lasso
 
         damageButton = `
             <button type="button" class="roll-damage-btn"
@@ -383,7 +388,7 @@ async function rollAttack(actor, item, mode, { extraJinx = 0, heading = "" } = {
                     data-attack-mode="${mode}"
                     data-damage-type="${damageType}"
                     data-weapon-damage="${weaponDamage}">
-                🎲 Roll Damage: ${weaponDamage}${damageModText} + 📍 Hit Location: d${hitLocDie}
+                ${buttonText}
             </button>
         `;
     }
@@ -398,6 +403,9 @@ async function rollAttack(actor, item, mode, { extraJinx = 0, heading = "" } = {
 
     // Say how it was used if the weapon can do both
     const modeText = item && getAttackModes(item).length > 1 ? (mode === "melee" ? " (up close)" : " (thrown)") : "";
+    const notesHtml = item?.system.notes
+        ? `<div class="weapon-notes"><small><strong>Note:</strong> ${escape(item.system.notes)}</small></div>`
+        : "";
     const titleExtra = heading ? ` — ${heading}` : "";
     const html = `
         <div class="dustperados-attack-roll">
@@ -408,6 +416,7 @@ async function rollAttack(actor, item, mode, { extraJinx = 0, heading = "" } = {
                 <small>Graze: ${graze} | Hit: ${hit} | Crit: ${crit}</small>
             </div>
             ${ammoHtml}
+            ${notesHtml}
             ${damageButton}
         </div>
     `;

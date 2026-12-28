@@ -5,14 +5,14 @@
   "type": "equipment",
   "system": {
     "description": "<p>A small box of matches.</p>",
-    "value": 1,
+    "value": 0.05,
     "weight": 0.1,
     "quantity": 20
   },
   "img": "systems/dustperados/icons/items/matchbox.svg",
   "effects": [],
   "folder": null,
-  "sort": 1000000,
+  "sort": 900000,
   "ownership": {
     "default": 0
   },
@@ -20,6 +20,6 @@
   "_stats": {
     "coreVersion": "14.368",
     "systemId": "dustperados",
-    "systemVersion": "0.2.0"
+    "systemVersion": "0.2.1"
   }
 }

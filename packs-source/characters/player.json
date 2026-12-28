@@ -65,7 +65,7 @@
     },
     "equipped": {
       "leftHand": "",
-      "rightHand": "G3CDAA5xMbPPEatc"
+      "rightHand": "ELEjuFcHYBH35VyB"
     },
     "dominantHand": "right"
   },
@@ -85,15 +85,16 @@
   },
   "items": [
     {
-      "_id": "G3CDAA5xMbPPEatc",
-      "_key": "!actors.items!9pz02YYzvucMZbS9.G3CDAA5xMbPPEatc",
-      "name": "Revolver",
+      "_id": "ELEjuFcHYBH35VyB",
+      "_key": "!actors.items!9pz02YYzvucMZbS9.ELEjuFcHYBH35VyB",
+      "name": "Pistol",
       "type": "weapon",
       "system": {
-        "description": "<p>A six-shooter. The most common gun in the West.</p>",
-        "value": 15,
-        "damage": "1d8",
-        "range": "50",
+        "description": "<p>A six-shot revolver.</p>",
+        "notes": "",
+        "value": 14,
+        "damage": "1d6",
+        "range": "25",
         "hands": "one",
         "ammo": {
           "value": 6,
@@ -114,8 +115,8 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.2.0",
-        "compendiumSource": "Compendium.dustperados.weapons.Item.SxHF3ynP73wITxmg"
+        "systemVersion": "0.2.1",
+        "compendiumSource": "Compendium.dustperados.weapons.Item.KmCjfD6xWIOcoOU6"
       }
     },
     {
@@ -125,15 +126,16 @@
       "type": "weapon",
       "system": {
         "description": "<p>A lever-action rifle for long shots.</p>",
-        "value": 30,
-        "damage": "1d10",
-        "range": "150",
+        "notes": "1x Jinx if the target is in melee.",
+        "value": 16,
+        "damage": "1d8",
+        "range": "50",
         "hands": "two",
         "ammo": {
-          "value": 10,
-          "max": 10
+          "value": 8,
+          "max": 8
         },
-        "reload": 5,
+        "reload": 8,
         "melee": false,
         "ranged": true
       },
@@ -148,20 +150,21 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.2.0",
+        "systemVersion": "0.2.1",
         "compendiumSource": "Compendium.dustperados.weapons.Item.kW0qkuUWo78S6EES"
       }
     },
     {
-      "_id": "ELrAaURBTqVgLva4",
-      "_key": "!actors.items!9pz02YYzvucMZbS9.ELrAaURBTqVgLva4",
-      "name": "Bowie Knife",
+      "_id": "lgoVq84qS6Jfq2a5",
+      "_key": "!actors.items!9pz02YYzvucMZbS9.lgoVq84qS6Jfq2a5",
+      "name": "Knife",
       "type": "weapon",
       "system": {
         "description": "<p>Stab with it or throw it.</p>",
-        "value": 2,
-        "damage": "1d4 + Brawn",
-        "range": "20",
+        "notes": "Concealable. 1x Jinx to thrown attacks.",
+        "value": 1,
+        "damage": "1d6",
+        "range": "10",
         "hands": "one",
         "ammo": {
           "value": 0,
@@ -182,8 +185,8 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.2.0",
-        "compendiumSource": "Compendium.dustperados.weapons.Item.nF1892eVUcLqisK9"
+        "systemVersion": "0.2.1",
+        "compendiumSource": "Compendium.dustperados.weapons.Item.dOmN45ZOZsZsW1Fu"
       }
     },
     {
@@ -193,7 +196,7 @@
       "type": "equipment",
       "system": {
         "description": "<p>Clean cloth for patching up wounds.</p>",
-        "value": 1,
+        "value": 0.1,
         "weight": 0.5,
         "quantity": 3
       },
@@ -208,7 +211,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.2.0",
+        "systemVersion": "0.2.1",
         "compendiumSource": "Compendium.dustperados.equipment.Item.vfMVw2Otk5wHNMwt"
       }
     },
@@ -219,7 +222,7 @@
       "type": "equipment",
       "system": {
         "description": "<p>Holds a day's water.</p>",
-        "value": 1,
+        "value": 0.5,
         "weight": 2,
         "quantity": 1
       },
@@ -234,7 +237,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.2.0",
+        "systemVersion": "0.2.1",
         "compendiumSource": "Compendium.dustperados.equipment.Item.s4NoDkRvGyNVyVsr"
       }
     },
@@ -245,7 +248,7 @@
       "type": "equipment",
       "system": {
         "description": "<p>Fifty feet of strong rope.</p>",
-        "value": 2,
+        "value": 0.75,
         "weight": 5,
         "quantity": 1
       },
@@ -260,7 +263,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.2.0",
+        "systemVersion": "0.2.1",
         "compendiumSource": "Compendium.dustperados.equipment.Item.PzbJmF8YP1kbhZdk"
       }
     },
@@ -271,7 +274,7 @@
       "type": "equipment",
       "system": {
         "description": "<p>Keeps the sun off.</p>",
-        "value": 5,
+        "value": 3,
         "weight": 0.5,
         "quantity": 1
       },
@@ -286,7 +289,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.2.0",
+        "systemVersion": "0.2.1",
         "compendiumSource": "Compendium.dustperados.equipment.Item.eFqSA7zyxOb1Ru41"
       }
     }
@@ -301,6 +304,6 @@
   "_stats": {
     "coreVersion": "14.368",
     "systemId": "dustperados",
-    "systemVersion": "0.2.0"
+    "systemVersion": "0.2.1"
   }
 }

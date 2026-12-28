@@ -1,13 +1,14 @@
 {
-  "_id": "SxHF3ynP73wITxmg",
-  "_key": "!items!SxHF3ynP73wITxmg",
-  "name": "Revolver",
+  "_id": "KmCjfD6xWIOcoOU6",
+  "_key": "!items!KmCjfD6xWIOcoOU6",
+  "name": "Pistol",
   "type": "weapon",
   "system": {
-    "description": "<p>A six-shooter. The most common gun in the West.</p>",
-    "value": 15,
-    "damage": "1d8",
-    "range": "50",
+    "description": "<p>A six-shot revolver.</p>",
+    "notes": "",
+    "value": 14,
+    "damage": "1d6",
+    "range": "25",
     "hands": "one",
     "ammo": {
       "value": 6,
@@ -28,6 +29,6 @@
   "_stats": {
     "coreVersion": "14.368",
     "systemId": "dustperados",
-    "systemVersion": "0.2.0"
+    "systemVersion": "0.2.1"
   }
 }

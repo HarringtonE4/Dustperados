@@ -5,7 +5,7 @@
   "type": "equipment",
   "system": {
     "description": "<p>A leather holster and belt.</p>",
-    "value": 3,
+    "value": 1.5,
     "weight": 1,
     "quantity": 1
   },
@@ -20,6 +20,6 @@
   "_stats": {
     "coreVersion": "14.368",
     "systemId": "dustperados",
-    "systemVersion": "0.2.0"
+    "systemVersion": "0.2.1"
   }
 }

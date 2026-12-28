@@ -1,13 +1,14 @@
 {
-  "_id": "nF1892eVUcLqisK9",
-  "_key": "!items!nF1892eVUcLqisK9",
-  "name": "Bowie Knife",
+  "_id": "dOmN45ZOZsZsW1Fu",
+  "_key": "!items!dOmN45ZOZsZsW1Fu",
+  "name": "Knife",
   "type": "weapon",
   "system": {
     "description": "<p>Stab with it or throw it.</p>",
-    "value": 2,
-    "damage": "1d4 + Brawn",
-    "range": "20",
+    "notes": "Concealable. 1x Jinx to thrown attacks.",
+    "value": 1,
+    "damage": "1d6",
+    "range": "10",
     "hands": "one",
     "ammo": {
       "value": 0,
@@ -28,6 +29,6 @@
   "_stats": {
     "coreVersion": "14.368",
     "systemId": "dustperados",
-    "systemVersion": "0.2.0"
+    "systemVersion": "0.2.1"
   }
 }

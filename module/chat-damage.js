@@ -139,9 +139,11 @@ async function rollDamage({ name, actor, mode, damageType, weaponDamage }) {
     // Dice So Nice shows all the dice together.
     // "rollData" lets a Damage box use the character's numbers (1d6 + Brawn).
     const rollData = actor?.getRollData() ?? {};
+    // A weapon with an empty Damage box (a lasso) only rolls where it hits.
+    const hasDamage = !!weaponDamage?.trim();
     let combinedRoll;
     try {
-        combinedRoll = await new Roll(`${damageToFormula(weaponDamage)} + ${locationDie}`, rollData).evaluate();
+        combinedRoll = await new Roll(hasDamage ? `${damageToFormula(weaponDamage)} + ${locationDie}` : locationDie, rollData).evaluate();
     } catch (err) {
         console.error("Dustperados | Bad damage formula:", weaponDamage, err);
         return ui.notifications.error(`"${weaponDamage}" is not a valid damage roll. Check the weapon's Damage field.`);
@@ -222,10 +224,7 @@ async function rollDamage({ name, actor, mode, damageType, weaponDamage }) {
         return ui.notifications.warn("Unknown damage type on this button.");
     }
 
-    const content = `
-        <div class="dustperados-damage-roll">
-            <h3>${escape(name)} - Damage &amp; Hit Location${targetText}</h3>
-
+    const damageHtml = hasDamage ? `
             <div class="damage-calculation">
                 <div><strong>Base Roll:</strong> ${escape(describeDamage(weaponDamage, actor))} = ${baseDamage}${diceText}</div>
                 <div><strong>Modifier:</strong> ${modifierText}</div>
@@ -234,7 +233,12 @@ async function rollDamage({ name, actor, mode, damageType, weaponDamage }) {
             <div class="final-damage">
                 <strong>💥 Final Damage: ${finalDamage}</strong>
             </div>
+    ` : "";
 
+    const content = `
+        <div class="dustperados-damage-roll">
+            <h3>${escape(name)} - ${hasDamage ? "Damage &amp; " : ""}Hit Location${targetText}</h3>
+            ${damageHtml}
             <div class="hit-location-result">
                 <div class="hit-location-die-info">
                     <small>Hit Location: ${locationDie} → rolled ${hitLocResult}</small>

@@ -8,6 +8,6 @@ reuse as long as the makers are credited. Keep this file with the pictures.
 
 Changes made: a colored background was added and the picture color was changed.
 
-Pictures used: bandage-roll, bandana, bandit, bowie-knife, brandy-bottle, bullets, cowboy-holster, dynamite, farmer, hatchet, lasso, matchbox, medical-pack, old-lantern, pocket-bow, poker-hand, police-badge, revolver, rope-coil, saddle, sawed-off-shotgun, spyglass, war-pick, water-flask, western-hat, winchester-rifle, wood-club.
+Pictures used: bandage-roll, bandana, bandit, bowie-knife, brandy-bottle, bullets, cowboy-holster, farmer, gun-stock, lasso, matchbox, medical-pack, old-lantern, pocket-bow, poker-hand, police-badge, revolver, rope-coil, saddle, sawed-off-shotgun, sparkling-sabre, spyglass, stone-spear, tomahawk, water-flask, western-hat, whip, winchester-rifle, wood-club.
 
 The cover, Luck and Jinx pictures were made for Dustperados.

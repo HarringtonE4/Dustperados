@@ -1,0 +1,34 @@
+{
+  "_id": "ZLb3Y60F3VtQ6slS",
+  "_key": "!items!ZLb3Y60F3VtQ6slS",
+  "name": "Lasso",
+  "type": "weapon",
+  "system": {
+    "description": "<p>For catching cattle, horses or outlaws. Does no damage.</p>",
+    "notes": "Max range 20. Cannot be used against targets in melee.",
+    "value": 1.5,
+    "damage": "",
+    "range": "10",
+    "hands": "one",
+    "ammo": {
+      "value": 0,
+      "max": 0
+    },
+    "reload": 1,
+    "melee": false,
+    "ranged": true
+  },
+  "img": "systems/dustperados/icons/items/lasso.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 700000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.2.1"
+  }
+}

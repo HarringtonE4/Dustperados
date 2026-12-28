@@ -26,6 +26,8 @@ A Western-themed game system for Foundry VTT. Rolls use a **d20** with
   how you are attacking. Melee never uses ammo.
 - **Fists:** with no weapon in either hand, a Fist Attack button appears (1 + Brawn damage, melee).
 - **Damage box:** can use ability names, such as `1d6 + Brawn`.
+- **Special Rules:** a short note on a weapon that shows in chat with every attack. It is a reminder only.
+- **No damage:** leave the Damage box empty (a lasso) to roll only where it hits.
 - **Reload:** the reload button next to a weapon restores shots and
   announces in chat that the player used an action.
 - **Cover:** target an enemy before clicking **Roll Damage**. If the body part roll lands on a

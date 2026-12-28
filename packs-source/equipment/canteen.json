@@ -5,7 +5,7 @@
   "type": "equipment",
   "system": {
     "description": "<p>Holds a day's water.</p>",
-    "value": 1,
+    "value": 0.5,
     "weight": 2,
     "quantity": 1
   },
@@ -20,6 +20,6 @@
   "_stats": {
     "coreVersion": "14.368",
     "systemId": "dustperados",
-    "systemVersion": "0.2.0"
+    "systemVersion": "0.2.1"
   }
 }

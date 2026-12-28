@@ -1,12 +1,13 @@
 {
-  "_id": "5DIh5BJfBtovL6XL",
-  "_key": "!items!5DIh5BJfBtovL6XL",
-  "name": "Hatchet",
+  "_id": "DcZSJEFqFjzxDUsN",
+  "_key": "!items!DcZSJEFqFjzxDUsN",
+  "name": "Spear",
   "type": "weapon",
   "system": {
-    "description": "<p>Swing it or throw it.</p>",
-    "value": 3,
-    "damage": "1d6 + Brawn",
+    "description": "<p>Thrust with it or throw it.</p>",
+    "notes": "",
+    "value": 2,
+    "damage": "1d8",
     "range": "20",
     "hands": "one",
     "ammo": {
@@ -17,10 +18,10 @@
     "melee": true,
     "ranged": true
   },
-  "img": "systems/dustperados/icons/items/hatchet.svg",
+  "img": "systems/dustperados/icons/items/stone-spear.svg",
   "effects": [],
   "folder": null,
-  "sort": 900000,
+  "sort": 1100000,
   "ownership": {
     "default": 0
   },
@@ -28,6 +29,6 @@
   "_stats": {
     "coreVersion": "14.368",
     "systemId": "dustperados",
-    "systemVersion": "0.2.0"
+    "systemVersion": "0.2.1"
   }
 }

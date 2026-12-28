@@ -56,7 +56,7 @@
     "Item": {
       "NamePlaceholder": "Item Name",
       "Properties": "Properties",
-      "Value": "Value",
+      "Value": "Cost ($)",
       "Items": "Items",
       "Edit": "Edit Item",
       "Delete": "Delete Item",
@@ -72,7 +72,9 @@
         "ReloadAmount": "Reload Amount",
         "AttackType": "Attack Type",
         "Melee": "Melee",
-        "Ranged": "Ranged"
+        "Ranged": "Ranged",
+        "Notes": "Special Rules",
+        "NotesHint": "Shown in chat with every attack"
       },
       "Equipment": {
         "Weight": "Weight",

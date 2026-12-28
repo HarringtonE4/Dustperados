@@ -1,13 +1,14 @@
 {
-  "_id": "urY939sz1yyVmvsc",
-  "_key": "!items!urY939sz1yyVmvsc",
-  "name": "Club",
+  "_id": "ztuUhXl7HZ9GvlBa",
+  "_key": "!items!ztuUhXl7HZ9GvlBa",
+  "name": "Tomahawk",
   "type": "weapon",
   "system": {
-    "description": "<p>Anything heavy enough to swing.</p>",
+    "description": "<p>Swing it or throw it.</p>",
+    "notes": "1x Jinx to thrown attacks.",
     "value": 1,
-    "damage": "1d6 + Brawn",
-    "range": "5",
+    "damage": "1d10",
+    "range": "10",
     "hands": "one",
     "ammo": {
       "value": 0,
@@ -15,9 +16,9 @@
     },
     "reload": 1,
     "melee": true,
-    "ranged": false
+    "ranged": true
   },
-  "img": "systems/dustperados/icons/items/wood-club.svg",
+  "img": "systems/dustperados/icons/items/tomahawk.svg",
   "effects": [],
   "folder": null,
   "sort": 1000000,
@@ -28,6 +29,6 @@
   "_stats": {
     "coreVersion": "14.368",
     "systemId": "dustperados",
-    "systemVersion": "0.2.0"
+    "systemVersion": "0.2.1"
   }
 }

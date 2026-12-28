@@ -5,7 +5,7 @@
   "type": "equipment",
   "system": {
     "description": "<p>Fifty feet of strong rope.</p>",
-    "value": 2,
+    "value": 0.75,
     "weight": 5,
     "quantity": 1
   },
@@ -20,6 +20,6 @@
   "_stats": {
     "coreVersion": "14.368",
     "systemId": "dustperados",
-    "systemVersion": "0.2.0"
+    "systemVersion": "0.2.1"
   }
 }

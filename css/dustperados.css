@@ -1165,3 +1165,16 @@
 .dustperados.sheet.item .stat-item input[name="system.damage"] {
     width: 120px;
 }
+
+/* Chat: a weapon's special rules */
+.dustperados-attack-roll .weapon-notes {
+    margin-top: 6px;
+    padding: 4px 6px;
+    background: rgba(201, 185, 155, 0.3);
+    border-radius: 4px;
+}
+
+/* Let the Special Rules box use the full width */
+.dustperados.sheet.item input[name="system.notes"] {
+    width: 100%;
+}

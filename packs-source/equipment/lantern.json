@@ -5,14 +5,14 @@
   "type": "equipment",
   "system": {
     "description": "<p>Lights up a dark mine or a night camp.</p>",
-    "value": 3,
+    "value": 0.75,
     "weight": 2,
     "quantity": 1
   },
   "img": "systems/dustperados/icons/items/old-lantern.svg",
   "effects": [],
   "folder": null,
-  "sort": 900000,
+  "sort": 800000,
   "ownership": {
     "default": 0
   },
@@ -20,6 +20,6 @@
   "_stats": {
     "coreVersion": "14.368",
     "systemId": "dustperados",
-    "systemVersion": "0.2.0"
+    "systemVersion": "0.2.1"
   }
 }

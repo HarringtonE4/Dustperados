@@ -5,7 +5,7 @@
   "type": "equipment",
   "system": {
     "description": "<p>Tools and medicine for treating the wounded.</p>",
-    "value": 20,
+    "value": 10,
     "weight": 5,
     "quantity": 1
   },
@@ -20,6 +20,6 @@
   "_stats": {
     "coreVersion": "14.368",
     "systemId": "dustperados",
-    "systemVersion": "0.2.0"
+    "systemVersion": "0.2.1"
   }
 }
