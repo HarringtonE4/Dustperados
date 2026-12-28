@@ -178,14 +178,40 @@
     position: relative;
 }
 
-.leather-sheet select.sex-select {
+.leather-sheet .sex-line {
     position: absolute;
     left: 50%;
     bottom: -16px;
     z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: 23px;
+    transform: translateX(-50%);
+}
+
+.leather-sheet select.sex-select {
     height: 23px;
     line-height: 23px;
-    transform: translateX(-50%);
+}
+
+/* A choice that can't be changed any more */
+.leather-sheet .locked-choice {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.leather-sheet .unlock-character {
+    font-size: 13px;
+    line-height: 1;
+    opacity: 0.7;
+}
+
+.leather-sheet .unlock-character:hover {
+    color: #f2cd7d;
+    opacity: 1;
 }
 
 /* Glow until chosen, while the character is being made */

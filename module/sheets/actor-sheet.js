@@ -2,7 +2,7 @@
 
 import { getSlotKeys, canDualWield, getRangeText, attack, fistAttack, stockStrike, reload, recover, dualWield } from "../combat-actions.js";
 import { getHealthChanges, setHealthFromStats } from "../health.js";
-import { canSwapAbilities, finishCharacter, needsAbilities, rollAbilities, swapAbilities } from "../roll-abilities.js";
+import { canSwapAbilities, finishCharacter, isFinished, needsAbilities, rollAbilities, swapAbilities, unlockCharacter } from "../roll-abilities.js";
 import { tidyDamage } from "../damage-text.js";
 
 /** The sheet's design size. It is made bigger or smaller to fit the window. */
@@ -63,6 +63,16 @@ export class DustperadosActorSheet extends foundry.appv1.sheets.ActorSheet {
     getData() {
         const context = super.getData();
         context.system = this.actor.system;
+
+        // Once the character is finished, these choices are plain words. An older
+        // character that never chose can still choose once.
+        const { sex, dominantHand } = context.system;
+        const finished = isFinished(this.actor);
+        context.lockedSex = finished && sex
+            ? game.i18n.localize(sex === "male" ? "DUSTPERADOS.Actor.Male" : "DUSTPERADOS.Actor.Female") : "";
+        context.lockedHand = finished && dominantHand
+            ? game.i18n.localize(dominantHand === "left" ? "DUSTPERADOS.Equipped.LeftHanded" : "DUSTPERADOS.Equipped.RightHanded") : "";
+        context.canUnlock = finished && this.options.editable && game.user.isGM;
 
         context.abilityCards = ABILITY_CARDS.map(card => ({
             ...card,
@@ -214,6 +224,7 @@ export class DustperadosActorSheet extends foundry.appv1.sheets.ActorSheet {
         html.find('.set-health').on('click', () => setHealthFromStats(this.actor));
         html.find('.roll-abilities').on('click', () => rollAbilities(this.actor));
         html.find('.finish-character').on('click', () => finishCharacter(this.actor));
+        html.find('.unlock-character').on('click', () => unlockCharacter(this.actor));
         html.find('.ability-card--movable').on('pointerdown', this._onCardPress.bind(this));
         html.find('.ability-card--movable').on('dragstart', event => event.preventDefault());
         html.find('.name-input').on('input', this._fitName.bind(this));

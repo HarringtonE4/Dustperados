@@ -115,6 +115,29 @@ export function getMissingChoices(actor) {
     return missing;
 }
 
+/**
+ * A character is finished once it has stats and nobody is still making it.
+ * Older characters, made before there was a Finish Character button, count too.
+ */
+export function isFinished(actor) {
+    return !canSwapAbilities(actor) && !needsAbilities(actor);
+}
+
+/**
+ * Lets the GM reopen a finished character, to fix a wrong choice. The cards,
+ * Male/Female and handedness can change until Finish Character is clicked again.
+ */
+export async function unlockCharacter(actor) {
+    if (!game.user.isGM || !isFinished(actor)) return;
+    const confirmed = await foundry.applications.api.DialogV2.confirm({
+        window: { title: "Unlock Character" },
+        content: "<p>Unlock this character? The stat cards, Male or Female, and the main hand can be changed until Finish Character is clicked again.</p>",
+        rejectClose: false,
+        modal: true
+    });
+    if (confirmed) await actor.update({ "system.creating": true });
+}
+
 /** Checks that everything is chosen, asks first, then ends character creation. */
 export async function finishCharacter(actor) {
     const missing = getMissingChoices(actor);
@@ -124,7 +147,7 @@ export async function finishCharacter(actor) {
 
     const confirmed = await foundry.applications.api.DialogV2.confirm({
         window: { title: "Finish Character" },
-        content: "<p>Are the stats where you want them? You can't swap the cards after this.</p>",
+        content: "<p>Is everything the way you want it? You can't swap the cards, or change Male/Female or the main hand, after this.</p>",
         rejectClose: false,
         modal: true
     });

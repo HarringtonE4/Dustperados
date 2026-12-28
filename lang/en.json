@@ -45,6 +45,7 @@
       "ChooseSex": "Male / Female",
       "Male": "Male",
       "Female": "Female",
+      "Unlock": "Unlock this character to change its choices (GM only)",
       "SwapHint": "Drag one card onto another to swap them",
       "FinishCharacter": "Finish Character",
       "NewAbilities": "New character stats"

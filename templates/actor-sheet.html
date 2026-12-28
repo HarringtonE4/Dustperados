@@ -8,11 +8,21 @@
             <input class="name-input" name="name" type="text" value="{{actor.name}}" placeholder="{{localize 'DUSTPERADOS.Actor.NamePlaceholder'}}" />
         </div>
         <img class="name-flower name-flower--right" src="systems/dustperados/icons/sheet/flower.svg" alt="" />
-        <select class="sex-select {{#unless actor.system.sex}}not-chosen{{/unless}}" name="system.sex" data-dtype="String">
-            <option value="" {{#unless actor.system.sex}}selected{{/unless}}>{{localize "DUSTPERADOS.Actor.ChooseSex"}}</option>
-            <option value="male" {{#if (eq actor.system.sex "male")}}selected{{/if}}>{{localize "DUSTPERADOS.Actor.Male"}}</option>
-            <option value="female" {{#if (eq actor.system.sex "female")}}selected{{/if}}>{{localize "DUSTPERADOS.Actor.Female"}}</option>
-        </select>
+        <div class="sex-line">
+            {{#if lockedSex}}
+            <span class="locked-choice">{{lockedSex}}</span>
+            {{else}}
+            <select class="sex-select {{#unless actor.system.sex}}not-chosen{{/unless}}" name="system.sex" data-dtype="String">
+                <option value="" {{#unless actor.system.sex}}selected{{/unless}}>{{localize "DUSTPERADOS.Actor.ChooseSex"}}</option>
+                <option value="male" {{#if (eq actor.system.sex "male")}}selected{{/if}}>{{localize "DUSTPERADOS.Actor.Male"}}</option>
+                <option value="female" {{#if (eq actor.system.sex "female")}}selected{{/if}}>{{localize "DUSTPERADOS.Actor.Female"}}</option>
+            </select>
+            {{/if}}
+            {{!-- Only the GM can reopen a finished character --}}
+            {{#if canUnlock}}
+            <a class="unlock-character" title="{{localize 'DUSTPERADOS.Actor.Unlock'}}"><i class="fas fa-lock"></i></a>
+            {{/if}}
+        </div>
     </header>
 
     {{!-- Abilities as playing cards, one of each suit and a joker. Movement is the boot. --}}
@@ -79,11 +89,15 @@
         <section class="panel weapons-panel">
             <div class="panel-heading">
                 <h2>{{localize "DUSTPERADOS.Equipped.Weapons"}}</h2>
+                {{#if lockedHand}}
+                <span class="locked-choice" title="{{localize 'DUSTPERADOS.Equipped.Handedness'}}">{{lockedHand}}</span>
+                {{else}}
                 <select class="{{#unless actor.system.dominantHand}}not-chosen{{/unless}} {{#if canSwapAbilities}}is-new{{/if}}" name="system.dominantHand" data-dtype="String" title="{{localize 'DUSTPERADOS.Equipped.Handedness'}}">
                     {{#unless actor.system.dominantHand}}<option value="" selected>{{localize "DUSTPERADOS.Equipped.ChooseHand"}}</option>{{/unless}}
                     <option value="right" {{#if (eq actor.system.dominantHand "right")}}selected{{/if}}>{{localize "DUSTPERADOS.Equipped.RightHanded"}}</option>
                     <option value="left" {{#if (eq actor.system.dominantHand "left")}}selected{{/if}}>{{localize "DUSTPERADOS.Equipped.LeftHanded"}}</option>
                 </select>
+                {{/if}}
             </div>
 
             {{#each equippedSlots as |slot|}}
