@@ -1,8 +1,9 @@
 // Dustperados/module/weapon-rules.js
 //
-// The special rules a weapon can have (the "Special Rules" part of the weapon
-// window). prepareShot runs before every ranged attack. It asks any questions
-// it needs to, and says whether the attack can go ahead.
+// The rules about distance, and the special rules a weapon can have (the
+// "Special Rules" part of the weapon window). prepareShot runs before every
+// ranged attack. It asks any questions it needs to, and says whether the attack
+// can go ahead.
 
 import { countDamageDice } from "./damage-text.js";
 
@@ -78,10 +79,12 @@ function countRangeBands(distance, bandSize) {
 }
 
 /**
- * Works out a weapon's special rules before a ranged or thrown attack.
+ * Works out the distance and a weapon's special rules before a ranged or thrown
+ * attack. Every ranged attack gets 1 jinx for each range band past the weapon's
+ * range, so a range of 25 means +1 jinx from 26 to 50 yards, +2 from 51 to 75.
  *
  * @returns {Promise<object|null>} null if the attack is refused or cancelled, otherwise:
- *   jinxNotes   reasons for extra jinx, one jinx each
+ *   jinxNotes   the extra jinx: a list of { reason, amount }
  *   rangeBands  how many damage dice are lost to distance (shotgun)
  *   targetUuid  the target, if one was needed
  */
@@ -92,10 +95,7 @@ export async function prepareShot(actor, item, mode) {
     const { thrownJinx, meleeTarget, maxRange, spread, melee } = item.system;
 
     // Thrown weapons: a ranged attack with something that is also a melee weapon
-    if (thrownJinx && melee) shot.jinxNotes.push("Thrown");
-
-    // Only the rules below care about who is being attacked
-    if (meleeTarget === "none" && !maxRange && !spread) return shot;
+    if (thrownJinx && melee) shot.jinxNotes.push({ reason: "Thrown", amount: 1 });
 
     const targets = Array.from(game.user.targets);
     let target = targets[0] ?? null;
@@ -120,13 +120,18 @@ export async function prepareShot(actor, item, mode) {
             ui.notifications.warn(`${item.name} can't be used against a target in melee (within ${MELEE_DISTANCE} yard).`);
             return null;
         }
-        shot.jinxNotes.push("Target in melee");
+        shot.jinxNotes.push({ reason: "Target in melee", amount: 1 });
         ui.notifications.info(`${item.name}: +1 Jinx, because the target is in melee (within ${MELEE_DISTANCE} yard).`);
     }
 
+    // --- Past the weapon's range ---
+    // With no target on the map there is nothing to measure, so roll normally
+    const range = parseFloat(item.system.range) || 0;
+    let bandsPastRange = distance !== null && range > 0 ? countRangeBands(distance, range) : 0;
+
     // --- Damage drops with distance (Shotgun) ---
     if (spread) {
-        const bandSize = parseInt(item.system.range) || 10;
+        const bandSize = range || 10;
         const dice = countDamageDice(item.system.damage);
         const bands = distance !== null
             ? countRangeBands(distance, bandSize)
@@ -140,6 +145,12 @@ export async function prepareShot(actor, item, mode) {
             return null;
         }
         shot.rangeBands = bands;
+        bandsPastRange = bands;
+    }
+
+    if (bandsPastRange > 0) {
+        const bandText = `${bandsPastRange} range band${bandsPastRange > 1 ? "s" : ""}`;
+        shot.jinxNotes.push({ reason: `Past range (${bandText})`, amount: bandsPastRange });
     }
 
     return shot;

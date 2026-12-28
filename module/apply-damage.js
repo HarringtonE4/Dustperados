@@ -15,7 +15,7 @@
 // The rules it follows:
 // - Damage to an arm or leg that is already destroyed (at 0) goes to the body.
 // - Damage to a part the creature doesn't have (a maximum of 0) goes to the body.
-// - When the body reaches 0, the target is Dying.
+// - When the head or body reaches 0, the target is Dying.
 
 import { chooseTarget } from "./weapon-rules.js";
 
@@ -28,6 +28,9 @@ const BODY_PARTS = {
     leftLeg: "Left Leg",
     rightLeg: "Right Leg"
 };
+
+/** The target is Dying when one of these reaches 0. */
+const VITAL_PARTS = ["head", "body"];
 
 const LIMBS = ["leftArm", "rightArm", "leftLeg", "rightLeg"];
 
@@ -218,14 +221,15 @@ async function changeDamage(message, targetUuid, undo) {
         }
         await actor.update(updates);
 
-        // A destroyed body means Dying. Undo takes that away again, but only if
-        // this damage caused it and the body is back above 0.
+        // A destroyed head or body means Dying. Undo takes that away again, but only
+        // if this damage caused it and both are back above 0.
+        const isDestroyed = part => health[part].max > 0 && newHealth[part] <= 0;
         let madeDying = false;
         if (undo) {
-            if (damage.madeDying && newHealth.body > 0) {
+            if (damage.madeDying && !VITAL_PARTS.some(isDestroyed)) {
                 await actor.toggleStatusEffect("dying", { active: false });
             }
-        } else if (applied.some(({ part }) => part === "body") && health.body.max > 0 && newHealth.body <= 0
+        } else if (applied.some(({ part }) => VITAL_PARTS.includes(part) && isDestroyed(part))
             && !actor.statuses.has("dying") && !actor.statuses.has("dead")) {
             await actor.toggleStatusEffect("dying", { active: true });
             madeDying = true;

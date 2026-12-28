@@ -343,7 +343,8 @@ async function rollAttack(actor, item, mode, { shot = {}, withStock = false, ext
     const baseLuckJinx = parseInt(actor.system.condition.luckjinx) || 0;
     const offHandJinx = item && isInOffHand(actor, item) ? 1 : 0;
     const { jinxNotes: weaponJinx = [], rangeBands = 0, targetUuid = "" } = shot;
-    const luckJinx = baseLuckJinx - offHandJinx - extraJinx - weaponJinx.length;
+    const luckJinx = baseLuckJinx - offHandJinx - extraJinx
+        - weaponJinx.reduce((total, { amount }) => total + amount, 0);
 
     const numDice = 1 + Math.abs(luckJinx);
 
@@ -363,7 +364,7 @@ async function rollAttack(actor, item, mode, { shot = {}, withStock = false, ext
     const jinxNotes = [];
     if (offHandJinx) jinxNotes.push("Off-hand: +1 Jinx");
     if (extraJinx)   jinxNotes.push(`Dual-Wield: +${extraJinx} Jinx`);
-    for (const reason of weaponJinx) jinxNotes.push(`${reason}: +1 Jinx`);
+    for (const { reason, amount } of weaponJinx) jinxNotes.push(`${reason}: +${amount} Jinx`);
     const jinxNotesHtml = jinxNotes.length
         ? `<div class="jinx-notes"><small>${jinxNotes.join(" | ")}</small></div>`
         : "";
