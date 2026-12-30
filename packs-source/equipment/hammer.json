@@ -1,0 +1,25 @@
+{
+  "_id": "RFSJ9fjIf6x8pmKs",
+  "_key": "!items!RFSJ9fjIf6x8pmKs",
+  "name": "Hammer",
+  "type": "equipment",
+  "system": {
+    "description": "<p>A basic tool for construction, repairs, and maintenance.</p>",
+    "value": 0.65,
+    "weight": 2,
+    "quantity": 1
+  },
+  "img": "systems/dustperados/icons/items/claw-hammer.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 1900000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.17.0"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "_id": "czpxRLVqD4fyXyUM",
+  "_key": "!items!czpxRLVqD4fyXyUM",
+  "name": "Nails",
+  "type": "equipment",
+  "system": {
+    "description": "<p>A box of iron nails for building and repairs.</p>",
+    "value": 0.1,
+    "weight": 0.5,
+    "quantity": 50
+  },
+  "img": "systems/dustperados/icons/items/nails.svg",
+  "effects": [],
+  "folder": null,
+  "sort": 2000000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "coreVersion": "14.368",
+    "systemId": "dustperados",
+    "systemVersion": "0.17.0"
+  }
+}

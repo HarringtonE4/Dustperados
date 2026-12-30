@@ -24,7 +24,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.23.1"
+        "systemVersion": "0.23.2"
       }
     },
     {
@@ -48,7 +48,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.23.1"
+        "systemVersion": "0.23.2"
       }
     },
     {
@@ -72,7 +72,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.23.1"
+        "systemVersion": "0.23.2"
       }
     },
     {
@@ -96,7 +96,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.23.1"
+        "systemVersion": "0.23.2"
       }
     },
     {
@@ -120,7 +120,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.23.1"
+        "systemVersion": "0.23.2"
       }
     },
     {
@@ -144,7 +144,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.23.1"
+        "systemVersion": "0.23.2"
       }
     },
     {
@@ -168,7 +168,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.23.1"
+        "systemVersion": "0.23.2"
       }
     },
     {
@@ -192,7 +192,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.23.1"
+        "systemVersion": "0.23.2"
       }
     },
     {
@@ -216,7 +216,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.23.1"
+        "systemVersion": "0.23.2"
       }
     },
     {
@@ -240,7 +240,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.23.1"
+        "systemVersion": "0.23.2"
       }
     },
     {
@@ -264,7 +264,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.23.1"
+        "systemVersion": "0.23.2"
       }
     },
     {
@@ -288,7 +288,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.23.1"
+        "systemVersion": "0.23.2"
       }
     },
     {
@@ -312,7 +312,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.23.1"
+        "systemVersion": "0.23.2"
       }
     },
     {
@@ -336,7 +336,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.23.1"
+        "systemVersion": "0.23.2"
       }
     },
     {
@@ -350,7 +350,7 @@
       },
       "text": {
         "format": 1,
-        "content": "<p>The Equipment compendium holds everyday gear, with a price in dollars. Open an item to read about it, or drag it onto your character. Prices are roughly what things cost around 1900.</p><p>Equipment has no special rules, apart from @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.Tl18ST8K1vwpkeOy]{the room it takes up}. Say what you’re using it for, and the game master decides what happens.</p><h2>Common gear</h2><table><thead><tr><th>For</th><th>Take</th></tr></thead><tbody><tr><td>Camping</td><td>@UUID[Compendium.dustperados.equipment.Item.Q8b5AxWvTZYuXsVy]{Bedroll}, @UUID[Compendium.dustperados.equipment.Item.3WX0kP7EsK0UZfJk]{Tent}, @UUID[Compendium.dustperados.equipment.Item.s4NoDkRvGyNVyVsr]{Canteen}, @UUID[Compendium.dustperados.equipment.Item.9P9Nk56k2vFxr9R2]{Fire Starter Kit}, @UUID[Compendium.dustperados.equipment.Item.caMiDRxor7zB8VQb]{Hardtack}</td></tr><tr><td>Riding</td><td>@UUID[Compendium.dustperados.equipment.Item.2lCG8iJJArAr4goW]{Saddle}, @UUID[Compendium.dustperados.equipment.Item.E0yXAPGUKlPYxGxx]{Saddlebags}, @UUID[Compendium.dustperados.equipment.Item.OfrBIid3GLkJn1OL]{Horseshoes}</td></tr><tr><td>Climbing and getting in</td><td>@UUID[Compendium.dustperados.equipment.Item.8Pi6SDFj6lZfRBr8]{Rope (17 yards)}, @UUID[Compendium.dustperados.equipment.Item.9oUu4OXwgZAjIXyX]{Grappling Hook}, @UUID[Compendium.dustperados.equipment.Item.ytWzWvVUAXHgFTIZ]{Lockpicks}, @UUID[Compendium.dustperados.equipment.Item.vJaf79UCckSfOT4z]{Crowbar}</td></tr><tr><td>Seeing</td><td>@UUID[Compendium.dustperados.equipment.Item.EDneqYil8TYUnDhn]{Lantern}, @UUID[Compendium.dustperados.equipment.Item.56HERNlCPS8AmGlv]{Binoculars}, @UUID[Compendium.dustperados.equipment.Item.Tw6ugnAg6vh5Hz3j]{Spyglass}</td></tr><tr><td>Doctoring</td><td>@UUID[Compendium.dustperados.equipment.Item.vfMVw2Otk5wHNMwt]{Bandages}, @UUID[Compendium.dustperados.equipment.Item.e2kJZFSe7OMIgc0C]{Doctor's Bag}, @UUID[Compendium.dustperados.equipment.Item.oEUa3yBn9hs4t38F]{Laudanum}</td></tr><tr><td>Upholding the law</td><td>@UUID[Compendium.dustperados.equipment.Item.kzo3Bn8APlgjtYVA]{Sheriff's Badge}, @UUID[Compendium.dustperados.equipment.Item.OrUGSXgREPlynhPD]{Handcuffs}, @UUID[Compendium.dustperados.equipment.Item.UUHjstk1GuxO4f5p]{Wanted Poster}</td></tr></tbody></table><p>The small @UUID[Compendium.dustperados.equipment.Item.smQu6ZBjC1PkRqUJ]{Knife} here is a tool. The @UUID[Compendium.dustperados.weapons.Item.dOmN45ZOZsZsW1Fu]{Knife} for fighting is a weapon.</p>"
+        "content": "<p>The Equipment compendium holds everyday gear, with a price in dollars. Open an item to read about it, or drag it onto your character. Prices are roughly what things cost around 1900.</p><p>Equipment has no special rules, apart from @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.Tl18ST8K1vwpkeOy]{the room it takes up}. Say what you’re using it for, and the game master decides what happens.</p><h2>Common gear</h2><table><thead><tr><th>For</th><th>Take</th></tr></thead><tbody><tr><td>Camping</td><td>@UUID[Compendium.dustperados.equipment.Item.Q8b5AxWvTZYuXsVy]{Bedroll}, @UUID[Compendium.dustperados.equipment.Item.3WX0kP7EsK0UZfJk]{Tent}, @UUID[Compendium.dustperados.equipment.Item.s4NoDkRvGyNVyVsr]{Canteen}, @UUID[Compendium.dustperados.equipment.Item.9P9Nk56k2vFxr9R2]{Fire Starter Kit}, @UUID[Compendium.dustperados.equipment.Item.caMiDRxor7zB8VQb]{Hardtack}</td></tr><tr><td>Riding</td><td>@UUID[Compendium.dustperados.equipment.Item.2lCG8iJJArAr4goW]{Saddle}, @UUID[Compendium.dustperados.equipment.Item.E0yXAPGUKlPYxGxx]{Saddlebags}, @UUID[Compendium.dustperados.equipment.Item.OfrBIid3GLkJn1OL]{Horseshoes}</td></tr><tr><td>Climbing and getting in</td><td>@UUID[Compendium.dustperados.equipment.Item.ZlZsqMyWwcWHv9zu]{Rope (15 yards)}, @UUID[Compendium.dustperados.equipment.Item.9oUu4OXwgZAjIXyX]{Grappling Hook}, @UUID[Compendium.dustperados.equipment.Item.ytWzWvVUAXHgFTIZ]{Lockpicks}, @UUID[Compendium.dustperados.equipment.Item.vJaf79UCckSfOT4z]{Crowbar}</td></tr><tr><td>Seeing</td><td>@UUID[Compendium.dustperados.equipment.Item.EDneqYil8TYUnDhn]{Lantern}, @UUID[Compendium.dustperados.equipment.Item.56HERNlCPS8AmGlv]{Binoculars}, @UUID[Compendium.dustperados.equipment.Item.Tw6ugnAg6vh5Hz3j]{Spyglass}</td></tr><tr><td>Doctoring</td><td>@UUID[Compendium.dustperados.equipment.Item.vfMVw2Otk5wHNMwt]{Bandages}, @UUID[Compendium.dustperados.equipment.Item.e2kJZFSe7OMIgc0C]{Doctor's Bag}, @UUID[Compendium.dustperados.equipment.Item.oEUa3yBn9hs4t38F]{Laudanum}</td></tr><tr><td>Upholding the law</td><td>@UUID[Compendium.dustperados.equipment.Item.kzo3Bn8APlgjtYVA]{Sheriff's Badge}, @UUID[Compendium.dustperados.equipment.Item.OrUGSXgREPlynhPD]{Handcuffs}, @UUID[Compendium.dustperados.equipment.Item.UUHjstk1GuxO4f5p]{Wanted Poster}</td></tr></tbody></table>"
       },
       "sort": 1500000,
       "ownership": {
@@ -360,7 +360,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.23.1"
+        "systemVersion": "0.23.2"
       }
     },
     {
@@ -384,7 +384,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.23.1"
+        "systemVersion": "0.23.2"
       }
     },
     {
@@ -408,7 +408,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.23.1"
+        "systemVersion": "0.23.2"
       }
     },
     {
@@ -432,7 +432,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.23.1"
+        "systemVersion": "0.23.2"
       }
     }
   ],
@@ -445,6 +445,6 @@
   "_stats": {
     "coreVersion": "14.368",
     "systemId": "dustperados",
-    "systemVersion": "0.23.1"
+    "systemVersion": "0.23.2"
   }
 }

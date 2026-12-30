@@ -39,20 +39,22 @@ const ITEM_SIZES = {
     "Whip": [2, 2], "Lasso": [2, 2], "Knife": [3, 1], "Saber": [5, 1], "Tomahawk": [2, 3],
     "Spear": [6, 1], "Club or Improvised Weapon": [4, 1],
     // Equipment
-    "Bag/Sack": [2, 2], "Bedroll": [3, 2], "Binoculars": [2, 2], "Branding Iron": [4, 1], "Canteen": [2, 2],
-    "Cards (Deck)": [1, 1], "Compass": [1, 1], "Crowbar": [3, 1], "Cooking Gear": [3, 3], "Mess Kit": [2, 2],
+    "Bag/Sack": [2, 2], "Bedroll": [3, 2], "Binoculars": [2, 1], "Branding Iron": [3, 1], "Canteen": [2, 2],
+    "Cards (Deck)": [1, 1], "Compass": [1, 1], "Crowbar": [3, 1], "Cooking Gear": [3, 3], "Mess Kit": [2, 1],
     "Fire Starter Kit": [1, 1], "Fishing Line and Hooks": [1, 1], "Flask": [1, 2], "Gold Pan": [2, 2],
-    "Grappling Hook": [2, 2], "Gun Oil": [1, 1], "Gunpowder": [2, 2], "Hacksaw": [3, 1], "Hammer (and Nails)": [2, 2],
-    "Handcuffs": [2, 1], "Hardtack": [1, 1], "Horseshoes": [2, 2], "Lantern": [1, 2], "Laudanum": [1, 1],
+    "Grappling Hook": [2, 2], "Gun Oil": [1, 1], "Gunpowder": [1, 1], "Hacksaw": [3, 1], "Hammer": [2, 1], "Nails": [1, 1],
+    "Handcuffs": [2, 1], "Hardtack": [1, 1], "Horseshoes": [2, 2], "Lantern": [2, 2], "Laudanum": [1, 1],
     "Lockpicks": [1, 1], "Magnifying Glass": [1, 1], "Map": [1, 1], "Matches": [1, 1], "Mortar and Pestle": [2, 2],
-    "Oil Skin": [2, 2], "Oil Lamp": [2, 2], "Paper (and Pencil)": [1, 1], "Pickaxe": [3, 3], "Pocket Watch": [1, 1],
-    "Rope (17 yards)": [2, 2], "Saddle": [4, 4], "Saddlebags": [3, 2], "Shovel": [5, 1], "Spittoon": [2, 2],
-    "Stethoscope": [2, 2], "Tent": [4, 2], "Tobacco Pouch": [1, 1], "Wanted Poster": [1, 1], "Whistle": [1, 1],
-    "Wire Cutters": [2, 1], "Bandages": [1, 1], "Doctor's Bag": [3, 2], "Box of Bullets": [1, 1], "Holster": [2, 2],
-    "Whiskey": [1, 2], "Spyglass": [2, 1], "Western Hat": [2, 2], "Bandana": [1, 1], "Sheriff's Badge": [1, 1]
+    "Oil Skin": [1, 1], "Oil Lamp": [2, 2], "Paper (and Pencil)": [1, 1], "Pickaxe": [3, 3], "Pocket Watch": [1, 1],
+    "Rope (15 yards)": [2, 2], "Saddle": [4, 4], "Saddlebags": [3, 2], "Shovel": [5, 1], "Spittoon": [2, 2],
+    "Stethoscope": [2, 1], "Tent": [4, 3], "Tobacco Pouch": [1, 1], "Wanted Poster": [1, 1], "Whistle": [1, 1],
+    "Wire Cutters": [3, 1], "Bandages": [1, 1], "Doctor's Bag": [3, 2], "Box of Bullets": [1, 1], "Holster": [2, 2],
+    "Whiskey": [1, 2], "Spyglass": [2, 1], "Western Hat": [2, 2], "Bandana": [1, 1], "Sheriff's Badge": [1, 1],
+    // No longer in the compendium, but older characters may still have them
+    "Hammer (and Nails)": [2, 2], "Rope (17 yards)": [2, 2]
 };
 
-/** The small Knife is a tool. It shares its name with the weapon. */
+/** The old small Knife, a tool that is no longer in the compendium. It shares its name with the weapon. */
 const TOOL_KNIFE_SIZE = [2, 1];
 
 /* ------------------------------------------------------------------ */
