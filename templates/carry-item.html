@@ -2,5 +2,6 @@
 <div class="carry-item {{#if picked}}is-picked{{/if}} {{#if thrown}}is-thrown{{/if}}" data-item-id="{{id}}" title="{{title}}" style="left: {{x}}px; top: {{y}}px; width: {{width}}px; height: {{height}}px">
     <img class="{{#if turned}}is-turned{{/if}}" src="{{img}}" style="width: {{imgWidth}}px; height: {{imgHeight}}px" alt="{{name}}" draggable="false" />
     {{#if quantity}}<span class="carry-quantity">{{quantity}}</span>{{/if}}
+    <a class="item-delete carry-delete" title="{{localize 'DUSTPERADOS.Item.Delete'}}"><i class="fas fa-times"></i></a>
     {{#if thrown}}<button type="button" class="sheet-btn item-recover" data-item-id="{{id}}">{{localize "DUSTPERADOS.Equipped.Recover"}}</button>{{/if}}
 </div>

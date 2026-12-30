@@ -232,7 +232,7 @@
     </div>
 
     {{!-- Inventory: every item takes up squares. The rules are in module/carry.js --}}
-    <div class="page page--inventory">
+    <div class="page page--inventory {{#if editable}}editable-items{{/if}}">
         <section class="panel worn-panel">
             <div class="worn-heading">
                 <h2>{{localize "DUSTPERADOS.Carry.OnYou"}}</h2>

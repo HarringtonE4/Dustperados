@@ -287,32 +287,6 @@
         "systemVersion": "0.17.0",
         "compendiumSource": "Compendium.dustperados.equipment.Item.8Pi6SDFj6lZfRBr8"
       }
-    },
-    {
-      "_id": "XPpiobiVpJmv4MJc",
-      "_key": "!actors.items!9pz02YYzvucMZbS9.XPpiobiVpJmv4MJc",
-      "name": "Western Hat",
-      "type": "equipment",
-      "system": {
-        "description": "<p>Keeps the sun off.</p>",
-        "value": 3,
-        "weight": 0.5,
-        "quantity": 1
-      },
-      "img": "systems/dustperados/icons/items/western-hat.svg",
-      "effects": [],
-      "folder": null,
-      "sort": 700000,
-      "ownership": {
-        "default": 0
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.368",
-        "systemId": "dustperados",
-        "systemVersion": "0.17.0",
-        "compendiumSource": "Compendium.dustperados.equipment.Item.eFqSA7zyxOb1Ru41"
-      }
     }
   ],
   "effects": [],

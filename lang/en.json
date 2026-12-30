@@ -175,7 +175,7 @@
       "CostHint": "Your real Quicks, less 1 for each extra holster or bandoleer",
       "SlowedHint": "Your backpack slows you down",
       "SaddlebagsHint": "Only when you are next to your horse",
-      "Hint": "Drag an item to move it. Right-click it to turn it. Click it for more, or double-click to open it."
+      "Hint": "Drag an item to move it. Right-click it to turn it. Click the red × to delete it. Double-click to open it."
     }
   }
 }

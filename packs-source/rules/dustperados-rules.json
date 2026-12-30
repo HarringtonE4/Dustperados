@@ -24,7 +24,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.23.0"
+        "systemVersion": "0.23.1"
       }
     },
     {
@@ -48,7 +48,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.23.0"
+        "systemVersion": "0.23.1"
       }
     },
     {
@@ -72,7 +72,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.23.0"
+        "systemVersion": "0.23.1"
       }
     },
     {
@@ -96,7 +96,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.23.0"
+        "systemVersion": "0.23.1"
       }
     },
     {
@@ -120,7 +120,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.23.0"
+        "systemVersion": "0.23.1"
       }
     },
     {
@@ -144,7 +144,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.23.0"
+        "systemVersion": "0.23.1"
       }
     },
     {
@@ -168,7 +168,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.23.0"
+        "systemVersion": "0.23.1"
       }
     },
     {
@@ -192,7 +192,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.23.0"
+        "systemVersion": "0.23.1"
       }
     },
     {
@@ -216,7 +216,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.23.0"
+        "systemVersion": "0.23.1"
       }
     },
     {
@@ -240,7 +240,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.23.0"
+        "systemVersion": "0.23.1"
       }
     },
     {
@@ -264,7 +264,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.23.0"
+        "systemVersion": "0.23.1"
       }
     },
     {
@@ -288,7 +288,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.23.0"
+        "systemVersion": "0.23.1"
       }
     },
     {
@@ -312,7 +312,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.23.0"
+        "systemVersion": "0.23.1"
       }
     },
     {
@@ -336,7 +336,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.23.0"
+        "systemVersion": "0.23.1"
       }
     },
     {
@@ -360,7 +360,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.23.0"
+        "systemVersion": "0.23.1"
       }
     },
     {
@@ -374,7 +374,7 @@
       },
       "text": {
         "format": 1,
-        "content": "<p>Everything you carry is on the Inventory tab of your sheet. Each item takes up squares, and two items can’t share a square. A @UUID[Compendium.dustperados.weapons.Item.KmCjfD6xWIOcoOU6]{Pistol} takes 2 by 3 squares, a @UUID[Compendium.dustperados.weapons.Item.kW0qkuUWo78S6EES]{Rifle} 5 by 3 and a @UUID[Compendium.dustperados.weapons.Item.dOmN45ZOZsZsW1Fu]{Knife} 3 by 1.</p><p>Drag an item to move it. The squares light up gold if it fits and red if it doesn’t. Right-click an item to turn it. Click it to see its buttons, or double-click to open it.</p><h2>Where things go</h2><table><thead><tr><th>Place</th><th>Squares</th><th>What it holds</th></tr></thead><tbody><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.2PeXImK2351OB2RF]{Your hands}</td><td>Any size</td><td>One weapon in each hand, or one two-handed weapon</td></tr><tr><td>Holster</td><td>2 by 3</td><td>A pistol or a knife</td></tr><tr><td>Belt or bandoleer</td><td>4 by 1</td><td>Bullets or a knife</td></tr><tr><td>Backpack</td><td>10 by 6</td><td>Anything</td></tr><tr><td>Saddlebags</td><td>6 by 6</td><td>Anything, but only when you are next to your horse</td></tr></tbody></table><p>What’s in your holsters, belt and bandoleers also shows on the Main tab, under Quick to Grab. Click @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#draw]{Draw} to take a weapon in hand.</p><h2>Extra holsters and bandoleers</h2><p>Everyone wears a belt and one holster for free. Click the numbers at the top of the Inventory tab to wear a second holster, or up to 2 bandoleers. Each of those takes 1 off your @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.dkia2DneGxtB7pTp#quicks]{Quicks} while you wear it. That can also lower your @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.dkia2DneGxtB7pTp#movement]{Movement} and your @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.dkia2DneGxtB7pTp#turn-order]{turn order} roll.</p><h2>Backpack</h2><p>A backpack with something in it takes 2 off your @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.dkia2DneGxtB7pTp#movement]{Movement}, but never leaves you with less than 1. Click Drop the Backpack to leave it on the ground and move faster. You can’t use what’s inside until you pick it up. Whether that uses an action is up to the game master.</p><h2>When it doesn’t fit</h2><p>New items go in the first free squares of your backpack, then your saddlebags. If there is no room, they show under On the Ground until you make some. A @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.vwKhMsn4fhJoqMFi#throwing]{thrown weapon} is there too, until you recover it.</p>"
+        "content": "<p>Everything you carry is on the Inventory tab of your sheet. Each item takes up squares, and two items can’t share a square. A @UUID[Compendium.dustperados.weapons.Item.KmCjfD6xWIOcoOU6]{Pistol} takes 2 by 3 squares, a @UUID[Compendium.dustperados.weapons.Item.kW0qkuUWo78S6EES]{Rifle} 5 by 3 and a @UUID[Compendium.dustperados.weapons.Item.dOmN45ZOZsZsW1Fu]{Knife} 3 by 1.</p><p>Drag an item to move it. The squares light up gold if it fits and red if it doesn’t. Right-click an item to turn it. Click it to see its buttons, or double-click to open it. To delete an item, point at it and click the red ×. The game asks first.</p><h2>Where things go</h2><table><thead><tr><th>Place</th><th>Squares</th><th>What it holds</th></tr></thead><tbody><tr><td>@UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.2PeXImK2351OB2RF]{Your hands}</td><td>Any size</td><td>One weapon in each hand, or one two-handed weapon</td></tr><tr><td>Holster</td><td>2 by 3</td><td>A pistol or a knife</td></tr><tr><td>Belt or bandoleer</td><td>4 by 1</td><td>Bullets or a knife</td></tr><tr><td>Backpack</td><td>10 by 6</td><td>Anything</td></tr><tr><td>Saddlebags</td><td>6 by 6</td><td>Anything, but only when you are next to your horse</td></tr></tbody></table><p>What’s in your holsters, belt and bandoleers also shows on the Main tab, under Quick to Grab. Click @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.gFUhHZwPAsSoUm53#draw]{Draw} to take a weapon in hand.</p><h2>Extra holsters and bandoleers</h2><p>Everyone wears a belt and one holster for free. Click the numbers at the top of the Inventory tab to wear a second holster, or up to 2 bandoleers. Each of those takes 1 off your @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.dkia2DneGxtB7pTp#quicks]{Quicks} while you wear it. That can also lower your @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.dkia2DneGxtB7pTp#movement]{Movement} and your @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.dkia2DneGxtB7pTp#turn-order]{turn order} roll.</p><h2>Backpack</h2><p>A backpack with something in it takes 2 off your @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.dkia2DneGxtB7pTp#movement]{Movement}, but never leaves you with less than 1. Click Drop the Backpack to leave it on the ground and move faster. You can’t use what’s inside until you pick it up. Whether that uses an action is up to the game master.</p><h2>When it doesn’t fit</h2><p>New items go in the first free squares of your backpack, then your saddlebags. If there is no room, they show under On the Ground until you make some. A @UUID[Compendium.dustperados.rules.JournalEntry.3OwwJtc7P2Aq6CDO.JournalEntryPage.vwKhMsn4fhJoqMFi#throwing]{thrown weapon} is there too, until you recover it.</p>"
       },
       "sort": 1600000,
       "ownership": {
@@ -384,7 +384,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.23.0"
+        "systemVersion": "0.23.1"
       }
     },
     {
@@ -408,7 +408,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.23.0"
+        "systemVersion": "0.23.1"
       }
     },
     {
@@ -432,7 +432,7 @@
       "_stats": {
         "coreVersion": "14.368",
         "systemId": "dustperados",
-        "systemVersion": "0.23.0"
+        "systemVersion": "0.23.1"
       }
     }
   ],
@@ -445,6 +445,6 @@
   "_stats": {
     "coreVersion": "14.368",
     "systemId": "dustperados",
-    "systemVersion": "0.23.0"
+    "systemVersion": "0.23.1"
   }
 }

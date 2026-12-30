@@ -1477,6 +1477,34 @@
     padding: 5px;
 }
 
+/* The red × that deletes an item. It shows when the mouse is over the item. */
+.leather-sheet a.carry-delete {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    z-index: 2;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border: 1px solid #f7e6c6;
+    border-radius: 50%;
+    background: #a3221a;
+    color: #fff;
+    font-size: 12px;
+    line-height: 1;
+    filter: none;
+}
+
+.leather-sheet a.carry-delete:hover {
+    background: #d63426;
+}
+
+.leather-sheet .editable-items .carry-item:is(:hover, .is-picked) .carry-delete {
+    display: flex;
+}
+
 .leather-sheet .carry-quantity {
     position: absolute;
     right: 3px;

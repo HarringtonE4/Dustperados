@@ -457,7 +457,7 @@ export class DustperadosActorSheet extends foundry.appv1.sheets.ActorSheet {
 
     /** One click picks an item, so its buttons show. A second quick click opens it. */
     _onItemClick(event) {
-        if (event.target.closest("button")) return; // the Recover button
+        if (event.target.closest("button, .item-delete")) return; // Recover, or the red ×
         const item = this._getItem(event);
         const now = Date.now();
         const isDouble = this._pickedId === item.id && now - (this._pickedAt ?? 0) < DOUBLE_CLICK;
