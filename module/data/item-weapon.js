@@ -1,9 +1,12 @@
 // Dustperados/module/data/item-weapon.js
 
+import { carryFields } from "./carry-fields.js";
+
 export default class DustperadosWeapon extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     const fields = foundry.data.fields;
     return {
+      ...carryFields(),
       description: new fields.HTMLField({required: false, blank: true}),
 
       // A short reminder of special rules, shown on the chat card of every attack
@@ -71,4 +74,4 @@ export default class DustperadosWeapon extends foundry.abstract.TypeDataModel {
   prepareDerivedData() {
     if (this.ammo.max > 0) this.ammo.value = Math.min(this.ammo.value, this.ammo.max);
   }
-}
+}

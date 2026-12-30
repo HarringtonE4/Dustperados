@@ -13,6 +13,10 @@ Pictures used: animal-hide, bandage-roll, bandana, bandit, binoculars, bolt-cutt
 The cover, Luck and Jinx pictures were made for Dustperados, and so were these
 item pictures: branding-iron, gold-pan, hip-flask, oil-lamp, spittoon.
 
+The pictures in `icons/carry` are the same ones with the background removed (made by
+build-dustperados-carry-art.cjs). The colored ones, such as the pistol, rifle and
+canteen, were made for Dustperados.
+
 The pictures in `icons/sheet` (the figure, boot, die, card suits, belt buckle and leather) were
 also made for Dustperados. The fonts, Sancreek and Vollkorn, are used under the SIL
 Open Font License. Their license files are in the `fonts` folder.

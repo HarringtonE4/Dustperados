@@ -187,7 +187,13 @@
         "spread": false,
         "stockDamage": "",
         "melee": true,
-        "ranged": true
+        "ranged": true,
+        "carry": {
+          "place": "belt",
+          "x": 0,
+          "y": 0,
+          "turned": false
+        }
       },
       "img": "systems/dustperados/icons/items/bowie-knife.svg",
       "effects": [],

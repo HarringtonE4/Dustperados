@@ -1,6 +1,7 @@
 // Dustperados/module/sheets/item-sheet.js
 
 import { getAttackModes } from "../combat-actions.js";
+import { fitsBelt, fitsHolster, getItemSize } from "../carry.js";
 import { tidyDamage } from "../damage-text.js";
 
 /**
@@ -15,13 +16,16 @@ export class DustperadosItemSheet extends foundry.appv1.sheets.ItemSheet {
             classes: ["dustperados", "sheet", "item"],
             template: "systems/dustperados/templates/item-sheet.html",
             width: 520,
-            height: 480
+            height: 560
         });
     }
 
     /** @override */
     getData() {
         const context = super.getData();
+        context.size = getItemSize(this.item);
+        context.fitsHolster = fitsHolster(this.item);
+        context.fitsBelt = fitsBelt(this.item);
         if (this.item.type === "weapon") {
             const modes = getAttackModes(this.item);
             context.isMelee = modes.includes("melee");

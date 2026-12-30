@@ -1,5 +1,15 @@
-2026/12/28-23:43:57.759610 7f759ffff6c0 Delete type=3 #1
-2026/12/28-23:43:57.764584 7f759e7fc6c0 Level-0 table #5: started
-2026/12/28-23:43:57.765307 7f759e7fc6c0 Level-0 table #5: 30025 bytes OK
-2026/12/28-23:43:57.765437 7f759e7fc6c0 Delete type=0 #3
-2026/12/28-23:43:57.765519 7f759e7fc6c0 Manual compaction at level-0 from '!journal!3OwwJtc7P2Aq6CDO' @ 72057594037927935 : 1 .. '!journal.pages!3OwwJtc7P2Aq6CDO.vwKhMsn4fhJoqMFi' @ 0 : 0; will stop at (end)
+2026/12/30-00:51:58.034747 7fd2beffd6c0 Recovering log #4
+2026/12/30-00:51:58.035978 7fd2beffd6c0 Delete type=3 #2
+2026/12/30-00:51:58.035997 7fd2beffd6c0 Delete type=0 #4
+2026/12/30-00:51:58.041854 7fd2be7fc6c0 Level-0 table #9: started
+2026/12/30-00:51:58.042906 7fd2be7fc6c0 Level-0 table #9: 32631 bytes OK
+2026/12/30-00:51:58.043090 7fd2be7fc6c0 Delete type=0 #7
+2026/12/30-00:51:58.043209 7fd2be7fc6c0 Manual compaction at level-0 from '!journal!3OwwJtc7P2Aq6CDO' @ 72057594037927935 : 1 .. '!journal.pages!3OwwJtc7P2Aq6CDO.vwKhMsn4fhJoqMFi' @ 0 : 0; will stop at (end)
+2026/12/30-00:51:58.043279 7fd2be7fc6c0 Manual compaction at level-1 from '!journal!3OwwJtc7P2Aq6CDO' @ 72057594037927935 : 1 .. '!journal.pages!3OwwJtc7P2Aq6CDO.vwKhMsn4fhJoqMFi' @ 0 : 0; will stop at '!journal.pages!3OwwJtc7P2Aq6CDO.vwKhMsn4fhJoqMFi' @ 31 : 1
+2026/12/30-00:51:58.043283 7fd2be7fc6c0 Compacting 1@1 + 1@2 files
+2026/12/30-00:51:58.044420 7fd2be7fc6c0 Generated table #10@1: 19 keys, 32631 bytes
+2026/12/30-00:51:58.044460 7fd2be7fc6c0 Compacted 1@1 + 1@2 files => 32631 bytes
+2026/12/30-00:51:58.044831 7fd2be7fc6c0 compacted to: files[ 0 0 1 0 0 0 0 ]
+2026/12/30-00:51:58.044897 7fd2be7fc6c0 Delete type=2 #5
+2026/12/30-00:51:58.044934 7fd2be7fc6c0 Delete type=2 #9
+2026/12/30-00:51:58.045208 7fd2be7fc6c0 Manual compaction at level-1 from '!journal.pages!3OwwJtc7P2Aq6CDO.vwKhMsn4fhJoqMFi' @ 31 : 1 .. '!journal.pages!3OwwJtc7P2Aq6CDO.vwKhMsn4fhJoqMFi' @ 0 : 0; will stop at (end)

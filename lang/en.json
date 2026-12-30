@@ -48,7 +48,9 @@
       "Unlock": "Unlock this character to change its choices (GM only)",
       "SwapHint": "Drag one card onto another to swap them",
       "FinishCharacter": "Finish Character",
-      "NewAbilities": "New character stats"
+      "NewAbilities": "New character stats",
+      "TabMain": "Main",
+      "TabInventory": "Inventory"
     },
     "Condition": {
       "Dead": "Dead",
@@ -99,7 +101,11 @@
         "Weight": "Weight",
         "Quantity": "Quantity"
       },
-      "Reload": "Reload"
+      "Reload": "Reload",
+      "Size": "Size (squares)",
+      "FitsIn": "Fits In",
+      "FitsHolster": "Holster",
+      "FitsBelt": "Belt"
     },
     "Common": {
       "Description": "Description",
@@ -134,6 +140,42 @@
       "Thrown": "Thrown",
       "Recover": "Recover",
       "StockAttackHint": "Hit with the stock of the gun instead of shooting. Melee, uses no ammo."
+    },
+    "Carry": {
+      "Holster": "Holster",
+      "Holster1": "Left Holster",
+      "Holster2": "Right Holster",
+      "Belt": "Belt",
+      "Bandoleer1": "Bandoleer",
+      "Bandoleer2": "Second Bandoleer",
+      "Backpack": "Backpack",
+      "Saddlebags": "Saddlebags",
+      "BothHands": "Both Hands",
+      "InYourHands": "In Your Hands",
+      "QuickToGrab": "Quick to Grab",
+      "NothingQuick": "Nothing here. Put a weapon in a holster or on your belt on the Inventory tab.",
+      "Draw": "Draw",
+      "HandsFull": "Hands full",
+      "PutAway": "Put Away",
+      "Turn": "Turn",
+      "Open": "Open",
+      "Delete": "Delete",
+      "Carrying": "Carrying",
+      "Drop": "Drop the Backpack",
+      "PickUp": "Pick Up the Backpack",
+      "DroppedNote": "(dropped)",
+      "OnTheGround": "On the Ground",
+      "DroppedHint": "Pick up your backpack to use what's inside.",
+      "OnYou": "On You",
+      "Holsters": "Holsters",
+      "Bandoleers": "Bandoleers",
+      "Free": "(free)",
+      "ExtraGear": "Extra gear costs you",
+      "NoExtraGear": "No extra gear, no Quicks lost",
+      "CostHint": "Your real Quicks, less 1 for each extra holster or bandoleer",
+      "SlowedHint": "Your backpack slows you down",
+      "SaddlebagsHint": "Only when you are next to your horse",
+      "Hint": "Drag an item to move it. Right-click it to turn it. Click it for more, or double-click to open it."
     }
   }
 }

@@ -14,20 +14,23 @@ const ABILITIES = {
     Wits: "wits"
 };
 
+/** The number to roll. Quicks is the one that counts extra holsters and bandoleers. */
+const getCode = key => (key === "quickness" ? "@quicks" : `@abilities.${key}.value`);
+
 /** Turns the code into plain words: "1d6 + @abilities.brawn.value" → "1d6 + Brawn" */
 export function tidyDamage(text) {
     let result = String(text ?? "").replace(/(?<![@.\w])Quickness\b/gi, "Quicks");
     for (const [name, key] of Object.entries(ABILITIES)) {
         result = result.replace(new RegExp(`@abilities\\.${key}\\.value\\b`, "gi"), name);
     }
-    return result;
+    return result.replace(/@quicks\b/gi, "Quicks");
 }
 
 /** Turns plain words back into code Foundry can roll: "1d6 + Brawn" → "1d6 + @abilities.brawn.value" */
 export function damageToFormula(text) {
     let result = tidyDamage(text);
     for (const [name, key] of Object.entries(ABILITIES)) {
-        result = result.replace(new RegExp(`(?<![@.\\w])${name}\\b`, "gi"), `@abilities.${key}.value`);
+        result = result.replace(new RegExp(`(?<![@.\\w])${name}\\b`, "gi"), getCode(key));
     }
     return result;
 }
@@ -36,7 +39,7 @@ export function damageToFormula(text) {
 export function describeDamage(text, actor) {
     let result = tidyDamage(text);
     for (const [name, key] of Object.entries(ABILITIES)) {
-        const value = actor?.system.abilities[key]?.value ?? 0;
+        const value = (key === "quickness" ? actor?.system.quicks : actor?.system.abilities[key]?.value) ?? 0;
         result = result.replace(new RegExp(`(?<![@.\\w])${name}\\b`, "gi"), `${name} (${value})`);
     }
     return result;

@@ -1,0 +1,9 @@
+{{!-- The squares of one place, such as the backpack. A dashed outline if it isn't worn. --}}
+{{#if worn}}
+<div class="carry-grid" data-place="{{key}}" style="--columns: {{columns}}; --rows: {{rows}}">
+    <div class="carry-aim" hidden></div>
+    {{#each items}}{{> dustperados.carryItem this}}{{/each}}
+</div>
+{{else}}
+<div class="carry-grid carry-grid--none" style="--columns: {{columns}}; --rows: {{rows}}"></div>
+{{/if}}

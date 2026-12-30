@@ -532,3 +532,15 @@
 .dustperados-ability-rolls td {
     padding: 3px 8px;
 }
+
+/* Item window: how many squares it takes in the inventory */
+.dustperados.sheet.item .size-boxes {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.dustperados.sheet.item .stat-item .size-boxes input {
+    width: 48px;
+    text-align: center;
+}

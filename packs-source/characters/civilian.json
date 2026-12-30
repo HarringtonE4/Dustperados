@@ -93,7 +93,13 @@
         "description": "<p>Wooden sticks with chemical tips for easily starting fires in windy conditions.</p>",
         "value": 0.05,
         "weight": 0.1,
-        "quantity": 10
+        "quantity": 10,
+        "carry": {
+          "place": "saddlebags",
+          "x": 0,
+          "y": 0,
+          "turned": false
+        }
       },
       "img": "systems/dustperados/icons/items/matchbox.svg",
       "effects": [],
@@ -119,7 +125,13 @@
         "description": "<p>Keeps the sun off.</p>",
         "value": 3,
         "weight": 0.5,
-        "quantity": 1
+        "quantity": 1,
+        "carry": {
+          "place": "saddlebags",
+          "x": 1,
+          "y": 0,
+          "turned": false
+        }
       },
       "img": "systems/dustperados/icons/items/western-hat.svg",
       "effects": [],

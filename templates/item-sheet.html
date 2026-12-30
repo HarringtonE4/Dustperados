@@ -14,6 +14,21 @@
           <input type="number" name="system.value" step="any" min="0" value="{{item.system.value}}" data-dtype="Number" />
         </div>
         
+        <div class="stat-item">
+          <label>{{localize "DUSTPERADOS.Item.Size"}}</label>
+          <div class="size-boxes">
+            <input type="number" name="system.size.width" value="{{size.width}}" min="1" max="10" data-dtype="Number" />
+            <span>by</span>
+            <input type="number" name="system.size.height" value="{{size.height}}" min="1" max="10" data-dtype="Number" />
+          </div>
+        </div>
+        <div class="stat-item">
+          <label>{{localize "DUSTPERADOS.Item.FitsIn"}}</label>
+          <div class="attack-type-boxes">
+            <label><input type="checkbox" name="system.fits.holster" {{#if fitsHolster}}checked{{/if}} /> {{localize "DUSTPERADOS.Item.FitsHolster"}}</label>
+            <label><input type="checkbox" name="system.fits.belt" {{#if fitsBelt}}checked{{/if}} /> {{localize "DUSTPERADOS.Item.FitsBelt"}}</label>
+          </div>
+        </div>
         {{#if (eq item.type "equipment")}}
         <div class="stat-item">
           <label>{{localize "DUSTPERADOS.Item.Equipment.Weight"}}</label>

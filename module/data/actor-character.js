@@ -1,5 +1,7 @@
 // Dustperados/module/data/actor-character.js
 
+import { getGearCost, getMovement } from "../carry.js";
+
 export default class DustperadosCharacter extends foundry.abstract.TypeDataModel {
   static defineSchema() {
     const fields = foundry.data.fields;
@@ -66,6 +68,12 @@ export default class DustperadosCharacter extends foundry.abstract.TypeDataModel
         leftHand:  new fields.StringField({required: false, initial: "", blank: true}),
         rightHand: new fields.StringField({required: false, initial: "", blank: true})
       }),
+      // What the character wears to carry things. See carry.js for the rules.
+      gear: new fields.SchemaField({
+        holsters: new fields.NumberField({required: true, nullable: false, initial: 1, integer: true, min: 1, max: 2}),
+        bandoleers: new fields.NumberField({required: true, nullable: false, initial: 0, integer: true, min: 0, max: 2}),
+        backpackDropped: new fields.BooleanField({initial: false})
+      }),
       // True from rolling the stats until Finish Character is clicked. While it
       // is true, the stat cards can be swapped. Older characters count as finished.
       creating: new fields.BooleanField({initial: false}),
@@ -79,9 +87,12 @@ export default class DustperadosCharacter extends foundry.abstract.TypeDataModel
 
   /**
    * Numbers worked out from other numbers (never typed in by hand).
-   * Movement = half of Quicks, rounded up.
+   * Quicks = the number on the card, less 1 for each extra holster or bandoleer.
+   * Movement = half of that, rounded up, and less with a full backpack on.
    */
   prepareDerivedData() {
-    this.movement = Math.max(0, Math.ceil(this.abilities.quickness.value / 2));
+    this.gearCost = getGearCost(this);
+    this.quicks = Math.max(0, this.abilities.quickness.value - this.gearCost);
+    this.movement = getMovement(this.parent, this.quicks);
   }
 }

@@ -33,7 +33,13 @@ A Western-themed game system for Foundry VTT. Rolls use a **d20** with
 - **Rearranging stats:** after rolling, drag one card onto another to swap them. Finish Character ends that.
   It first needs a name, Male or Female, and Right- or Left-handed,
   which then lock too. The GM can reopen a finished character with the small lock under its name.
-- **Movement:** half of Quicks, rounded up (shown on the sheet).
+- **Movement:** half of Quicks, rounded up (shown on the sheet), less 2 while wearing a backpack with something in it
+  (but never below 1).
+- **Inventory tab:** every item takes up squares (a pistol 2 by 3, a rifle 5 by 3, a knife 3 by 1). Items lie in a
+  hand, a holster (2 by 3), the belt or a bandoleer (4 by 1), the backpack (10 by 6) or the saddlebags (6 by 6).
+  Drag to move, right-click to turn. The backpack can be dropped. Items that don't fit are shown on the ground.
+- **Holsters and bandoleers:** the belt and one holster are free. A second holster and each bandoleer (up to 2) take
+  1 off Quicks while worn, which also counts for initiative and Movement.
 - **Hands:** each character is right- or left-handed. The dominant hand is the **Main hand**.
   Attacking with the **Off hand** adds +1 Jinx. Two-handed weapons use both hands.
 - **Ammo:** weapons have Shots Loaded, Max Shots (0 = no ammo needed) and a Reload Amount.
@@ -70,6 +76,7 @@ The same rules, in simple terms and with links, are in the game: open the **Rule
 - `module/apply-damage.js` – the Apply Damage and Undo buttons
 - `module/combat-actions.js` – attack, reload and Dual-Wield rules
 - `module/roll-abilities.js` – the die that rolls a new character's abilities
+- `module/carry.js` – the inventory: item sizes, places, holsters and the backpack
 - `module/health.js` – works out health from Brawn and Resolve
 - `module/luck-jinx.js` – keeps the Luck/Jinx icon matching the number
 - `module/weapon-rules.js` – the special rules checked before a ranged attack
@@ -80,7 +87,7 @@ The same rules, in simple terms and with links, are in the game: open the **Rule
 - `css/actor-sheet.css` – the look of the character sheet
 - `css/dustperados.css` – the look of item windows and chat cards
 - `fonts/` – the two fonts on the character sheet (free to share, see the OFL files beside them)
-- `icons/` – pictures for items, characters and status effects, and the drawings on the character sheet (`icons/sheet`) (see `icons/CREDITS.md`)
+- `icons/` – pictures for items, characters and status effects, and the drawings on the character sheet (`icons/sheet`) and items on the Inventory tab (`icons/carry`) (see `icons/CREDITS.md`)
 - `packs/` – the linked rules journal, and the ready-made weapons, equipment and sample characters
 - `packs-source/` – the same things as readable text, used to build `packs/`
 - `lang/en.json` – English text

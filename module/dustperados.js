@@ -40,6 +40,12 @@ Hooks.once("init", function() {
         label: "DUSTPERADOS.SheetTitleItem"
     });
 
+    // Small layouts the character sheet uses many times
+    foundry.applications.handlebars.loadTemplates({
+        "dustperados.carryItem": "systems/dustperados/templates/carry-item.html",
+        "dustperados.carryGrid": "systems/dustperados/templates/carry-grid.html"
+    });
+
     CONFIG.Actor.dataModels = {
         character: DustperadosCharacter
     };
@@ -120,9 +126,9 @@ Hooks.once("init", function() {
     // the icon of any effect that has no time limit.
     CONFIG.statusEffects = DUSTPERADOS_STATUS_EFFECTS.map(effect => ({ ...effect, showIcon: 2 }));
 
-    // Set initiative formula: d20 + Quicks
+    // Set initiative formula: d20 + Quicks (less any extra holsters and bandoleers)
     CONFIG.Combat.initiative = {
-        formula: "1d20 + @abilities.quickness.value",
+        formula: "1d20 + @quicks",
         decimals: 2
     };
 });

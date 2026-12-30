@@ -1,5 +1,6 @@
 // Dustperados/module/sheets/actor-sheet.js
 
+import { PLACES, countUsedSquares, drawWeapon, findProblem, getFreeHand, getItemSize, getLayout, getPlaceName, hasPlace, holdWeapon, makeSpot, moveItem, putAway, toggleBackpack, turnItem, wearGear } from "../carry.js";
 import { getSlotKeys, canDualWield, getRangeText, attack, fistAttack, stockStrike, reload, recover, dualWield } from "../combat-actions.js";
 import { getHealthChanges, setHealthFromStats } from "../health.js";
 import { canSwapAbilities, finishCharacter, isFinished, needsAbilities, rollAbilities, swapAbilities, unlockCharacter } from "../roll-abilities.js";
@@ -7,7 +8,7 @@ import { tidyDamage } from "../damage-text.js";
 
 /** The sheet's design size. It is made bigger or smaller to fit the window. */
 const DESIGN_WIDTH = 1100;
-const DESIGN_HEIGHT = 1036;
+const DESIGN_HEIGHT = 1130;
 
 /** The order of the ability cards, and the card each ability is drawn on. */
 const ABILITY_CARDS = [
@@ -31,6 +32,18 @@ const BODY_PARTS = [
 /** Weapons holding more shots than this show only the number, not little bullets. */
 const MOST_BULLETS_DRAWN = 10;
 
+/** One square on the Inventory tab, in design pixels. */
+const SQUARE = 50;
+
+/** Items on the ground, and pictures on the Main tab, are drawn smaller. */
+const SMALL_SQUARE = 30;
+
+/** Clicking the same item twice this fast (in milliseconds) opens it. */
+const DOUBLE_CLICK = 400;
+
+/** The ready-made items have a second picture, cut out to lie on the squares. */
+const getCarryPicture = img => img.replace("systems/dustperados/icons/items/", "systems/dustperados/icons/carry/");
+
 /** Turns 2 into "+2". */
 const withSign = number => (number > 0 ? `+${number}` : `${number}`);
 
@@ -52,10 +65,10 @@ export class DustperadosActorSheet extends foundry.appv1.sheets.ActorSheet {
             height: Math.round(DESIGN_HEIGHT * scale) + header,
             resizable: true,
             // Keep these where they were scrolled to when the sheet updates
-            scrollY: [".window-content", ".item-list", ".editor-content"],
+            scrollY: [".window-content", ".quick-list", ".editor-content"],
             // Tell Foundry which rows can be dragged. Foundry then handles
             // dragging items around and dropping new items onto the sheet.
-            dragDrop: [{ dragSelector: ".item-list .item", dropSelector: null }]
+            dragDrop: [{ dragSelector: ".carry-item, .quick-item", dropSelector: null }]
         });
     }
 
@@ -63,6 +76,7 @@ export class DustperadosActorSheet extends foundry.appv1.sheets.ActorSheet {
     getData() {
         const context = super.getData();
         context.system = this.actor.system;
+        context.tab = this._tab ?? "main";
 
         // Once the character is finished, these choices are plain words. An older
         // character that never chose can still choose once.
@@ -78,7 +92,10 @@ export class DustperadosActorSheet extends foundry.appv1.sheets.ActorSheet {
             ...card,
             label: game.i18n.localize(card.label),
             joker: card.suit === "joker",
-            value: context.system.abilities[card.key].value
+            value: context.system.abilities[card.key].value,
+            // Extra holsters and bandoleers make the Quicks card show less
+            cost: card.key === "quickness" ? context.system.gearCost : 0,
+            total: context.system.quicks
         }));
 
         // The die that rolls the abilities is only for new characters
@@ -118,7 +135,125 @@ export class DustperadosActorSheet extends foundry.appv1.sheets.ActorSheet {
 
         // Show the Dual-Wield button only when it can be used
         context.canDualWield = canDualWield(this.actor) && inHand.length === 2;
+
+        Object.assign(context, this._getCarryData(context.equippedSlots));
         return context;
+    }
+
+    /**
+     * Collects what the Inventory tab needs, and the "Quick to Grab" and
+     * "Carrying" parts of the Main tab.
+     */
+    _getCarryData(handSlots) {
+        const { system } = this.actor;
+        const layout = getLayout(this.actor);
+        const inPlace = place => Array.from(layout.spots)
+            .filter(([, spot]) => spot.place === place)
+            .sort(([, a], [, b]) => a.y - b.y || a.x - b.x)
+            .map(([id, spot]) => this._buildCarryItem(this.actor.items.get(id), SQUARE, spot));
+
+        const places = {};
+        for (const [key, { columns, rows }] of Object.entries(PLACES)) {
+            const used = countUsedSquares(layout, key);
+            places[key] = {
+                key, columns, rows, used,
+                total: columns * rows,
+                percent: Math.round(100 * used / (columns * rows)),
+                worn: hasPlace(system, key),
+                label: getPlaceName(system, key),
+                items: inPlace(key)
+            };
+        }
+
+        const { holsters, bandoleers, backpackDropped } = system.gear;
+        const choices = (counts, current) => counts.map(count => ({ count, on: count === current }));
+        const onYou = ["holster1", "holster2", "belt", "bandoleer1", "bandoleer2"];
+
+        // The item that was clicked on, with its buttons
+        const picked = this.actor.items.get(this._pickedId);
+        const isHeld = !!picked && handSlots.some(slot => slot.item?.id === picked.id);
+        const isPacked = !!picked && layout.spots.has(picked.id);
+
+        return {
+            places,
+            holsters: [places.holster1, places.holster2],
+            straps: [places.belt, places.bandoleer1, places.bandoleer2],
+            hands: handSlots.map(slot => {
+                const item = this.actor.items.get(slot.item?.id);
+                const isTwoHanded = item?.system.hands === "two";
+                return {
+                    ...slot,
+                    isTwoHanded,
+                    label: isTwoHanded ? game.i18n.localize("DUSTPERADOS.Carry.BothHands") : slot.label,
+                    carry: item ? this._buildCarryItem(item, SQUARE, null, isTwoHanded ? [5, 3] : [2.5, 3]) : null
+                };
+            }),
+            bags: [{ ...places.backpack, dropped: backpackDropped }, places.saddlebags],
+            ground: layout.ground.map(id => this._buildCarryItem(this.actor.items.get(id), SMALL_SQUARE)),
+            backpackDropped,
+            holsterChoices: choices([1, 2], holsters),
+            bandoleerChoices: choices([0, 1, 2], bandoleers),
+            gearCost: system.gearCost,
+            slowed: !backpackDropped && places.backpack.used > 0,
+            picked: picked ? {
+                id: picked.id,
+                name: picked.name,
+                about: this._describe(picked),
+                canDraw: picked.type === "weapon" && isPacked,
+                canPutAway: isHeld,
+                canTurn: isPacked,
+                thrown: picked.system.thrown
+            } : null,
+            quick: onYou.flatMap(key => places[key].items.map(carry => {
+                const item = this.actor.items.get(carry.id);
+                return {
+                    ...this._buildCarryItem(item, SMALL_SQUARE, null, [2, 1.3], true),
+                    place: places[key].label,
+                    isWeapon: item.type === "weapon",
+                    canDraw: item.type === "weapon" && getFreeHand(this.actor, item) !== null
+                };
+            }))
+        };
+    }
+
+    /** A short line about an item, such as "1d6, 10 yd. Takes 2 by 3 squares." */
+    _describe(item) {
+        const { width, height } = getItemSize(item);
+        const squares = `Takes ${width} by ${height} squares.`;
+        if (item.type !== "weapon") return squares;
+        return `${tidyDamage(item.system.damage) || "No damage"}, ${getRangeText(item)}. ${squares}`;
+    }
+
+    /**
+     * Collects what the template needs to draw one item lying on squares.
+     * @param {number} square   how big one square is drawn
+     * @param {object} [spot]   where it lies. Without one, it's drawn on its own
+     * @param {number[]} [room]   the most squares its picture may cover, across and down
+     * @param {boolean} [flat]   lay a tall item on its side
+     */
+    _buildCarryItem(item, square, spot = null, room = null, flat = false) {
+        const { width, height } = getItemSize(item);
+        const turned = spot ? spot.turned : flat && height > width;
+        const [across, down] = turned ? [height, width] : [width, height];
+        const shrink = room ? Math.min(1, room[0] / across, room[1] / down) : 1;
+        const quantity = item.system.quantity ?? 1;
+        return {
+            id: item.id,
+            name: item.name,
+            img: getCarryPicture(item.img),
+            title: `${item.name}\n${this._describe(item)}`,
+            picked: item.id === this._pickedId,
+            thrown: item.system.thrown,
+            quantity: quantity !== 1 ? quantity : null,
+            turned,
+            x: (spot?.x ?? 0) * square,
+            y: (spot?.y ?? 0) * square,
+            width: across * square * shrink,
+            height: down * square * shrink,
+            // The picture before it's turned
+            imgWidth: width * square * shrink,
+            imgHeight: height * square * shrink
+        };
     }
 
     /**
@@ -141,7 +276,7 @@ export class DustperadosActorSheet extends foundry.appv1.sheets.ActorSheet {
             item: item && !locked ? {
                 id: item.id,
                 name: item.name,
-                img: item.img,
+                art: this._buildCarryItem(item, SMALL_SQUARE, null, [2.7, 1.8], true),
                 damage: tidyDamage(item.system.damage) || "No damage",
                 notes: item.system.notes,
                 thrown: item.system.thrown,
@@ -215,6 +350,9 @@ export class DustperadosActorSheet extends foundry.appv1.sheets.ActorSheet {
     /** @override */
     activateListeners(html) {
         super.activateListeners(html);
+
+        // Looking around works for everyone who can see the sheet
+        html.find('.tab-btn').on('click', this._onTabClick.bind(this));
         if (!this.options.editable) return;
 
         // Action Bar (Luck/Jinx) Button Listeners
@@ -247,13 +385,29 @@ export class DustperadosActorSheet extends foundry.appv1.sheets.ActorSheet {
         html.find('.item-reload').on('click', this._onItemReload.bind(this));
         html.find('.item-recover').on('click', this._onItemRecover.bind(this));
         html.find('.dual-wield-btn').on('click', this._onDualWield.bind(this));
-        html.find('.item-equip').on('click', this._onItemEquip.bind(this));
         html.find('.equipped-unequip').on('click', this._onUnequip.bind(this));
 
-        // Equipped slot drag-and-drop
-        html.find('.equipped-slot').on('dragover', this._onEquippedSlotDragOver.bind(this));
-        html.find('.equipped-slot').on('dragleave', this._onEquippedSlotDragLeave.bind(this));
-        html.find('.equipped-slot').on('drop', this._onEquippedSlotDrop.bind(this));
+        // Inventory tab
+        html.find('.carry-item').on('click', this._onItemClick.bind(this));
+        html.find('.carry-item').on('contextmenu', this._onItemTurn.bind(this));
+        html.find('.item-turn').on('click', this._onItemTurn.bind(this));
+        html.find('.item-draw').on('click', event => drawWeapon(this.actor, this._getItem(event)));
+        html.find('.item-put-away').on('click', event => putAway(this.actor, this._getItem(event)));
+        html.find('.gear-choice').on('click', this._onGearChoice.bind(this));
+        html.find('.toggle-backpack').on('click', () => toggleBackpack(this.actor));
+        html.find('.carry-grid').on('dragover', this._onGridDragOver.bind(this));
+        html.find('.carry-grid').on('dragleave', event => this._showAim(event.currentTarget, null));
+        html.find('.carry-grid').on('drop', this._onGridDrop.bind(this));
+
+        // Hand slots
+        html.find('.hand-drop').on('dragover', this._onHandDragOver.bind(this));
+        html.find('.hand-drop').on('dragleave', event => event.currentTarget.classList.remove("drag-over"));
+        html.find('.hand-drop').on('drop', this._onHandDrop.bind(this));
+    }
+
+    /** The item that the clicked button or picture belongs to. */
+    _getItem(event) {
+        return this.actor.items.get(event.currentTarget.closest("[data-item-id]").dataset.itemId);
     }
 
     /**
@@ -261,9 +415,7 @@ export class DustperadosActorSheet extends foundry.appv1.sheets.ActorSheet {
      */
     _onItemEdit(event) {
         event.preventDefault();
-        const itemId = event.currentTarget.closest(".item").dataset.itemId;
-        const item = this.actor.items.get(itemId);
-        item.sheet.render(true);
+        this._getItem(event)?.sheet.render(true);
     }
 
     /**
@@ -271,157 +423,177 @@ export class DustperadosActorSheet extends foundry.appv1.sheets.ActorSheet {
      */
     async _onItemDelete(event) {
         event.preventDefault();
-        const itemId = event.currentTarget.closest(".item").dataset.itemId;
+        const item = this._getItem(event);
+        if (!item) return;
 
         const confirmed = await foundry.applications.api.DialogV2.confirm({
             window: { title: "Confirm Deletion" },
-            content: "<p>Are you sure you want to delete this item?</p>",
+            content: `<p>Are you sure you want to delete ${foundry.utils.escapeHTML(item.name)}?</p>`,
             rejectClose: false,
             modal: true
         });
 
         if (confirmed) {
-            await this.actor.deleteEmbeddedDocuments("Item", [itemId]);
+            await this.actor.deleteEmbeddedDocuments("Item", [item.id]);
         }
     }
 
-    /**
-     * Handle clicking the equip button on a weapon inventory row.
-     * Two-handed weapons fill both slots with the same item ID.
-     * One-handed weapons cycle: unequipped → main hand → off hand → unequipped.
-     */
-    async _onItemEquip(event) {
-        event.preventDefault();
-        const itemId = event.currentTarget.dataset.itemId;
-        const item = this.actor.items.get(itemId);
-        if (!item || item.type !== "weapon") return;
-
-        const { main, off } = getSlotKeys(this.actor);
-        const equipped = this.actor.system.equipped;
-        const mainId = equipped[main];
-        const offId = equipped[off];
-
-        // Small helper: set what's in the main hand and the off hand
-        const setSlots = (newMain, newOff) => this.actor.update({
-            [`system.equipped.${main}`]: newMain,
-            [`system.equipped.${off}`]: newOff
-        });
-
-        const inMain = mainId === itemId;
-        const inOff = offId === itemId;
-        const lockedByTwoHander = !!mainId && mainId === offId;
-
-        if (item.system.hands === "two") {
-            if (inMain && inOff) {
-                await setSlots("", "");          // already two-handed: unequip
-            } else {
-                await setSlots(itemId, itemId);  // use both hands
-            }
-        } else if (inMain && inOff) {
-            await setSlots("", "");              // safety: clear both
-        } else if (inMain) {
-            await setSlots(offId, itemId);       // main → off (swap with whatever was in the off hand)
-        } else if (inOff) {
-            await setSlots(mainId, "");          // off → unequipped
-        } else if (!mainId || lockedByTwoHander) {
-            await setSlots(itemId, lockedByTwoHander ? "" : offId);  // take the main hand
-        } else if (!offId) {
-            await setSlots(mainId, itemId);      // take the free off hand
-        } else {
-            await setSlots(itemId, offId);       // both busy: replace main hand
-        }
-    }
-
-    /**
-     * Handle clicking the × button on an equipped weapon slot to unequip it.
-     * If the slot holds a two-handed weapon (both slots same ID), clears both.
-     */
+    /** Put away the weapon in this hand (the × button). */
     async _onUnequip(event) {
         event.preventDefault();
-        const slot = event.currentTarget.dataset.slot;
-        const { leftHand, rightHand } = this.actor.system.equipped;
+        const item = this.actor.items.get(this.actor.system.equipped[event.currentTarget.dataset.slot]);
+        if (item) await putAway(this.actor, item);
+    }
 
-        // If both slots share the same ID it is a two-handed weapon — clear both
-        if (leftHand && leftHand === rightHand) {
-            await this.actor.update({ "system.equipped.leftHand": "", "system.equipped.rightHand": "" });
-        } else {
-            await this.actor.update({ [`system.equipped.${slot}`]: "" });
-        }
+    /* ----------------------------- Inventory tab ----------------------------- */
+
+    /** Switch between the Main and Inventory tabs. */
+    _onTabClick(event) {
+        event.preventDefault();
+        this._tab = event.currentTarget.dataset.tab;
+        this.form.dataset.tab = this._tab;
+        this._fitToWindow();
+    }
+
+    /** One click picks an item, so its buttons show. A second quick click opens it. */
+    _onItemClick(event) {
+        if (event.target.closest("button")) return; // the Recover button
+        const item = this._getItem(event);
+        const now = Date.now();
+        const isDouble = this._pickedId === item.id && now - (this._pickedAt ?? 0) < DOUBLE_CLICK;
+        this._pickedAt = now;
+        this._pickedId = item.id;
+        if (isDouble) item.sheet.render(true);
+        else this.render(false);
+    }
+
+    /** Right-click, or the Turn button. */
+    async _onItemTurn(event) {
+        event.preventDefault();
+        event.stopPropagation();
+        const item = this._getItem(event);
+        this._pickedId = item.id;
+        await turnItem(this.actor, item);
+    }
+
+    /** One of the numbers beside Holsters or Bandoleers. */
+    async _onGearChoice(event) {
+        const { gear, count } = event.currentTarget.dataset;
+        const { holsters, bandoleers } = this.actor.system.gear;
+        await wearGear(this.actor,
+            gear === "holsters" ? Number(count) : holsters,
+            gear === "bandoleers" ? Number(count) : bandoleers);
     }
 
     /**
-     * Allow dragging over an equipped weapon slot (highlights it).
+     * Remembers which item is being dragged, and where on it the mouse is.
+     * Foundry does the rest, so items can also be dragged to other characters.
+     * @override
      */
-    _onEquippedSlotDragOver(event) {
+    _onDragStart(event) {
+        super._onDragStart(event);
+        const element = event.currentTarget;
+        const box = element.getBoundingClientRect();
+        this._dragged = {
+            id: element.dataset.itemId,
+            // From 0 (left or top edge) to 1 (right or bottom edge)
+            x: (event.clientX - box.left) / box.width,
+            y: (event.clientY - box.top) / box.height
+        };
+        element.addEventListener("dragend", () => { this._dragged = null; }, { once: true });
+    }
+
+    /**
+     * The spot under the mouse for an item being dropped on some squares.
+     * On your body, the item turns and shifts by itself if that makes it fit.
+     */
+    _getSpotUnderMouse(event, item) {
+        const grid = event.currentTarget;
+        const { columns, rows, holds } = PLACES[grid.dataset.place];
+        const box = grid.getBoundingClientRect();
+        const grab = this._dragged?.id === item.id ? this._dragged : { x: 0.5, y: 0.5 };
+        const wasTurned = getLayout(this.actor).spots.get(item.id)?.turned ?? false;
+
+        let spot = makeSpot(item, grid.dataset.place, 0, 0, wasTurned);
+        const isWorn = holds !== "all";
+        if (isWorn && (spot.width > columns || spot.height > rows)) spot = makeSpot(item, spot.place, 0, 0, !wasTurned);
+
+        const { clientX, clientY } = event.originalEvent;
+        spot.x = Math.round((clientX - box.left) / box.width * columns - grab.x * spot.width);
+        spot.y = Math.round((clientY - box.top) / box.height * rows - grab.y * spot.height);
+        if (isWorn) {
+            spot.x = Math.max(0, Math.min(columns - spot.width, spot.x));
+            spot.y = Math.max(0, Math.min(rows - spot.height, spot.y));
+        }
+        return spot;
+    }
+
+    /** Lights up the squares an item would land on: gold if it fits, red if not. */
+    _showAim(grid, spot, fits = true) {
+        const aim = grid.querySelector(".carry-aim");
+        aim.hidden = !spot;
+        if (!spot) return;
+        const { columns, rows } = PLACES[grid.dataset.place];
+        const left = Math.max(0, spot.x);
+        const top = Math.max(0, spot.y);
+        aim.style.left = `${left * SQUARE}px`;
+        aim.style.top = `${top * SQUARE}px`;
+        aim.style.width = `${Math.max(0, Math.min(columns, spot.x + spot.width) - left) * SQUARE}px`;
+        aim.style.height = `${Math.max(0, Math.min(rows, spot.y + spot.height) - top) * SQUARE}px`;
+        aim.classList.toggle("carry-aim--no", !fits);
+    }
+
+    _onGridDragOver(event) {
+        event.preventDefault();
+        const item = this.actor.items.get(this._dragged?.id);
+        if (!item) return; // from outside this sheet, so its size isn't known yet
+        const spot = this._getSpotUnderMouse(event, item);
+        this._showAim(event.currentTarget, spot, !findProblem(this.actor, getLayout(this.actor), item, spot));
+    }
+
+    /** An item was dropped on some squares. */
+    async _onGridDrop(event) {
+        const item = this.actor.items.get(this._dragged?.id);
+        this._showAim(event.currentTarget, null);
+        // Something from outside this sheet: Foundry adds it to the character, and
+        // it's packed into the first free squares.
+        if (!item) return;
+
+        event.preventDefault();
+        event.stopPropagation(); // so Foundry doesn't handle this drop too
+        const spot = this._getSpotUnderMouse(event, item);
+        this._dragged = null;
+        this._pickedId = item.id;
+        await moveItem(this.actor, item, spot);
+    }
+
+    /** A new item never brings along its place in someone else's bags. @override */
+    async _onDropItemCreate(itemData, event) {
+        const list = Array.isArray(itemData) ? itemData : [itemData];
+        for (const data of list) {
+            if (data.system) delete data.system.carry;
+        }
+        return super._onDropItemCreate(list, event);
+    }
+
+    _onHandDragOver(event) {
         event.preventDefault();
         event.originalEvent.dataTransfer.dropEffect = "move";
         event.currentTarget.classList.add("drag-over");
     }
 
-    /**
-     * Remove the highlight when the drag moves away.
-     */
-    _onEquippedSlotDragLeave(event) {
-        event.currentTarget.classList.remove("drag-over");
-    }
+    /** A weapon was dropped on a hand. */
+    async _onHandDrop(event) {
+        const slot = event.currentTarget;
+        slot.classList.remove("drag-over");
+        const item = this.actor.items.get(this._dragged?.id);
+        if (!item) return; // from outside this sheet: Foundry adds it to the character
 
-    /**
-     * Handle dropping a weapon from the inventory onto an equipped slot.
-     */
-    async _onEquippedSlotDrop(event) {
         event.preventDefault();
-        // Stop Foundry's normal "dropped something on the sheet" handling
-        // from ALSO running for this same drop.
         event.stopPropagation();
-
-        // Grab the slot now, before any waiting happens below.
-        const slotElement = event.currentTarget;
-        slotElement.classList.remove("drag-over");
-        const slot = slotElement.dataset.slot; // "leftHand" or "rightHand"
-
-        let data;
-        try {
-            data = JSON.parse(event.originalEvent.dataTransfer.getData("text/plain"));
-        } catch (err) {
-            return;
-        }
-
-        if (!data || data.type !== "Item") return;
-
-        const item = await fromUuid(data.uuid);
-        if (!item || item.type !== "weapon") {
-            return ui.notifications.warn("Only weapons can be equipped in a hand slot.");
-        }
-
-        // Ensure the item actually belongs to this actor
-        const actorItem = this.actor.items.get(item.id);
-        if (!actorItem) {
-            return ui.notifications.warn("You can only equip weapons already in this character's inventory.");
-        }
-
-        const isTwoHanded = actorItem.system.hands === "two";
-
-        if (isTwoHanded) {
-            // Two-handed weapon always occupies both slots
-            await this.actor.update({ "system.equipped.leftHand": actorItem.id, "system.equipped.rightHand": actorItem.id });
-        } else {
-            // One-handed: if the target slot is locked by a two-hander, clear both first
-            const { leftHand, rightHand } = this.actor.system.equipped;
-            if (leftHand && leftHand === rightHand) {
-                await this.actor.update({ "system.equipped.leftHand": slot === "leftHand" ? actorItem.id : "", "system.equipped.rightHand": slot === "rightHand" ? actorItem.id : "" });
-            } else {
-                const updates = { [`system.equipped.${slot}`]: actorItem.id };
-
-                // If this weapon was already in the other hand, move it instead
-                // of copying it. Whatever was in this hand swaps places with it.
-                const otherSlot = slot === "leftHand" ? "rightHand" : "leftHand";
-                const equipped = this.actor.system.equipped;
-                if (equipped[otherSlot] === actorItem.id) {
-                    updates[`system.equipped.${otherSlot}`] = equipped[slot];
-                }
-                await this.actor.update(updates);
-            }
-        }
+        this._dragged = null;
+        this._pickedId = item.id;
+        await holdWeapon(this.actor, item, slot.dataset.slot);
     }
 
     /**
